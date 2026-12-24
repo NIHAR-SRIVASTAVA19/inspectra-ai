@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/storage/
+/backend/storage/
+/chroma/
+/backend/chroma/
+*.joblib
+backend/ml/artifacts/*.joblib
+models/
+*.egg-info/
+build/
+planning/
+IMPLEMENTATION_PLAN.md

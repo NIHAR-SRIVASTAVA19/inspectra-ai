@@ -1,0 +1,15 @@
+.venv
+.git
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+storage
+chroma
+models
+.env
+planning
+docs
+eval/results/frame_captions_cache.json
+backend/tests
+*.mp4
