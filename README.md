@@ -27,6 +27,10 @@ Documents: [Architecture](docs/ARCHITECTURE.md) ·
 ## 2. Setup
 
 ```bash
+# 0. Get the code
+git clone https://github.com/NIHAR-SRIVASTAVA19/inspectra-ai.git
+cd inspectra-ai
+
 # 1. Python environment (needed for the scripts and tests)
 python -m venv .venv
 .venv\Scripts\activate                       # Windows;  Linux/macOS: source .venv/bin/activate
@@ -37,7 +41,9 @@ pip install -e ".[dev]"
 cp .env.example .env                         # set GEMINI_API_KEY and GROQ_API_KEY
 
 # Train the intent classifier (the model file is not committed; about a minute)
-cd backend && python -m ml.train_intent && cd ..
+cd backend
+python -m ml.train_intent
+cd ..
 
 # 3. Download the local models (Piper voice + speech-emotion model, about 440 MB)
 python scripts/download_models.py
@@ -127,11 +133,12 @@ docker compose up -d db              # integration tests use a real PostgreSQL (
 pytest                               # 297 tests: unit + integration + e2e (no network, no keys)
 pytest -m unit                       # fast, no database
 pytest -m live                       # 10 tests against real Gemini/Groq/Langfuse (needs keys + langfuse container)
-ruff check backend frontend eval && mypy backend/app backend/ml frontend
+ruff check backend frontend eval
+mypy backend/app backend/ml frontend
 ```
 
-Rebuild the intent splits: `cd backend && python -m ml.build_dataset` (after editing the text files).
-Regenerate the evaluations: `cd backend && python -m ml.train_intent`,
+Rebuild the intent splits: `python -m ml.build_dataset`, run from `backend/` (after editing the text files).
+Regenerate the evaluations: `python -m ml.train_intent` (from `backend/`),
 `python eval/eval_retrieval.py`, `python eval/eval_visual.py`, `python eval/run_demo_questions.py`.
 Regenerate the synthetic data: `python data/synthetic/make_telemetry.py`, `make_documents.py`,
 `make_video.py`.
