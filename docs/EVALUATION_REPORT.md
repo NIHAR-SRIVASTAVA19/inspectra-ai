@@ -7,7 +7,7 @@ They are **not** a claim about performance on real inspections.
 
 | Result file | Produced by |
 |---|---|
-| `backend/ml/artifacts/eval_report.json`, `confusion_matrix.png` | `cd backend && python -m ml.train_intent` |
+| `backend/ml/artifacts/eval_report.json`, `confusion_matrix.png` | `python -m ml.train_intent` (from `backend/`) |
 | `eval/results/retrieval_gemini.json` | `python eval/eval_retrieval.py` |
 | `eval/results/visual_gemini.json` | `python eval/eval_visual.py` |
 | `eval/results/demo_chat_run.json` | `python eval/run_demo_questions.py` |
@@ -42,6 +42,8 @@ examples were added to fix failing integration tests and demo questions.
 | report_generation | 0.90 | 0.96 | 0.929 |
 | technical_explanation | 0.80 | 0.93 | 0.864 |
 | telemetry_investigation | 0.93 | 0.91 | 0.919 |
+
+![Confusion matrix on the test set](../backend/ml/artifacts/confusion_matrix.png)
 
 The weakest class is `out_of_scope`: "off topic" has no vocabulary of its own.
 
@@ -103,9 +105,12 @@ the answer was no (accuracy 77%, 1 false grounding). Renaming the field to
 timestamps without any model by counting amber pixels in each extracted frame (amber at 18 s,
 none at 16 s).
 
-Limits: 9 questions on one synthetic video. In the demo run, the question "When does the amber
-LED appear?" was answered from the narration transcript, not from a frame, and the answer gave no
-timestamp, so it is a weak answer even though nothing in it is false.
+Limits: 9 questions on one synthetic video. An earlier demo run answered "When does the amber LED
+appear?" from the narration, not from a frame. This is now handled in code: confirmed frames lead
+the answer and narration is labelled "not visual proof". Rechecked with the real models on
+24/12/2026: the answer led with frames at 18.0 s, 26.0 s and 32.0 s (true interval 18 to 50 s).
+Frame interpretation itself can still miss a small object: the cable over the rear grille was not
+confirmed from any frame.
 
 ## 4. Speech and voice
 
@@ -148,13 +153,18 @@ Each is covered by an automated test.
 **The demo-question run is noisy.** Of 11 questions, 9 behaved as expected on the native run and 8
 on the container run. Differences between runs came from the LLM, not the code:
 * "Have we seen a similar fan problem…" was answered correctly in one run and refused in
-  another (4 chunks retrieved, none cited), with `gemini-3.5-flash-lite`.
+  another (4 chunks retrieved, none cited), with `gemini-3.5-flash-lite`. An end-to-end review
+  later saw it answer that no similar fault existed. After the fix (statements about what the
+  evidence lacks are rejected, and the prompt says an earlier fan fault counts), it found the
+  fan 3 bearing fault in 3 of 3 tries on 24/12/2026.
 * Before I tightened the prompt, the pump question was "answered" with a sentence saying nothing
   was found (cited, so it passed the checks but was a refusal in substance). Adding an explicit
   rule fixed that case; my first version of that rule made the history question over-refuse, so I
   narrowed it. This is prompt tuning against a small set, so treat these as indicative only.
 
 ## 6. System latency (Metrics tab, container run, 11 turns)
+
+These figures and the refusal table above come from the run made before the 24/12/2026 fixes.
 
 | Measure | Value |
 |---|---|
