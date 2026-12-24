@@ -1,0 +1,78 @@
+{
+  "video": "demo_r12.mp4",
+  "duration_s": 65,
+  "fps": 10,
+  "resolution": [
+    1280,
+    720
+  ],
+  "scenes": [
+    {
+      "start": 0,
+      "end": 15,
+      "name": "front",
+      "description": "Front view of the rack: six servers, all status LEDs green."
+    },
+    {
+      "start": 15,
+      "end": 35,
+      "name": "fan_tray",
+      "description": "Fan tray close-up: four fans; tray LED turns amber at 18 s; display shows FAN 3 at 2400 RPM from 18 s."
+    },
+    {
+      "start": 35,
+      "end": 50,
+      "name": "pdu",
+      "description": "PDU panels: PDU-A green LED, LOAD 38%; PDU-B amber LED, LOAD 62%."
+    },
+    {
+      "start": 50,
+      "end": 65,
+      "name": "rear",
+      "description": "Rear view: a cable bundle covers part of the exhaust grille."
+    }
+  ],
+  "amber_led_visible_intervals": [
+    [
+      18.0,
+      35
+    ],
+    [
+      35,
+      50
+    ]
+  ],
+  "amber_rgb": [
+    255,
+    160,
+    0
+  ],
+  "narration": [
+    {
+      "start": 0.5,
+      "end": 6.15,
+      "text": "Starting the inspection of Server Rack R twelve, front view. All status lights on the servers look green."
+    },
+    {
+      "start": 16.0,
+      "end": 21.09,
+      "text": "Now looking at the fan tray at the top of the rack. I can hear fan three making a grinding noise."
+    },
+    {
+      "start": 22.0,
+      "end": 27.91,
+      "text": "The status light on the tray has turned amber, and the display shows fan three at twenty four hundred RPM."
+    },
+    {
+      "start": 36.0,
+      "end": 42.57,
+      "text": "Moving to the power distribution units. PDU B shows a steady amber light and carries sixty two percent of the load."
+    },
+    {
+      "start": 51.0,
+      "end": 55.83,
+      "text": "At the rear, a cable bundle is covering part of the exhaust grille and may restrict airflow."
+    }
+  ],
+  "note": "Synthetic, programmatically drawn frames; narration synthesised with Piper."
+}

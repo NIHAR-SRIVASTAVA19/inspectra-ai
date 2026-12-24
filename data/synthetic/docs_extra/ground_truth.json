@@ -1,0 +1,63 @@
+{
+  "R12_Fan_Log_Tables_and_Charts.pdf": {
+    "table_rows": [
+      [
+        "Fan",
+        "Position",
+        "Speed (rpm)",
+        "Limit (rpm)",
+        "Status"
+      ],
+      [
+        "Fan 1",
+        "Front left",
+        "6150",
+        "3000",
+        "OK"
+      ],
+      [
+        "Fan 2",
+        "Front right",
+        "6090",
+        "3000",
+        "OK"
+      ],
+      [
+        "Fan 3",
+        "Rear left",
+        "2400",
+        "3000",
+        "BELOW LIMIT"
+      ],
+      [
+        "Fan 4",
+        "Rear right",
+        "6120",
+        "3000",
+        "OK"
+      ]
+    ],
+    "raster_chart": {
+      "title": "Fan 3 speed, 18 November 2026",
+      "limit_rpm": 3000
+    },
+    "vector_chart_values": {
+      "09:00": 31.2,
+      "09:30": 31.8,
+      "10:00": 33.0,
+      "10:30": 38.6,
+      "11:00": 41.9
+    }
+  },
+  "R12_Scanned_Service_Record.pdf": {
+    "phrases": [
+      "SR-2026-118",
+      "12 October 2026",
+      "bearing of fan 3 was replaced",
+      "1.2 Nm",
+      "6100 rpm",
+      "April 2027"
+    ],
+    "has_text_layer": false
+  }
+}
