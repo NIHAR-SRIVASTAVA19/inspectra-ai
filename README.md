@@ -10,14 +10,7 @@ statement shows where it came from (`observed`, `ml_signal`, `llm_interpretation
 * The **LLM** only writes language from numbered evidence, and its answers are validated.
 * The **inspector** confirms every finding.
 
-![How it works: set up, ingest, ask, report](docs/architecture.svg)
-
 All demo data is **synthetic**. Hosted AI services (Gemini, Groq) only ever see synthetic data.
-
-Documents: [Architecture](docs/ARCHITECTURE.md) ·
-[Models, data, licences, hardware](docs/MODELS_AND_DATA.md) ·
-[Evaluation and Testing Report](docs/EVALUATION_REPORT.md) ·
-[Demo script](docs/DEMO_SCRIPT.md) · [Submission checklist](docs/SUBMISSION.md)
 
 ## 1. What you need
 
@@ -228,7 +221,6 @@ frontend/       Streamlit UI and the browser microphone panel
 eval/           retrieval, visual and demo-question evaluation scripts + saved results
 data/synthetic/ generators and output for the telemetry, PDFs and demo video
 scripts/        download_models.py, seed_demo.py
-docs/           architecture, models/data, evaluation report, demo script, submission checklist
 ```
 
 ## 7. Notes and limits
@@ -239,5 +231,5 @@ docs/           architecture, models/data, evaluation report, demo script, submi
 * **Daily limit:** the Gemini free tier allows 500 language/vision and 1,000 embedding requests a day.
   After that, answers or search are reported as unavailable until the limit resets.
 * **Licences:** PyMuPDF is AGPL-3.0 and `piper-tts` is GPL-3.0; the speech-emotion model is tagged MIT;
-  the Piper voice's training dataset has its own licence. Details in [docs/MODELS_AND_DATA.md](docs/MODELS_AND_DATA.md).
-* **Known gaps** are listed honestly in the evaluation report (§10).
+  the Piper voice's training dataset has its own licence.
+* **Known gaps** are listed in the evaluation report.
