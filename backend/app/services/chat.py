@@ -52,6 +52,8 @@ def run_chat_turn(
         log.exception("chat turn failed")
         repo.add_execution(db, WorkflowExecution(
             inspection_id=inspection_id, input_mode=input_mode, status="error",
+            trace_id=trace_id, input_tokens=turn.tokens.get("input"),
+            output_tokens=turn.tokens.get("output"),
             error=f"{type(exc).__name__}: {exc}"[:500]))
         db.commit()
         raise ChatError("The assistant hit an internal error; nothing was saved.") from exc

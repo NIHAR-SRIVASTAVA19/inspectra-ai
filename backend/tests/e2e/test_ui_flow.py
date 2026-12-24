@@ -190,8 +190,8 @@ def test_full_inspection_by_text_in_the_ui(ui: tuple[AppTest, TestClient]) -> No
     assert NO_FRAME_MESSAGE not in turn["content"]
     frame_ids = {f["source_record_id"] for f in frames}
 
-    # 4f. a pending finding captured from chat keeps the frame the previous answer cited
-    _ask(at, api, iid, "Log a finding that fan 3 is grinding")
+    # 4f. a finding about what the frame shows keeps the frame the previous answer cited
+    _ask(at, api, iid, "Log a finding that the amber status LED is lit on the fan tray")
     assert "A pending finding was saved" in _text(at)
 
     # 5. findings: pending (AI/chat) -> confirmed by the inspector
@@ -219,7 +219,7 @@ def test_full_inspection_by_text_in_the_ui(ui: tuple[AppTest, TestClient]) -> No
     assert api.get(f"/api/v1/inspections/{iid}").json()["status"] == "completed"
     assert api.get(f"/api/v1/reports/{report['id']}").json()["status"] == "approved"
 
-    # 7. metrics tab reflects the two chat turns
+    # 7. metrics tab reflects the six chat turns
     assert any(m.label == "Chat turns" and str(m.value) == "6" for m in at.metric)
     at.run()
     assert re.search(r"completed", _text(at), re.I)

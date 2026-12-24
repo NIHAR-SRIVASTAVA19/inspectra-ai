@@ -26,5 +26,6 @@ class TracedLLM:
         if turn is None:
             return
         usage = getattr(self._inner, "last_usage", None)
+        turn.count(usage)
         turn.generation("llm_answer", self.name, start, now(),
                         in_chars, out_chars, usage, error)

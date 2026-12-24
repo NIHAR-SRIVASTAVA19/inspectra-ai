@@ -29,6 +29,8 @@ class MetricsSummary(BaseModel):
     traced_turns: int  # turns that carry a Langfuse trace id
     intent_avg_confidence: float | None  # runtime confidence of the intent classifier
     intent_fallback_rate: float | None  # share of turns that asked for clarification
+    input_tokens: int  # LLM and vision tokens, as reported by the provider
+    output_tokens: int
     voice: "VoiceMetrics"
 
 
@@ -96,6 +98,8 @@ def summarize(db: Session, inspection_id: UUID | None = None) -> MetricsSummary:
         intent_avg_confidence=round(sum(confidences) / len(confidences), 3) if confidences
         else None,
         intent_fallback_rate=round(status["clarification"] / len(ok), 3) if ok else None,
+        input_tokens=sum(r.input_tokens or 0 for r in rows),
+        output_tokens=sum(r.output_tokens or 0 for r in rows),
         voice=voice)
 
 

@@ -34,6 +34,12 @@ def _live(inspection: dict[str, Any]) -> None:
     lat[1].metric("p50 (ms)", m["latency_ms_p50"])
     lat[2].metric("p95 (ms)", m["latency_ms_p95"])
     lat[3].metric("Traced in Langfuse", f"{m['traced_turns']} / {m['turns']}")
+    st.subheader("Token usage")
+    tok = st.columns(2)
+    tok[0].metric("Input tokens", f"{m['input_tokens']:,}")
+    tok[1].metric("Output tokens", f"{m['output_tokens']:,}")
+    st.caption("Language and vision model calls made while answering, as reported by the "
+               "provider. Per-call numbers are in Langfuse.")
     st.subheader("Intent classifier at runtime")
     conf = st.columns(2)
     conf[0].metric("Average confidence", m["intent_avg_confidence"])

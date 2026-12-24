@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from app.schemas.visual import VisualAnswer
 from app.services.rate_limit import shared_limiter
 from app.services.retry import STANDARD, call_with_retry
+from app.services.token_usage import TokenUsage
 
 CAPTION_PROMPT = (
     "You describe one still frame from a data-centre equipment inspection video, for a search "
@@ -70,12 +71,19 @@ class GeminiVision:
         self._model = model
         self._limiter = shared_limiter(model, max_rpm)
         self.name = f"gemini:{model}"
+        self._usage = TokenUsage()
+
+    @property
+    def last_usage(self) -> dict[str, int] | None:
+        """Tokens of the latest call made by this thread (tracing)."""
+        return self._usage.value
 
     def _generate(self, parts: list[Any], json_mode: bool = False) -> str:
         self._limiter.wait()
         config: Any = {"response_mime_type": "application/json"} if json_mode else None
         resp = self._client.models.generate_content(model=self._model, contents=parts,
                                                     config=config)
+        self._usage.add(resp)
         return str(resp.text or "").strip()
 
     def interpret(self, image_jpeg: bytes, question: str) -> VisualAnswer:
@@ -85,6 +93,7 @@ class GeminiVision:
         parts: list[Any] = [types.Part.from_bytes(data=image_jpeg, mime_type="image/jpeg"),
                             INTERPRET_PROMPT.format(question=question)]
         last = ""
+        self._usage.reset()
         for _ in range(INTERPRET_ATTEMPTS):
             try:
                 raw = call_with_retry(lambda: self._generate(parts, True), STANDARD,
@@ -103,6 +112,7 @@ class GeminiVision:
 
         parts: list[Any] = [types.Part.from_bytes(data=image_png, mime_type="image/png"),
                             FIGURE_PROMPT]
+        self._usage.reset()
         try:
             text = call_with_retry(lambda: self._generate(parts), STANDARD, service="gemini")
         except Exception as exc:
@@ -117,6 +127,7 @@ class GeminiVision:
 
         parts: list[Any] = [types.Part.from_bytes(data=image_jpeg, mime_type="image/jpeg"),
                             CAPTION_PROMPT]
+        self._usage.reset()
         try:
             text = call_with_retry(lambda: self._generate(parts), STANDARD, service="gemini")
         except Exception as exc:

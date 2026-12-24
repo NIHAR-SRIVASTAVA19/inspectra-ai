@@ -8,7 +8,6 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.config import get_settings
 from app.db.models import DocumentChunk, EvidenceFile, Finding, Inspection, Message
 from app.repositories import conversations as conversation_repo
 from app.repositories import evidence as evidence_repo
@@ -114,23 +113,23 @@ def _average(values: list[float | None]) -> str:
 def _model_signals(db: Session, inspection_id: UUID) -> list[ReportStatement]:
     """What the two models reported about the inspector's messages (no LLM). These are
     predictions about the conversation, never facts about the equipment."""
-    threshold = get_settings().ser_min_confidence
     intents: dict[str, list[Message]] = {}
-    emotions: dict[str, list[Message]] = {}
+    voiced: list[Message] = []
     for m in conversation_repo.user_messages(db, inspection_id):
         if m.intent_label:
             intents.setdefault(m.intent_label, []).append(m)
-        if m.emotion_label and (m.emotion_confidence or 0.0) >= threshold:
-            emotions.setdefault(m.emotion_label, []).append(m)
+        if m.emotion_label:
+            voiced.append(m)
     out = [_signal(
         f"Intent classifier: {label.replace('_', ' ')} predicted for {len(ms)} "
         f"message(s), average confidence {_average([m.intent_confidence for m in ms])}.", ms)
         for label, ms in sorted(intents.items())]
-    out += [_signal(
-        f"Speech emotion model: '{label}' heard in {len(ms)} voice turn(s), average "
-        f"confidence {_average([m.emotion_confidence for m in ms])}. Uncertain tone hint "
-        "only; it says nothing about the equipment or its severity.", ms)
-        for label, ms in sorted(emotions.items())]
+    # No emotion label here: a report must not describe the inspector's state of mind, and the
+    # model is unreliable (it called neutral synthetic speech "angry" with 98% confidence).
+    if voiced:
+        out.append(_signal(
+            f"Speech emotion model: ran on {len(voiced)} voice turn(s). Its output is an "
+            "uncertain tone hint for the assistant only and is not reported here.", voiced))
     return out
 
 

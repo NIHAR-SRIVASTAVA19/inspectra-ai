@@ -12,9 +12,9 @@ from sqlalchemy.orm import Session
 from app.db.models import Finding
 from app.schemas.provenance import EvidenceKind, Provenance
 from app.schemas.report import InspectionReport, ValidationIssue
-from app.services.answer_service import _numbers
 from app.services.evidence_checker import resolve_reference
 from app.services.findings import COUNTS_FOR_REPORT
+from app.services.number_check import Cited, why_unsupported
 
 LLM_SECTIONS = ("summary", "follow_up_actions")
 
@@ -37,7 +37,7 @@ def validate_report(db: Session, inspection_id: UUID, report: InspectionReport,
     for section in report.sections:
         for st in section.statements:
             snippet = st.text[:60]
-            resolved_text: list[str] = []
+            resolved: list[Cited] = []
             for ref in st.evidence_refs:
                 found = resolve_reference(db, inspection_id, ref.source_type,
                                           ref.source_record_id, asset_wide_documents=True)
@@ -46,7 +46,7 @@ def validate_report(db: Session, inspection_id: UUID, report: InspectionReport,
                         f"Cited evidence {ref.source_type}:{ref.source_record_id} does not "
                         f"exist for this inspection ('{snippet}')")
                 else:
-                    resolved_text.append(f"{found.label} {found.text}")
+                    resolved.append(Cited(found.source_type, found.label, found.text))
             if not st.evidence_refs:
                 st.flags = [*st.flags, "uncited"]
                 add("warning", "uncited", section.key, f"Statement has no evidence: '{snippet}'")
@@ -66,12 +66,10 @@ def validate_report(db: Session, inspection_id: UUID, report: InspectionReport,
             checks_numbers = st.provenance != Provenance.HUMAN_CONFIRMED and (
                 st.provenance == Provenance.LLM_INTERPRETATION or any(
                     r.source_type == EvidenceKind.TELEMETRY_ANALYSIS for r in st.evidence_refs))
-            if checks_numbers and resolved_text:
-                allowed = _numbers(" ".join(resolved_text))
-                extra = _numbers(st.text) - allowed
-                if extra:
-                    add("error", "number_mismatch", section.key,
-                        f"Numbers {sorted(extra)} are not in the cited evidence: '{snippet}'")
+            if checks_numbers and resolved:
+                reason = why_unsupported(st.text, resolved)
+                if reason:
+                    add("error", "number_mismatch", section.key, f"{reason}: '{snippet}'")
     if report.is_partial and report.partial_reason:
         add("warning", "partial_report", "summary", report.partial_reason)
     return issues

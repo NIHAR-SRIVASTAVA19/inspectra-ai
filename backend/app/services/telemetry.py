@@ -1,6 +1,6 @@
 """Telemetry use-cases: ingest a CSV, run + persist deterministic analysis."""
 import json
-from datetime import datetime
+from datetime import datetime, time, timedelta
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -8,14 +8,17 @@ from sqlalchemy.orm import Session
 from app.db.models import EvidenceFile, TelemetryAnalysisResult, TelemetryReading
 from app.repositories import telemetry as repo
 from app.storage.file_store import FileStore
-from app.telemetry.analysis import SensorAnalysis, analyze_all
+from app.telemetry.analysis import SensorAnalysis, analyze_all, analyze_sensor
 from app.telemetry.parser import ReadingRecord, parse_telemetry_csv
 from app.telemetry.thresholds import load_thresholds
-from app.telemetry.time_window import Window, on_day
+from app.telemetry.time_window import TimeRequest, on_day
 
 
 class NoTelemetryError(ValueError):
     pass
+
+
+NEAREST_READING = timedelta(minutes=5)  # "at 10:20" accepts a reading at most this far away
 
 
 def _to_record(r: TelemetryReading) -> ReadingRecord:
@@ -57,25 +60,63 @@ def run_analysis(
     return rows
 
 
-def windowed_analysis(
-    db: Session, inspection_id: UUID, window: Window, sensor_names: list[str] | None = None,
+def _reading_at(records: list[ReadingRecord], names: list[str], target: datetime,
+                ) -> list[SensorAnalysis]:
+    """For each sensor, the one valid reading closest to the moment asked about."""
+    out: list[SensorAnalysis] = []
+    for name in names:
+        valid = [r for r in records if r.sensor_name == name and r.is_valid]
+        nearest = min(valid, key=lambda r: abs(r.timestamp - target), default=None)
+        if nearest is None or abs(nearest.timestamp - target) > NEAREST_READING:
+            continue
+        found = analyze_sensor(name, [nearest], load_thresholds().get(name))
+        if found:
+            out.append(found)
+    return out
+
+
+def _analyse(records: list[ReadingRecord], asked: TimeRequest,
+             sensor_names: list[str] | None) -> list[SensorAnalysis]:
+    first = min(r.timestamp for r in records)
+    day = first
+    if asked.day:
+        named = asked.day.on(first)
+        if named is None:
+            return []
+        day = first.replace(year=named.year, month=named.month, day=named.day)
+    if asked.moment:
+        target = on_day(day, asked.moment)
+        assert target is not None
+        return _reading_at(records, sensor_names or sorted({r.sensor_name for r in records}),
+                           target)
+    start, end = asked.window
+    if asked.day:  # a named date limits an open side to that day
+        start, end = start or time(0, 0), end or time(23, 59)
+    return analyze_all(records, load_thresholds(), sensor_names, on_day(day, start),
+                       on_day(day, end))
+
+
+def analysis_for_time(
+    db: Session, inspection_id: UUID, asked: TimeRequest, sensor_names: list[str] | None = None,
 ) -> list[TelemetryAnalysisResult]:
-    """Statistics for a clock-time window named in a question, stored so that every number in
-    the answer traces to a row. Does not commit: it belongs to the chat turn's transaction."""
+    """Statistics (or the single reading) for the time named in a question, stored so that every
+    number in the answer traces to a row. Does not commit: it belongs to the chat turn's
+    transaction."""
     out: list[TelemetryAnalysisResult] = []
     evidence_ids = {r.evidence_id for r in repo.list_analysis(db, inspection_id)}
     for evidence_id in sorted(evidence_ids):
         records = [_to_record(r) for r in repo.readings_for_evidence(db, evidence_id)]
         if not records:
             continue
-        day = min(r.timestamp for r in records)
-        analyses = analyze_all(records, load_thresholds(), sensor_names,
-                               on_day(day, window[0]), on_day(day, window[1]))
-        for analysis in analyses:
+        rows_at = {(r.sensor_name, r.timestamp): r.source_row_number for r in records}
+        for analysis in _analyse(records, asked, sensor_names):
             row = _to_row(analysis, inspection_id, evidence_id)
             existing = repo.find_analysis(db, row)
             if existing is None:
                 row.analysis_data = {**(row.analysis_data or {}), "scope": repo.QUESTION_SCOPE}
+                if asked.moment:
+                    row.analysis_data["source_row_number"] = rows_at[
+                        (analysis.sensor_name, analysis.window_start)]
                 db.add(row)
                 db.flush()
             out.append(existing or row)

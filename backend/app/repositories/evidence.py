@@ -31,3 +31,8 @@ def list_for_inspection(db: Session, inspection_id: UUID) -> list[EvidenceFile]:
         .order_by(EvidenceFile.uploaded_at)
     )
     return list(db.scalars(stmt))
+
+
+def list_processing(db: Session) -> list[EvidenceFile]:
+    return list(db.scalars(select(EvidenceFile).where(
+        EvidenceFile.processing_status == "processing")))

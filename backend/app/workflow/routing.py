@@ -1,6 +1,7 @@
 """Pure routing rules: intent + confidence -> route. The LLM is never consulted here."""
 import re
 
+from app.telemetry.sensors import mentioned_sensors
 from app.workflow.state import Route
 from ml.inference import IntentPrediction
 
@@ -86,18 +87,3 @@ def expects_frame(text: str, route: Route) -> bool:
     if refers_to_video(text):
         return True
     return route == Route.HISTORY and bool(_APPEARANCE.search(text)) and not _PAST.search(text)
-
-
-_SENSOR_WORDS: dict[str, tuple[str, ...]] = {
-    "fan_speed": ("fan", "rpm", "airflow"),
-    "temperature_exhaust": ("exhaust", "temperature", "temp", "hot", "heat", "thermal"),
-    "temperature_inlet": ("inlet", "intake", "temperature", "temp", "ambient"),
-    "power_draw": ("power", "watt", "load", "draw"),
-    "humidity": ("humidity", "moisture", "humid"),
-}
-
-
-def mentioned_sensors(text: str) -> list[str]:
-    """Sensors the question talks about; empty means 'no specific sensor' (use them all)."""
-    lowered = text.lower()
-    return [s for s, words in _SENSOR_WORDS.items() if any(w in lowered for w in words)]

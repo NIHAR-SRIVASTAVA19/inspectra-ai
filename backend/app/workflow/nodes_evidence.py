@@ -12,11 +12,12 @@ from app.schemas.provenance import EvidenceItem, EvidenceKind
 from app.schemas.telemetry import AnalysisResultOut
 from app.schemas.visual import FrameInterpretation
 from app.services.evidence_context import build_evidence
-from app.services.telemetry import windowed_analysis
+from app.services.telemetry import analysis_for_time
 from app.services.visual_service import investigate_visual_question
-from app.telemetry.time_window import Window, parse_window
+from app.telemetry.sensors import mentioned_sensors
+from app.telemetry.time_window import TimeRequest, read_time
 from app.workflow.deps import WorkflowDeps
-from app.workflow.routing import is_visual_query, mentioned_sensors, refers_to_video
+from app.workflow.routing import is_visual_query, refers_to_video
 from app.workflow.state import Route, WorkflowState
 
 log = logging.getLogger(__name__)
@@ -107,9 +108,9 @@ def frames_node(state: WorkflowState, deps: WorkflowDeps) -> WorkflowState:
     return {"evidence": evidence, "interpretations": interpretations, "warnings": warnings}
 
 
-def _windowed(state: WorkflowState, deps: WorkflowDeps, window: Window,
+def _for_time(state: WorkflowState, deps: WorkflowDeps, asked: TimeRequest,
               wanted: list[str]) -> list[AnalysisResultOut]:
-    rows = windowed_analysis(deps.db, state["inspection_id"], window, wanted or None)
+    rows = analysis_for_time(deps.db, state["inspection_id"], asked, wanted or None)
     return [AnalysisResultOut.model_validate(r) for r in rows]
 
 
@@ -118,9 +119,12 @@ def telemetry_node(state: WorkflowState, deps: WorkflowDeps) -> WorkflowState:
     warnings = list(state.get("warnings", []))
     rows = telemetry_repo.list_analysis(deps.db, state["inspection_id"])
     wanted = mentioned_sensors(state["query"])
-    window = parse_window(state["user_text"]) or parse_window(state["query"])
-    if window and rows:
-        analyses = _windowed(state, deps, window, wanted)
+    asked = read_time(state["user_text"]) or read_time(state["query"])
+    if asked and asked.unread and rows:
+        analyses = []  # never answer for a different period than the one asked about
+        warnings.append("time_not_understood")
+    elif asked and rows:
+        analyses = _for_time(state, deps, asked, wanted)
         if not analyses:
             warnings.append("no_readings_in_window")
     else:
@@ -129,7 +133,7 @@ def telemetry_node(state: WorkflowState, deps: WorkflowDeps) -> WorkflowState:
             analyses = [a for a in analyses if a.sensor_name in wanted]
     if not rows:
         warnings.append("no_telemetry")
-    elif wanted and not analyses and not window:
+    elif wanted and not analyses and not asked:
         warnings.append("no_readings_for_sensor")
     manual = _relevant(_safe(lambda: retrieve_documents(
         state["query"], deps.embedder, deps.vectors, asset_id=state["asset_id"],

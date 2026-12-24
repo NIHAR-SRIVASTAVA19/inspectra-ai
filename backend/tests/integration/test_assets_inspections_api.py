@@ -34,12 +34,13 @@ def test_inspection_lifecycle_and_asset_history(client: TestClient) -> None:
     started = client.patch(url, json={"status": "in_progress"}).json()
     assert started["started_at"] is not None
     client.patch(url, json={"status": "findings_review"})
-    done = client.patch(url, json={"status": "completed"}).json()
-    assert done["completed_at"] is not None
+    # only an approved report completes an inspection (tested in test_reports.py)
+    early = client.patch(url, json={"status": "completed"})
+    assert early.status_code == 409 and "Approve a report first" in early.text
 
     history = client.get(f"/api/v1/assets/{aid}").json()["inspections"]
     assert [i["id"] for i in history] == [insp["id"]]
-    assert len(client.get("/api/v1/inspections", params={"status": "completed"}).json()) == 1
+    assert len(client.get("/api/v1/inspections", params={"status": "findings_review"}).json()) == 1
 
 
 def test_inspection_requires_existing_asset(client: TestClient) -> None:

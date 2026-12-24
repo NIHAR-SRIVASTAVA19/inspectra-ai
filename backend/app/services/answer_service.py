@@ -2,12 +2,12 @@
 
 Flow: no evidence -> refuse (LLM not called). Otherwise ask the LLM for JSON, then VALIDATE:
   * every statement must cite at least one evidence key that really exists,
-  * every number in a statement must appear in the text of the evidence it cites,
+  * every number must come from the evidence it cites, in the same role (see number_check),
   * invalid JSON / schema -> bounded retries -> safe fallback (never a made-up answer).
 The LLM never picks provenance: all its statements are labelled llm_interpretation.
 
-Known limit: the number check proves a quoted number exists in the cited evidence; it cannot
-prove the sentence around it is a faithful paraphrase. Reports keep these labelled as LLM text.
+Known limit: the number check proves a quoted number, its statistic and its sensor; it cannot
+prove the words around it are a faithful paraphrase. Reports keep these labelled as LLM text.
 """
 import json
 import logging
@@ -18,6 +18,7 @@ from pydantic import ValidationError
 from app.schemas.llm import AnswerResult, AnswerStatement, RawLLMAnswer
 from app.schemas.provenance import EvidenceItem
 from app.services.llm_service import LLMError, LLMService
+from app.services.number_check import Cited, why_unsupported
 
 log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 3
@@ -63,18 +64,6 @@ _ABSENCE = re.compile(
 RETRY_NOTE = ("\n\nYour previous reply claimed the evidence lacks something. Describe what the "
               "evidence does show, or set insufficient_evidence to true.")
 
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
-
-
-def _numbers(text: str) -> set[str]:
-    out: set[str] = set()
-    for m in _NUMBER.findall(text):
-        n = m.replace(",", "")
-        if "." in n:
-            n = n.rstrip("0").rstrip(".")
-        out.add(n)
-    return out
-
 
 def build_user_prompt(question: str, evidence: list[EvidenceItem],
                       tone_hint: str | None = None,
@@ -105,9 +94,10 @@ def _validate(raw: RawLLMAnswer, evidence: list[EvidenceItem]) -> tuple[
         if not cited or len(cited) != len(set(st.evidence_keys)):
             dropped += 1  # no citation, or it cites evidence that does not exist
             continue
-        allowed = _numbers(" ".join(e.text + " " + e.label for e in cited))
-        if not _numbers(st.text) <= allowed:
-            dropped += 1  # a number that is not in the cited evidence
+        reason = why_unsupported(st.text, [Cited(e.kind.value, e.label, e.text) for e in cited])
+        if reason:
+            log.info("statement dropped: %s", reason)
+            dropped += 1
             continue
         good.append(AnswerStatement(text=st.text.strip(), evidence_keys=[e.key for e in cited]))
     return good, dropped

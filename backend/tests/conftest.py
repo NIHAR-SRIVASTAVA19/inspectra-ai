@@ -40,6 +40,7 @@ def engine():  # type: ignore[no-untyped-def]
         c.execute(text("DROP DATABASE IF EXISTS inspectra_test WITH (FORCE)"))
         c.execute(text("CREATE DATABASE inspectra_test"))
     os.environ["DATABASE_URL"] = TEST_DB_URL
+    get_settings.cache_clear()  # a test that ran earlier may have cached the .env database
     cfg = Config("alembic.ini")
     command.upgrade(cfg, "head")
     eng = create_engine(TEST_DB_URL)

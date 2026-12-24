@@ -11,10 +11,11 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
+from app.telemetry.sensors import mentioned_sensors  # noqa: E402
 from app.telemetry.time_window import parse_window  # noqa: E402
 from app.workflow.conversation import ChatMessage, resolve_query  # noqa: E402
 from app.workflow.nodes_input import intent_node  # noqa: E402
-from app.workflow.routing import mentioned_sensors, refers_to_video  # noqa: E402
+from app.workflow.routing import refers_to_video  # noqa: E402
 from ml.inference import IntentClassifier  # noqa: E402
 from ml.preprocess import normalize  # noqa: E402
 

@@ -1,5 +1,6 @@
 """Processing lifecycle for evidence. Type-specific processors register themselves here
 (document, telemetry, video arrive in M5). Upload and processing are separate operations."""
+import logging
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Protocol
@@ -9,6 +10,9 @@ from sqlalchemy.orm import Session
 
 from app.db.models import EvidenceFile
 from app.repositories import evidence as repo
+
+log = logging.getLogger(__name__)
+INTERRUPTED = "Processing was interrupted by a restart. Press Retry to run it again."
 
 
 class Processor(Protocol):
@@ -43,6 +47,24 @@ def mark_processing(db: Session, evidence: EvidenceFile, *, retry: bool = False)
     evidence.processing_error = None
     evidence.processing_notes = None
     db.commit()
+
+
+def can_process(file_type: str) -> bool:
+    return file_type in _REGISTRY
+
+
+def recover_interrupted(db_factory: Callable[[], Session]) -> int:
+    """Called once at startup. Processing runs inside this one API process, so a file still
+    marked 'processing' now was cut off by a restart: mark it failed so it can be retried."""
+    with db_factory() as db:
+        stuck = repo.list_processing(db)
+        for evidence in stuck:
+            evidence.processing_status = "failed"
+            evidence.processing_error = INTERRUPTED
+        db.commit()
+        if stuck:
+            log.warning("%d file(s) were interrupted by a restart", len(stuck))
+        return len(stuck)
 
 
 def run(db_factory: Callable[[], Session], evidence_id: UUID) -> None:

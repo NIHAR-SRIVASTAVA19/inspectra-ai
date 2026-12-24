@@ -6,7 +6,7 @@ import re
 from typing import Any, Protocol
 
 from app.config import Settings
-from app.services.retry import STANDARD, call_with_retry
+from app.services.retry import DAILY_QUOTA, STANDARD, call_with_retry, classify
 
 BATCH_SIZE = 50
 
@@ -54,6 +54,10 @@ class GeminiEmbeddingService:
                 resp = call_with_retry(request, STANDARD, service="gemini")
                 out.extend([list(e.values or []) for e in resp.embeddings or []])
         except Exception as exc:
+            if classify(exc).reason == DAILY_QUOTA:
+                raise EmbeddingError(
+                    f"The free daily limit of {self._model} is used up, so this could not be "
+                    "indexed or searched. Try again after the limit resets.") from exc
             raise EmbeddingError(f"Gemini embedding failed: {type(exc).__name__}: {exc}") from exc
         if len(out) != len(texts):
             raise EmbeddingError("Embedding count does not match input count")

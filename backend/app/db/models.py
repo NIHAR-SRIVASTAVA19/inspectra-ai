@@ -260,7 +260,9 @@ class Conversation(Base):
     created_at: Mapped[datetime] = created_at_col()
 
     messages: Mapped[list["Message"]] = relationship(
-        back_populates="conversation", order_by="Message.created_at")
+        back_populates="conversation",
+        # both messages of a turn share a transaction timestamp: the question comes first
+        order_by="(Message.created_at, Message.role.desc())")
 
 
 class Message(Base):
@@ -342,6 +344,8 @@ class WorkflowExecution(Base):
     step_timings_ms: Mapped[dict[str, float] | None] = mapped_column(JSONB)
     trace_id: Mapped[str | None] = mapped_column(String(64))  # Langfuse trace for this turn
     total_ms: Mapped[float | None] = mapped_column(Float)
+    input_tokens: Mapped[int | None] = mapped_column(Integer)  # LLM + vision calls of the turn
+    output_tokens: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = created_at_col()
 
 

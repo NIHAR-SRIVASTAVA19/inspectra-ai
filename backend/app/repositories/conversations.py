@@ -21,7 +21,7 @@ def get_or_create_conversation(
 
 def recent_messages(db: Session, conversation_id: UUID, limit: int = 6) -> list[Message]:
     rows = db.scalars(select(Message).where(Message.conversation_id == conversation_id)
-                      .order_by(Message.created_at.desc()).limit(limit))
+                      .order_by(Message.created_at.desc(), Message.role).limit(limit))
     return list(reversed(list(rows)))
 
 

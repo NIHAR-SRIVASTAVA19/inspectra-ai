@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db.models import EvidenceFile, Inspection
+from app.ingestion import pipeline
 from app.repositories import evidence as repo
 from app.storage.file_store import FileStore, safe_filename
 
@@ -21,6 +22,10 @@ EXTENSION_TYPES: dict[str, str] = {
 
 
 class UnsupportedFileTypeError(ValueError):
+    pass
+
+
+class EmptyFileError(ValueError):
     pass
 
 
@@ -37,9 +42,10 @@ DOCUMENT_ROLES = ("manual", "historical_report")
 
 def detect_type(filename: str) -> str:
     ext = Path(filename).suffix.lower()
-    if ext not in EXTENSION_TYPES:
+    allowed = sorted(e for e, kind in EXTENSION_TYPES.items() if pipeline.can_process(kind))
+    if ext not in allowed:
         raise UnsupportedFileTypeError(
-            f"Unsupported file type '{ext or filename}'. Allowed: {sorted(EXTENSION_TYPES)}"
+            f"Unsupported file type '{ext or filename}'. Allowed: {allowed}"
         )
     return EXTENSION_TYPES[ext]
 
@@ -70,6 +76,10 @@ def upload_evidence(
     if file_type != "document" and document_role is not None:
         raise InvalidDocumentRoleError("document_role applies to PDF documents only")
     staged = store.stage(source, get_settings().max_upload_mb * 1024 * 1024)
+
+    if staged.size == 0:
+        store.discard(staged)
+        raise EmptyFileError("The file is empty")
 
     existing = repo.get_by_hash(db, inspection.id, staged.sha256)
     if existing is not None:

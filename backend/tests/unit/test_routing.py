@@ -1,11 +1,11 @@
 import pytest
 
+from app.telemetry.sensors import mentioned_sensors
 from app.workflow.routing import (
     choose_route,
     expects_frame,
     is_negated_action,
     is_visual_query,
-    mentioned_sensors,
     refers_to_video,
 )
 from app.workflow.state import Route

@@ -25,8 +25,9 @@ def _upload(client: TestClient, iid: str, name: str = "pic.png", data: bytes = b
                        files={"file": (name, io.BytesIO(data), "image/png")})
 
 
-@pytest.fixture()
+@pytest.fixture(autouse=True)
 def fake_image_processor() -> Iterator[None]:
+    """The app has no image processor, so these generic upload tests register one."""
     def ok(db: Session, evidence: EvidenceFile) -> None:
         return None
 
@@ -76,7 +77,7 @@ def test_unknown_inspection_is_404(client: TestClient) -> None:
     assert r.status_code == 404
 
 
-def test_process_success_lifecycle(client: TestClient, fake_image_processor: None) -> None:
+def test_process_success_lifecycle(client: TestClient) -> None:
     iid = _inspection(client)
     eid = _upload(client, iid).json()["id"]
     assert client.post(f"/api/v1/evidence/{eid}/process").status_code == 202
@@ -88,17 +89,18 @@ def test_process_success_lifecycle(client: TestClient, fake_image_processor: Non
 
 
 def test_failed_processing_can_be_retried(client: TestClient) -> None:
+    def broken(db: Session, evidence: EvidenceFile) -> None:
+        raise RuntimeError("model offline")
+
     iid = _inspection(client)
     eid = _upload(client, iid).json()["id"]
-    client.post(f"/api/v1/evidence/{eid}/process")  # no processor registered -> failed
+    pipeline.register("image", broken)
+    client.post(f"/api/v1/evidence/{eid}/process")
     item = client.get(f"/api/v1/inspections/{iid}/evidence").json()[0]
     assert item["processing_status"] == "failed"
-    assert "No processor" in item["processing_error"]
+    assert item["processing_error"] == "RuntimeError: model offline"
 
     pipeline.register("image", lambda db, ev: None)
-    try:
-        assert client.post(f"/api/v1/evidence/{eid}/retry").status_code == 202
-    finally:
-        pipeline.unregister("image")
+    assert client.post(f"/api/v1/evidence/{eid}/retry").status_code == 202
     item = client.get(f"/api/v1/inspections/{iid}/evidence").json()[0]
     assert item["processing_status"] == "processed" and item["processing_error"] is None

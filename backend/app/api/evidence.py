@@ -52,7 +52,7 @@ def upload_evidence(
         )
     except service.UnsupportedFileTypeError as exc:
         raise HTTPException(415, str(exc)) from exc
-    except service.InvalidDocumentRoleError as exc:
+    except (service.InvalidDocumentRoleError, service.EmptyFileError) as exc:
         raise HTTPException(422, str(exc)) from exc
     except service.InspectionNotActiveError as exc:
         raise HTTPException(409, str(exc)) from exc

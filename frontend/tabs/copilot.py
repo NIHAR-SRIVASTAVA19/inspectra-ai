@@ -22,24 +22,31 @@ def render(inspection: dict[str, Any]) -> None:
         return
     conv_key, last_key = f"conv_{iid}", f"last_{iid}"
     convs = call(lambda: api.list_conversations(iid)) or []
-    if conv_key not in st.session_state and convs:
-        st.session_state[conv_key] = convs[-1]["id"]
+    # There is always a conversation, so typed and spoken turns share one, and the voice panel
+    # below never has to be rebuilt (which would hang up the call) once the first one exists.
+    if conv_key not in st.session_state and not _open_conversation(iid, conv_key, convs):
+        return
     head = st.columns([6, 2])
     head[0].caption("Answers cite evidence. Text written by the AI is labelled and is never a "
                     "confirmed finding. If nothing supports an answer, the copilot says so.")
     if head[1].button("New conversation", key=f"newconv_{iid}"):
-        st.session_state.pop(conv_key, None)
         st.session_state.pop(last_key, None)
+        _open_conversation(iid, conv_key, convs, fresh=True)
         st.rerun()
 
     current = next((c for c in convs if c["id"] == st.session_state.get(conv_key)), None)
     last: dict[str, Any] | None = st.session_state.get(last_key)
-    for m in (current["messages"] if current else []):
-        _message(m, last)
-    if not current:
-        st.caption("Ask about this asset, a procedure, the telemetry, past incidents or the video.")
+    # One fixed container: messages added above the voice panel must not change its position on
+    # the page, or Streamlit rebuilds the panel and an ongoing call is dropped.
+    with st.container(key=f"history_{iid}"):
+        messages = current["messages"] if current else []
+        for m in messages:
+            _message(m, last)
+        if not messages:
+            st.caption("Ask about this asset, a procedure, the telemetry, past incidents or "
+                       "the video.")
 
-    _voice(iid, conv_key, convs)
+    _voice(iid, conv_key)
 
     prompt = st.chat_input("Ask about this inspection…", key=f"chat_input_{iid}")
     if prompt:
@@ -51,7 +58,18 @@ def render(inspection: dict[str, Any]) -> None:
             st.rerun()
 
 
-def _voice(iid: str, conv_key: str, convs: list[dict[str, Any]]) -> None:
+def _open_conversation(iid: str, conv_key: str, convs: list[dict[str, Any]],
+                       fresh: bool = False) -> bool:
+    """Select the latest conversation, or start one. An empty one is reused, not piled up."""
+    latest = convs[-1] if convs else None
+    if latest is None or (fresh and latest["messages"]):
+        latest = call(lambda: api.start_conversation(iid))
+    if latest:
+        st.session_state[conv_key] = latest["id"]
+    return bool(latest)
+
+
+def _voice(iid: str, conv_key: str) -> None:
     """Optional microphone panel. Typed chat below keeps working whatever happens here."""
     with st.expander("🎤 Voice", expanded=False):
         st.caption("Speak your question. Audio is processed in memory and never stored. "
@@ -59,8 +77,6 @@ def _voice(iid: str, conv_key: str, convs: list[dict[str, Any]]) -> None:
                    "After speaking, press Refresh to show the voice turns above.")
         voice_panel.render(iid, st.session_state.get(conv_key))
         if st.button("Refresh conversation", key=f"voice_refresh_{iid}"):
-            if convs and not st.session_state.get(conv_key):
-                st.session_state[conv_key] = convs[-1]["id"]
             st.rerun()
 
 

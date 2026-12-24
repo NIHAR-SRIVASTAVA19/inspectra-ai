@@ -125,6 +125,10 @@ def chat(inspection_id: str, text: str, conversation_id: str | None) -> dict[str
                    json={"text": text, "conversation_id": conversation_id})
 
 
+def start_conversation(inspection_id: str) -> dict[str, Any]:
+    return request("POST", f"/inspections/{inspection_id}/conversations")
+
+
 def list_conversations(inspection_id: str) -> list[dict[str, Any]]:
     return request("GET", f"/inspections/{inspection_id}/conversations")
 

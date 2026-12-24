@@ -29,10 +29,21 @@ def _limit_text(threshold: object) -> str | None:
     return None
 
 
+def _reading_text(a: AnalysisResultOut, unit: str, data: dict[str, object]) -> str:
+    """One reading, for a question about a moment ("at 10:20")."""
+    text = (f"{a.sensor_name} ({unit}) reading at {a.window_start:%Y-%m-%d %H:%M} UTC: "
+            f"{_fmt(a.min_value)} (CSV row {data['source_row_number']})")
+    if limit := _limit_text(data.get("threshold")):
+        text += f"; {limit}, so {'outside' if a.exceedance_count else 'within'} the limit"
+    return text + "."
+
+
 def telemetry_text(a: AnalysisResultOut) -> str:
     """Deterministic sentence built only from stored numbers (the LLM may quote these)."""
     data = a.analysis_data or {}
     unit = str(data.get("unit") or "")
+    if data.get("source_row_number") is not None:
+        return _reading_text(a, unit, data)
     parts = [f"{a.sensor_name} ({unit}) between {a.window_start:%Y-%m-%d %H:%M} and "
              f"{a.window_end:%H:%M} UTC: min {_fmt(a.min_value)}, "
              f"max {_fmt(a.max_value)}, "

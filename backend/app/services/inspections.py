@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db.models import Inspection
 from app.repositories import inspections as repo
+from app.repositories import reports as report_repo
 from app.schemas.inspection import InspectionCreate, InspectionUpdate
 from app.services.inspection_rules import InvalidTransitionError, check_transition
 
@@ -37,6 +38,10 @@ def update_inspection(db: Session, inspection: Inspection, data: InspectionUpdat
         raise InvalidTransitionError("A completed inspection cannot be changed")
     if new_status is not None:
         check_transition(inspection.status, new_status)  # type: ignore[arg-type]
+        if (new_status == "completed" and inspection.status != "completed"
+                and not report_repo.has_approved(db, inspection.id)):
+            raise InvalidTransitionError(
+                "Approve a report first: an inspection is completed by its approved report")
         now = datetime.now(UTC)
         if new_status == "in_progress" and inspection.status != "in_progress":
             inspection.started_at = now

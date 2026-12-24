@@ -293,16 +293,17 @@ def test_chat_can_generate_a_draft_report_when_allowed(client: TestClient,
     assert len(client.get(f"/api/v1/inspections/{prepared['iid']}/reports").json()) == 1
 
 
-def test_voice_emotion_appears_as_an_uncertain_ml_signal(client: TestClient,
-                                                         prepared: dict[str, Any]) -> None:
+def test_report_never_states_the_inspectors_emotion(client: TestClient,
+                                                     prepared: dict[str, Any]) -> None:
     with _db() as db:
         messages = list(db.scalars(select(Message).where(Message.role == "user")
                                    .order_by(Message.created_at)))
         messages[0].emotion_label, messages[0].emotion_confidence = "angry", 0.8
-        messages[1].emotion_label, messages[1].emotion_confidence = "sad", 0.3  # too unsure
         db.commit()
-    signals = _sections(_generate(client, prepared["iid"]).json())["model_signals"]
+    report = _generate(client, prepared["iid"])
+    assert "angry" not in report.text  # the assignment forbids inferring a psychological state
+    signals = _sections(report.json())["model_signals"]
     emotion = [s for s in signals if s["text"].startswith("Speech emotion model")]
-    assert len(emotion) == 1 and "'angry' heard in 1 voice turn(s)" in emotion[0]["text"]
-    assert "Uncertain tone hint" in emotion[0]["text"]
+    assert len(emotion) == 1 and "ran on 1 voice turn(s)" in emotion[0]["text"]
+    assert "uncertain tone hint" in emotion[0]["text"]
     assert emotion[0]["provenance"] == "ml_signal"

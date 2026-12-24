@@ -32,7 +32,8 @@ TRANSIENT_STATUS = frozenset({408, 425, 429, 500, 502, 503, 504})
 _TRANSIENT_WORDS = ("UNAVAILABLE", "RESOURCE_EXHAUSTED", "DEADLINE_EXCEEDED", "timed out",
                     "timeout", "temporarily", "overloaded", "connection reset",
                     "connection aborted")
-_DAILY_QUOTA = re.compile(r"per\s*day|PerDay|daily", re.IGNORECASE)
+DAILY_QUOTA = "daily quota exhausted"
+_DAILY_QUOTA_WORDS = re.compile(r"per\s*day|PerDay|daily", re.IGNORECASE)
 _RETRY_HINTS = (re.compile(r"retry in (\d+(?:\.\d+)?)\s*s", re.IGNORECASE),
                 re.compile(r"retryDelay['\"]?\s*:\s*['\"]?(\d+(?:\.\d+)?)s", re.IGNORECASE))
 
@@ -96,8 +97,8 @@ def classify(exc: BaseException) -> Failure:
                 hint = float(m.group(1))
                 break
     status = _status_of(exc)
-    if status == 429 and _DAILY_QUOTA.search(message):
-        return Failure(False, "daily quota exhausted")
+    if status == 429 and _DAILY_QUOTA_WORDS.search(message):
+        return Failure(False, DAILY_QUOTA)
     if status is not None:
         if status in TRANSIENT_STATUS:
             return Failure(True, f"HTTP {status}", hint)

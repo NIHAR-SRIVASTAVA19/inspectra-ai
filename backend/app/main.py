@@ -1,9 +1,12 @@
 """FastAPI entrypoint."""
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 
 from app.api import (
     assets,
@@ -19,11 +22,19 @@ from app.api import (
 )
 from app.api.health import router as health_router
 from app.config import Settings
+from app.db.session import get_session_factory
+from app.ingestion import pipeline
 from app.ingestion.registry import register_all
+
+log = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    try:
+        pipeline.recover_interrupted(get_session_factory())
+    except Exception as exc:  # the API still starts; /health reports the database
+        log.warning("could not check for interrupted files: %s", type(exc).__name__)
     yield
     await voice.close_all()  # hang up any live voice calls on shutdown
 
@@ -34,6 +45,13 @@ _origins = [o.strip() for o in Settings().cors_origins.split(",")]
 app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["*"],
                    allow_headers=["*"])
 app.include_router(health_router)
+
+
+@app.exception_handler(OperationalError)
+async def database_unavailable(_: Request, exc: OperationalError) -> JSONResponse:
+    log.error("database unavailable: %s", type(exc.orig).__name__)
+    return JSONResponse({"detail": "The database is unavailable. Please try again shortly."}, 503)
+
 
 v1 = APIRouter(prefix="/api/v1")
 v1.include_router(health_router)

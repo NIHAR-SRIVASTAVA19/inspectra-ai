@@ -4,6 +4,7 @@ from typing import Any, Protocol
 
 from app.services.rate_limit import shared_limiter
 from app.services.retry import STANDARD, call_with_retry
+from app.services.token_usage import TokenUsage
 
 
 class LLMError(RuntimeError):
@@ -31,7 +32,12 @@ class GeminiLLM:
         self._model = model
         self._limiter = shared_limiter(model, max_rpm)
         self.name = f"gemini:{model}"
-        self.last_usage: dict[str, int] | None = None  # tokens of the latest call (tracing)
+        self._usage = TokenUsage()
+
+    @property
+    def last_usage(self) -> dict[str, int] | None:
+        """Tokens of the latest call made by this thread (tracing)."""
+        return self._usage.value
 
     def _call(self, system: str, user: str) -> str:
         self._limiter.wait()
@@ -39,13 +45,11 @@ class GeminiLLM:
                        "system_instruction": system, "temperature": 0.1}
         resp = self._client.models.generate_content(
             model=self._model, contents=user, config=config)
-        meta = getattr(resp, "usage_metadata", None)
-        if meta is not None:
-            self.last_usage = {"input": int(getattr(meta, "prompt_token_count", 0) or 0),
-                               "output": int(getattr(meta, "candidates_token_count", 0) or 0)}
+        self._usage.add(resp)
         return str(resp.text or "").strip()
 
     def generate_json(self, system: str, user: str) -> str:
+        self._usage.reset()
         try:
             return call_with_retry(lambda: self._call(system, user), STANDARD, service="gemini")
         except Exception as exc:

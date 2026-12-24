@@ -8,6 +8,7 @@ from typing import Any
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _PHONE = re.compile(r"(?<!\w)\+?\d[\d\s().-]{7,}\d(?!\w)")
+_DATE_START = re.compile(r"\d{4}-\d{2}-\d{2}(?!\d)")  # a timestamp, not a phone number
 MAX_TEXT = 200  # characters of any free text that may be traced
 
 
@@ -27,7 +28,8 @@ class Redactor:
 
     def text(self, value: str, limit: int | None = MAX_TEXT) -> str:
         out = _EMAIL.sub("[email]", value)
-        out = _PHONE.sub("[phone]", out)
+        out = _PHONE.sub(
+            lambda m: m.group() if _DATE_START.match(m.group()) else "[phone]", out)
         if self._names:
             out = self._names.sub("[name]", out)
         if limit is not None and len(out) > limit:

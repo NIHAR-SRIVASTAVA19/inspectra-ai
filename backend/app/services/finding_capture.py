@@ -10,8 +10,8 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel, Field, ValidationError
 
-from app.services.answer_service import _numbers
 from app.services.llm_service import LLMError, LLMService
+from app.services.number_check import unsupported_numbers
 
 log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 2
@@ -53,7 +53,7 @@ def draft_finding(llm: LLMService, user_text: str) -> FindingDraft:
             out = _Extracted.model_validate(json.loads(raw))
         except (ValueError, ValidationError):
             continue
-        if _numbers(out.title + " " + out.description) <= _numbers(user_text):
+        if not unsupported_numbers(f"{out.title}. {out.description}", user_text):
             return FindingDraft(out.title.strip(), out.description.strip(), "ai",
                                 "llm_interpretation")
         log.warning("finding capture rejected: LLM introduced a number")

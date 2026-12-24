@@ -175,6 +175,10 @@ def test_review_validation_and_guards(client: TestClient,
     listed = client.get(f"/api/v1/inspections/{iid}/findings").json()
     assert all(f["provenance"] != "human_confirmed" for f in listed
                if f["status"] == "pending_review")
-    for status in ("findings_review", "completed"):
-        client.patch(f"/api/v1/inspections/{iid}", json={"status": status})
+    # complete the inspection the only way there is: an approved report on another finding
+    client.post(f"/api/v1/inspections/{iid}/findings", json={"title": "x", "description": "y"})
+    client.patch(f"/api/v1/inspections/{iid}", json={"status": "findings_review"})
+    report = client.post(f"/api/v1/inspections/{iid}/reports/generate").json()["id"]
+    for step in ("submit", "approve"):
+        assert client.post(f"/api/v1/reports/{report}/{step}").status_code == 200
     assert client.patch(f"/api/v1/findings/{fid}", json={"action": "confirm"}).status_code == 409

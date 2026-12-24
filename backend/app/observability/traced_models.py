@@ -12,22 +12,24 @@ from app.services.vlm_service import VisionService
 T = TypeVar("T")
 
 
-def _traced(name: str, model: str, input_chars: int, call: Callable[[], T]) -> T:
+def _traced(name: str, model: str, input_chars: int, call: Callable[[], T],
+            usage: Callable[[], dict[str, int] | None] = lambda: None) -> T:
     start = now()
     try:
         result = call()
     except Exception as exc:
-        _record(name, model, start, input_chars, type(exc).__name__)
+        _record(name, model, start, input_chars, type(exc).__name__, usage())
         raise
-    _record(name, model, start, input_chars, None)
+    _record(name, model, start, input_chars, None, usage())
     return result
 
 
 def _record(name: str, model: str, start: datetime, input_chars: int,
-            error: str | None) -> None:
+            error: str | None, usage: dict[str, int] | None) -> None:
     turn = active_turn()
     if turn:
-        turn.generation(name, model, start, now(), input_chars, 0, None, error)
+        turn.count(usage)
+        turn.generation(name, model, start, now(), input_chars, 0, usage, error)
 
 
 class TracedEmbeddings:
@@ -48,13 +50,18 @@ class TracedVision:
         self._inner = inner
         self.name = inner.name
 
+    def _usage(self) -> dict[str, int] | None:
+        found: dict[str, int] | None = getattr(self._inner, "last_usage", None)
+        return found
+
     def caption(self, image_jpeg: bytes) -> str:
-        return _traced("vision_caption", self.name, 0, lambda: self._inner.caption(image_jpeg))
+        return _traced("vision_caption", self.name, 0, lambda: self._inner.caption(image_jpeg),
+                       self._usage)
 
     def interpret(self, image_jpeg: bytes, question: str) -> VisualAnswer:
         return _traced("vision_interpret", self.name, len(question),
-                       lambda: self._inner.interpret(image_jpeg, question))
+                       lambda: self._inner.interpret(image_jpeg, question), self._usage)
 
     def describe_figure(self, image_png: bytes) -> str:
         return _traced("vision_figure", self.name, 0,
-                       lambda: self._inner.describe_figure(image_png))
+                       lambda: self._inner.describe_figure(image_png), self._usage)

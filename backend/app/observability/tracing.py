@@ -39,6 +39,13 @@ class TurnTrace:
 
     trace_id: str = ""
 
+    def __init__(self) -> None:
+        self.tokens: dict[str, int] = {}  # totals of the turn; empty when none were reported
+
+    def count(self, usage: dict[str, int] | None) -> None:
+        for name, n in (usage or {}).items():
+            self.tokens[name] = self.tokens.get(name, 0) + n
+
     def step(self, name: str, start: datetime, end: datetime,
              metadata: dict[str, Any] | None = None, error: str | None = None) -> None: ...
 
@@ -89,6 +96,7 @@ def now() -> datetime:
 # ---- Langfuse implementation ------------------------------------------------------------
 class LangfuseTurn(TurnTrace):
     def __init__(self, trace: Any, redactor: Redactor, trace_id: str) -> None:
+        super().__init__()
         self._trace, self._red = trace, redactor
         self.trace_id = trace_id
 
