@@ -1,0 +1,88 @@
+services:
+  db:
+    restart: unless-stopped
+    image: postgres:16
+    environment:
+      POSTGRES_USER: inspectra
+      POSTGRES_PASSWORD: inspectra
+      POSTGRES_DB: inspectra
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init_langfuse_db.sql:/docker-entrypoint-initdb.d/init_langfuse_db.sql
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inspectra"]
+      interval: 5s
+      retries: 10
+
+  langfuse:
+    restart: unless-stopped
+    image: langfuse/langfuse:2
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://inspectra:inspectra@db:5432/langfuse
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: dev-secret-change-me
+      SALT: dev-salt-change-me
+      TELEMETRY_ENABLED: "false"
+      # headless first-run setup: org, project, keys and a local login (dev-only credentials)
+      LANGFUSE_INIT_ORG_ID: inspectra
+      LANGFUSE_INIT_ORG_NAME: Inspectra
+      LANGFUSE_INIT_PROJECT_ID: inspectra
+      LANGFUSE_INIT_PROJECT_NAME: inspectra-ai
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-inspectra-dev}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-inspectra-dev}
+      LANGFUSE_INIT_USER_EMAIL: admin@inspectra.local
+      LANGFUSE_INIT_USER_NAME: admin
+      LANGFUSE_INIT_USER_PASSWORD: inspectra-admin
+
+  # Relay for voice: the browser cannot reach the API container's address, so WebRTC audio goes
+  # browser -> turn -> api. Published on this machine only; the password is for local dev.
+  turn:
+    restart: unless-stopped
+    image: coturn/coturn:4.6
+    command: >-
+      --log-file=stdout --lt-cred-mech --fingerprint --realm=inspectra
+      --user=inspectra:inspectra-turn --no-cli --no-tls --no-dtls
+      --min-port=49160 --max-port=49200
+    ports: ["127.0.0.1:3478:3478/udp", "127.0.0.1:3478:3478/tcp"]
+
+  api:
+    restart: unless-stopped
+    build: {context: ., dockerfile: Dockerfile.backend}
+    env_file: .env
+    environment:
+      LANGFUSE_HOST: http://langfuse:3000
+      STORAGE_ROOT: /data/storage
+      CHROMA_PATH: /data/chroma
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 10s
+      start_period: 60s
+      retries: 5
+    volumes:
+      - appdata:/data
+      - ./models:/app/models:ro   # Piper voice + emotion model (python scripts/download_models.py)
+
+  ui:
+    restart: unless-stopped
+    build: {context: ., dockerfile: Dockerfile.backend}
+    command: ["streamlit", "run", "frontend/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    environment:
+      API_BASE_URL: http://api:8000/api/v1            # server-side calls from Streamlit
+      PUBLIC_API_BASE_URL: http://localhost:8000/api/v1  # calls made by the browser (voice)
+      TURN_URL: turn:127.0.0.1:3478                      # relay the browser sends audio to
+      TURN_USERNAME: inspectra
+      TURN_PASSWORD: inspectra-turn
+    depends_on: [api, turn]
+    ports: ["8501:8501"]
+
+volumes:
+  pgdata:
+  appdata:
