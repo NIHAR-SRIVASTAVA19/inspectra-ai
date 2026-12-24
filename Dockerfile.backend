@@ -4,14 +4,19 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg libgl1 libglib2.0-0 \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-# CPU-only torch keeps the image ~2 GB smaller than the default CUDA wheel
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+# CPU-only torch keeps the image ~2 GB smaller than the default CUDA wheel.
+# Exact, tested versions. Installed before the code is copied, so a code change rebuilds in
+# about a minute instead of downloading everything again.
+COPY requirements.lock ./
+RUN pip install --no-cache-dir torch -c requirements.lock \
+    --index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir -r requirements.lock
 COPY pyproject.toml alembic.ini ./
 COPY backend ./backend
 COPY frontend ./frontend
 COPY eval ./eval
 COPY .streamlit ./.streamlit
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir --no-deps .
 ENV PYTHONPATH=/app/backend:/app
 # Train the intent classifier at build time (deterministic, ~1 min) so no artefact is shipped
 RUN cd backend && python -m ml.train_intent

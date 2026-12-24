@@ -9,7 +9,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./scripts/init_langfuse_db.sql:/docker-entrypoint-initdb.d/init_langfuse_db.sql
-    ports: ["5433:5432"]
+    ports: ["127.0.0.1:5433:5432"]  # this machine only: the password is for local dev
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U inspectra"]
       interval: 5s
@@ -20,7 +20,7 @@ services:
     image: langfuse/langfuse:2
     depends_on:
       db: {condition: service_healthy}
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     environment:
       DATABASE_URL: postgresql://inspectra:inspectra@db:5432/langfuse
       NEXTAUTH_URL: http://localhost:3000
@@ -59,7 +59,7 @@ services:
       CHROMA_PATH: /data/chroma
     depends_on:
       db: {condition: service_healthy}
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]  # there is no login, so not reachable from the network
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
       interval: 15s
@@ -68,7 +68,9 @@ services:
       retries: 5
     volumes:
       - appdata:/data
-      - ./models:/app/models:ro   # Piper voice + emotion model (python scripts/download_models.py)
+      - ./models:/app/models   # Piper voice + emotion model, saved here by scripts/download_models.py
+      - ./scripts:/app/scripts:ro
+      - ./data/synthetic:/app/data/synthetic:ro   # demo evidence, uploaded by scripts/seed_demo.py
 
   ui:
     restart: unless-stopped
@@ -81,7 +83,7 @@ services:
       TURN_USERNAME: inspectra
       TURN_PASSWORD: inspectra-turn
     depends_on: [api, turn]
-    ports: ["8501:8501"]
+    ports: ["127.0.0.1:8501:8501"]
 
 volumes:
   pgdata:

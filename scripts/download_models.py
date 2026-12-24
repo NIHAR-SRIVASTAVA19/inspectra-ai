@@ -1,8 +1,10 @@
 """Download model files that are too large to commit (run once).
 
-  python scripts/download_models.py            # Piper voice (~63 MB) + SER model (~378 MB)
+  docker compose run --rm --no-deps api python scripts/download_models.py
 
-Licences are recorded in docs/models_and_data.md.
+Piper voice (~63 MB) + SER model (~378 MB), saved in ./models. Files already there are kept.
+
+Licences are recorded in docs/MODELS_AND_DATA.md.
 """
 import sys
 import urllib.request
@@ -21,8 +23,10 @@ def download(url: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 0:
         print(f"already present: {dest.name}")
         return
-    print(f"downloading {dest.name} ...")
-    urllib.request.urlretrieve(url, dest)  # noqa: S310 - fixed https URL
+    print(f"downloading {dest.name} ...", flush=True)
+    partial = dest.with_name(dest.name + ".part")  # an interrupted download is never kept
+    urllib.request.urlretrieve(url, partial)  # noqa: S310 - fixed https URL
+    partial.replace(dest)
     print(f"  {dest.stat().st_size / 1e6:.1f} MB")
 
 

@@ -1,7 +1,7 @@
 """Seed the demo: asset ASSET-012 (Server Rack R-12), an in-progress inspection, and all synthetic
 evidence uploaded and processed through the public API.
 
-    python scripts/seed_demo.py [--api http://localhost:8000/api/v1] [--skip-video]
+    docker compose exec api python scripts/seed_demo.py [--skip-video]
 
 Video processing makes ~33 Gemini caption calls and takes a few minutes on the free tier
 (12 requests/minute). Everything uploaded here is synthetic."""
@@ -69,8 +69,9 @@ def main() -> int:
                       mime)}, data={"document_role": role} if role else None)
         r.raise_for_status()
         http.post(f"/evidence/{r.json()['id']}/process").raise_for_status()
-        print(f"  uploaded + processing: {path.name}")
+        print(f"  uploaded + processing: {path.name}", flush=True)
 
+    print("waiting for processing (the video takes a few minutes) ...", flush=True)
     rows = wait_done(http, iid)
     for r in rows:
         print(f"  {r['processing_status']:9} {r['file_name']}"
