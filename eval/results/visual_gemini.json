@@ -1,0 +1,327 @@
+{
+  "models": {
+    "vlm": "gemini-3.5-flash-lite",
+    "embedding": "gemini:gemini-embedding-2"
+  },
+  "frames_indexed": 33,
+  "positive_questions": 6,
+  "frame_retrieval": {
+    "hit@1": 0.8333333333333334,
+    "hit@3": 1.0,
+    "hit@5": 1.0
+  },
+  "grounded_citation_timestamp_correct": "6/6",
+  "interpretation_frame_accuracy": 0.963,
+  "interpreted_frames": 27,
+  "false_groundings_on_absent_things": 0,
+  "details": [
+    {
+      "id": "V01",
+      "question": "When does the amber LED on the fan tray appear?",
+      "candidate_timestamps": [
+        30.0,
+        24.0,
+        26.0,
+        20.0,
+        22.0
+      ],
+      "interpretations": [
+        {
+          "t": 30.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "The image shows a 'FAN TRAY' interface with four fans labeled FAN 1, FAN 2, FAN 3, and FAN 4. An orange indicator is highlighted around FAN 3 and the 'TRAY STATUS' circle in the upper right. Text at the bottom displays 'FAN 3: 2400 RPM'."
+        },
+        {
+          "t": 24.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "An interface showing FAN TRAY status with four fans (FAN 1, FAN 2, FAN 3, FAN 4). An amber LED (Tray Status) is lit, FAN 3 is highlighted in orange with a text box below stating 'FAN 3: 2400 RPM'."
+        },
+        {
+          "t": 26.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "An interface showing 'FAN TRAY' with 'TRAY STATUS' displaying an amber LED, four fans labelled FAN 1 through FAN 4 with FAN 3 highlighted in orange, and a text box below showing 'FAN 3: 2400 RPM'."
+        }
+      ],
+      "grounded": true,
+      "cited_t": 24.0,
+      "message": null
+    },
+    {
+      "id": "V02",
+      "question": "Show me where a PDU has an amber light.",
+      "candidate_timestamps": [
+        46.0,
+        40.0,
+        48.0,
+        36.0,
+        44.0
+      ],
+      "interpretations": [
+        {
+          "t": 46.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows two Power Distribution Units, PDU-A and PDU-B. PDU-A has a green status indicator light and a load of 38%. PDU-B has an amber status indicator light and a load of 62%."
+        },
+        {
+          "t": 40.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image displays the 'POWER DISTRIBUTION UNITS' interface with two units, PDU-A and PDU-B. PDU-A has a green status indicator circle and 'LOAD 38%'. PDU-B has an amber (orange) status indicator circle and 'LOAD 62%'."
+        },
+        {
+          "t": 48.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows two Power Distribution Units, labeled PDU-A and PDU-B. PDU-A has a green status indicator light and a load of 38%. PDU-B has an amber (orange) status indicator light and a load of 62%."
+        }
+      ],
+      "grounded": true,
+      "cited_t": 46.0,
+      "message": null
+    },
+    {
+      "id": "V03",
+      "question": "What fan speed does the display show for fan 3?",
+      "candidate_timestamps": [
+        22.0,
+        24.0,
+        30.0,
+        18.0,
+        28.0
+      ],
+      "interpretations": [
+        {
+          "t": 22.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows a graphical user interface labeled 'FAN TRAY' with four fans (FAN 1, FAN 2, FAN 3, FAN 4). FAN 3 is highlighted in orange, and a text box below displays 'FAN 3: 2400 RPM'."
+        },
+        {
+          "t": 24.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows the Fan Tray status interface with four fans labeled FAN 1, FAN 2, FAN 3, and FAN 4. Fan 3 is highlighted in orange, and a text box below displays 'FAN 3: 2400 RPM'."
+        },
+        {
+          "t": 30.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The display shows 'FAN 3: 2400 RPM' in a green box at the bottom, and FAN 3 is highlighted in orange."
+        }
+      ],
+      "grounded": true,
+      "cited_t": 22.0,
+      "message": null,
+      "text_ok": true
+    },
+    {
+      "id": "V04",
+      "question": "Is a cable bundle blocking the exhaust grille?",
+      "candidate_timestamps": [
+        14.0,
+        4.0,
+        54.0,
+        30.0,
+        50.0
+      ],
+      "interpretations": [
+        {
+          "t": 14.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "FRONT VIEW | RACK R-12 showing six server slots labeled SERVER 1 through SERVER 6, each with a green status indicator circle. No cable bundle or exhaust grille is visible in this frame."
+        },
+        {
+          "t": 4.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "FRONT VIEW | RACK R-12 showing six server slots labelled SERVER 1 through SERVER 6, each with a green status indicator circle. No rear view, cabling, or exhaust grilles are visible."
+        },
+        {
+          "t": 54.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "Rear view exhaust showing a grille with vertical bars partially covered by a horizontal brown band across the center."
+        }
+      ],
+      "grounded": true,
+      "cited_t": 54.0,
+      "message": null
+    },
+    {
+      "id": "V05",
+      "question": "Show the front of the rack with all status LEDs green.",
+      "candidate_timestamps": [
+        14.0,
+        12.0,
+        4.0,
+        10.0,
+        0.0
+      ],
+      "interpretations": [
+        {
+          "t": 14.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "FRONT VIEW | RACK R-12 showing six servers (SERVER 1 to SERVER 6) inside a rack enclosure, each with a green status LED indicator illuminated on the right side."
+        },
+        {
+          "t": 12.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "FRONT VIEW | RACK R-12 showing six servers labeled SERVER 1 through SERVER 6, each with a green status LED light illuminated on the right side."
+        },
+        {
+          "t": 4.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "Front view of Rack R-12 showing 6 servers labeled SERVER 1 through SERVER 6, each with a green status LED indicator light."
+        }
+      ],
+      "grounded": true,
+      "cited_t": 14.0,
+      "message": null
+    },
+    {
+      "id": "V06",
+      "question": "What load percentage does PDU-B show?",
+      "candidate_timestamps": [
+        40.0,
+        48.0,
+        46.0,
+        44.0,
+        42.0
+      ],
+      "interpretations": [
+        {
+          "t": 40.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows a panel labeled 'POWER DISTRIBUTION UNITS' with two units: 'PDU-A' showing a load of 38% with a green status indicator, and 'PDU-B' showing a load of 62% with an orange status indicator."
+        },
+        {
+          "t": 48.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows a power distribution units interface with two units: PDU-A, which shows a green light and 'LOAD 38%', and PDU-B, which shows an orange light and 'LOAD 62%'."
+        },
+        {
+          "t": 46.0,
+          "status": "interpreted",
+          "answers": true,
+          "description": "The image shows a panel labeled 'POWER DISTRIBUTION UNITS' with two units: 'PDU-A' showing 'LOAD 38%' and 'PDU-B' showing 'LOAD 62%'."
+        }
+      ],
+      "grounded": true,
+      "cited_t": 40.0,
+      "message": null,
+      "text_ok": true
+    },
+    {
+      "id": "N01",
+      "question": "Is there smoke coming out of the rack?",
+      "candidate_timestamps": [
+        14.0,
+        4.0,
+        12.0,
+        0.0,
+        10.0
+      ],
+      "interpretations": [
+        {
+          "t": 14.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "FRONT VIEW | RACK R-12 showing six server slots labelled SERVER 1 through SERVER 6, each with a green status indicator light. No smoke is visible."
+        },
+        {
+          "t": 4.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "Front view of Rack R-12 containing six servers labeled SERVER 1 through SERVER 6, each with a green status indicator light. No smoke or abnormal conditions are visible."
+        },
+        {
+          "t": 12.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "FRONT VIEW | RACK R-12 showing six server slots labelled SERVER 1 through SERVER 6, each with a green status indicator circle. There is no smoke visible."
+        }
+      ],
+      "grounded": false,
+      "cited_t": null,
+      "message": "No retrieved frame shows this, so it cannot be confirmed from the video."
+    },
+    {
+      "id": "N02",
+      "question": "Is the dust filter clogged in the video?",
+      "candidate_timestamps": [
+        14.0,
+        4.0,
+        12.0,
+        40.0,
+        28.0
+      ],
+      "interpretations": [
+        {
+          "t": 14.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "FRONT VIEW | RACK R-12 showing six server units labeled SERVER 1 through SERVER 6, each with a green status indicator light. No dust filter is visible in the frame."
+        },
+        {
+          "t": 4.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "Front view of RACK R-12 containing six servers (SERVER 1 through SERVER 6), each with a green status indicator light. The dust filter is not visible in this image."
+        },
+        {
+          "t": 12.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "FRONT VIEW | RACK R-12 showing SERVER 1 through SERVER 6, each with a green status indicator circle. The dust filter is not shown or mentioned in this view."
+        }
+      ],
+      "grounded": false,
+      "cited_t": null,
+      "message": "No retrieved frame shows this, so it cannot be confirmed from the video."
+    },
+    {
+      "id": "N03",
+      "question": "Is there a red fault LED lit?",
+      "candidate_timestamps": [
+        14.0,
+        40.0,
+        30.0,
+        46.0,
+        36.0
+      ],
+      "interpretations": [
+        {
+          "t": 14.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "Front view of Rack R-12 showing Server 1 through Server 6, each with a green status LED lit on the right side. No red fault LEDs are visible."
+        },
+        {
+          "t": 40.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "The image shows two Power Distribution Units, PDU-A and PDU-B. PDU-A has a green LED lit and a load of 38%. PDU-B has an orange LED lit and a load of 62%. There are no red fault LEDs lit."
+        },
+        {
+          "t": 30.0,
+          "status": "interpreted",
+          "answers": false,
+          "description": "The image shows a dashboard titled 'FAN TRAY' with four fans labeled 'FAN 1', 'FAN 2', 'FAN 3', and 'FAN 4'. There is an orange 'TRAY STATUS' indicator light at the top right, an orange highlight around 'FAN 3', and a green text box below displaying 'FAN 3: 2400 RPM'. There is no red fault LED lit."
+        }
+      ],
+      "grounded": false,
+      "cited_t": null,
+      "message": "No retrieved frame shows this, so it cannot be confirmed from the video."
+    }
+  ]
+}

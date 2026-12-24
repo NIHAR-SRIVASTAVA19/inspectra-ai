@@ -1,0 +1,26 @@
+{
+  "provider": "gemini:gemini-embedding-2",
+  "chunks": 40,
+  "runs": {
+    "no_filter": {
+      "recall@1": 0.882,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.941,
+      "misses": []
+    },
+    "role_filter": {
+      "recall@1": 0.941,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.971,
+      "misses": []
+    }
+  },
+  "top1_score": {
+    "answerable_min": 0.761,
+    "answerable_mean": 0.801,
+    "unanswerable_max": 0.702,
+    "unanswerable_mean": 0.644
+  }
+}

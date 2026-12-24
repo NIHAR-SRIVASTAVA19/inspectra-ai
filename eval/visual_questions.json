@@ -1,0 +1,17 @@
+[
+  {"id": "V01", "q": "When does the amber LED on the fan tray appear?",
+   "valid": [[18, 35]], "expect_text": null},
+  {"id": "V02", "q": "Show me where a PDU has an amber light.",
+   "valid": [[35, 50]], "expect_text": null},
+  {"id": "V03", "q": "What fan speed does the display show for fan 3?",
+   "valid": [[18, 35]], "expect_text": "2400"},
+  {"id": "V04", "q": "Is a cable bundle blocking the exhaust grille?",
+   "valid": [[50, 65]], "expect_text": null},
+  {"id": "V05", "q": "Show the front of the rack with all status LEDs green.",
+   "valid": [[0, 15]], "expect_text": null},
+  {"id": "V06", "q": "What load percentage does PDU-B show?",
+   "valid": [[35, 50]], "expect_text": "62"},
+  {"id": "N01", "q": "Is there smoke coming out of the rack?", "valid": [], "expect_text": null},
+  {"id": "N02", "q": "Is the dust filter clogged in the video?", "valid": [], "expect_text": null},
+  {"id": "N03", "q": "Is there a red fault LED lit?", "valid": [], "expect_text": null}
+]

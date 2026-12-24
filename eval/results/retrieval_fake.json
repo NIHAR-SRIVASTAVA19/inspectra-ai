@@ -1,0 +1,33 @@
+{
+  "provider": "fake:hashed-bow-256",
+  "chunks": 40,
+  "runs": {
+    "no_filter": {
+      "recall@1": 0.471,
+      "recall@3": 0.647,
+      "recall@5": 0.824,
+      "mrr": 0.594,
+      "misses": [
+        "Q06",
+        "Q13",
+        "Q16"
+      ]
+    },
+    "role_filter": {
+      "recall@1": 0.529,
+      "recall@3": 0.824,
+      "recall@5": 0.882,
+      "mrr": 0.691,
+      "misses": [
+        "Q06",
+        "Q16"
+      ]
+    }
+  },
+  "top1_score": {
+    "answerable_min": 0.295,
+    "answerable_mean": 0.435,
+    "unanswerable_max": 0.503,
+    "unanswerable_mean": 0.365
+  }
+}
