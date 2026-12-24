@@ -3,8 +3,8 @@
 Record the screen with your voice-over. Do a dry run first; video questions take 15–40 s on the
 free tier, so ask them early and talk over the wait, or trim the pause when editing.
 
-**Before recording:** `docker compose up -d db langfuse`, run the API and UI natively (README §5)
-so voice works, run `python scripts/seed_demo.py`, open Langfuse in a second tab, allow the
+**Before recording:** `docker compose up -d`, run `python scripts/seed_demo.py`, ask one throwaway
+voice question (the first one loads the emotion model and takes about 25 s), open Langfuse in a second tab, allow the
 microphone, close anything showing personal data.
 
 | Time | Show | Say |

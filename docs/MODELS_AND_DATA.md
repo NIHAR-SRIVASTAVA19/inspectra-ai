@@ -53,6 +53,7 @@ scripts next to it.
 | `telemetry_r12.csv` | `make_telemetry.py` (seeded) | 2 h at 1-minute samples; fan 3 degrades about 10:20, then exhaust temperature rises. Includes injected defects: missing values, one unparseable and one duplicate timestamp |
 | `docs/R12_Cooling_Power_Environmental_Manual.pdf` | `make_documents.py` | 4-page manual; its limits equal `thresholds.yaml` |
 | `docs/IR-2026-0214…`, `IR-2026-0719…`, `INC-2026-031…` | `make_documents.py` | three one-page past reports |
+| `docs_extra/R12_Fan_Log_Tables_and_Charts.pdf`, `R12_Scanned_Service_Record.pdf` | `make_documents_extra.py` | a PDF with a table and a chart, and a scanned page, to test table, figure and OCR reading; facts listed in `ground_truth.json` |
 | `video/demo_r12.mp4` + narration + ground truth | `make_video.py` | 65 s, four scenes, amber LED visible 18 s to 50 s, fan display 6150 to 2400 RPM; narration by Piper |
 
 The video's ground-truth JSON (when the LED is amber) is what makes visual timestamps testable.
