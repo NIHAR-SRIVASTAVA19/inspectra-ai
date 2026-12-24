@@ -1,0 +1,8 @@
+# Alarm thresholds used by deterministic telemetry analysis (approved configuration).
+# Source: synthetic manual "R-12 Cooling & Environmental Limits" (generated in M2b with these
+# same numbers). Inlet temperature follows the ASHRAE recommended envelope (<= 27 C).
+temperature_inlet:   {max: 27.0, unit: C,   source: "Manual section 4.1 (inlet temperature limit)"}
+temperature_exhaust: {max: 38.0, unit: C,   source: "Manual section 4.2 (exhaust temperature limit)"}
+fan_speed:           {min: 3000, unit: rpm, source: "Manual section 5.1 (minimum fan speed)"}
+power_draw:          {max: 5000, unit: W,   source: "Manual section 6.1 (circuit power limit)"}
+humidity:            {min: 20.0, max: 80.0, unit: "%", source: "Manual section 4.3 (humidity range)"}
