@@ -1,0 +1,500 @@
+Why do server racks need hot aisle and cold aisle separation?
+Explain how a cooling fan controls airflow in a rack.
+What does a rising inlet temperature usually indicate?
+How does a PDU differ from a UPS?
+Why would a fan get louder over time?
+What does an amber status LED typically mean on a server?
+Can you explain what thermal throttling is?
+What causes high humidity in a data hall and why is it a problem?
+Explain RPM in the context of cooling fans.
+Why is power draw important to monitor on a rack?
+What is the purpose of blanking panels in a cabinet?
+Help me understand what a redundant power supply does.
+How does a temperature probe actually measure the air?
+Why do fans spin faster when the CPU gets hot?
+What's the difference between inlet and exhaust temperature?
+Why is low humidity risky for electronics?
+Explain how airflow gets blocked in a crowded rack.
+What does it mean when a fan reports zero RPM?
+I don't understand what static electricity has to do with low humidity, can you explain?
+Why do dust filters matter for rack cooling?
+What does the term thermal margin mean?
+Why would power draw spike when fans ramp up?
+Briefly, what is a PDU?
+How do intelligent PDUs report load?
+What does it mean when a UPS is on battery?
+Could you explain what a rack unit is?
+Why does a failed fan affect neighbouring servers?
+What is the dew point and why do data centres care?
+Describe how a server's temperature sensors are laid out.
+Why is a fan curve used instead of a fixed speed?
+What would cause an amber LED to blink instead of stay solid?
+Tell me why overloaded power circuits trip.
+How does airflow direction relate to server orientation?
+Explain what a cooling fan tachometer signal is.
+What does it mean if two temperature sensors disagree?
+Why do old thermal paste layers cause overheating?
+What is the typical meaning of a red LED on a power supply?
+How come a warm rack can still be inside the normal range?
+What happens inside a server when its fan fails?
+What is inrush current?
+Why do we care about the power factor of a PDU?
+Please explain what a sensor threshold is.
+What does an ambient temperature alarm actually protect against?
+Why do fans produce a high-pitched whine?
+What's the reason behind keeping rack doors perforated?
+How does a hot-swappable fan tray work?
+Explain the relationship between fan speed and noise.
+Why can high exhaust temperature be normal under heavy load?
+What does the manual mean by derating?
+Is a humming noise from a PDU something to worry about, and what causes it?
+Why is it bad for the intake air to recirculate?
+How does a temperature rise affect disk lifetime?
+Explain what the term hot swap means.
+What do the different colours of a status LED generally represent?
+Why do racks need grounding?
+How does a UPS decide when to switch to battery?
+What does it mean when a sensor reading flatlines?
+Define fan redundancy for me.
+Why does the manual recommend a minimum clearance behind the rack?
+Can you walk me through why electrical load is not evenly spread across phases?
+Why do some racks have chimney exhausts?
+What is the difference between watts and amps for rack power?
+How does a thermal camera differ from a temperature probe?
+What is airflow impedance?
+Explain what a fan failure alarm is based on.
+Why would the exhaust be much hotter than the inlet?
+What does an overheating warning tell the operator?
+Why do we label cables and ports?
+How exactly does dust shorten fan lifespan?
+Is it normal for fan speed to fluctuate, and why?
+What is the role of a baffle inside a chassis?
+Explain what electromagnetic noise from a PDU means.
+Why does ambient temperature matter more than CPU temperature for planning?
+What does a drop in power draw suggest technically?
+What makes an amber light different from a green one on a switch?
+Give me the theory behind variable speed fans.
+How do thermal sensors in a PDU work?
+Why can a single hot server heat its neighbours?
+Why is humidity kept between a certain range in data centres?
+What does the word throttling mean for a processor?
+What's the reasoning for redundant cooling units?
+What are the usual causes of an intermittent fan fault?
+Tell me what a load balancer on a PDU phase does.
+What happens electrically when a power supply fails?
+Explain how a differential temperature is used in cooling.
+Why do manuals specify torque values for rack screws?
+How are sensor tolerances defined and why do they matter?
+Why do we calibrate temperature sensors?
+In simple terms, what is an intake filter?
+Why does heat rise, and how does that matter for top-of-rack equipment?
+What is the purpose of a hygrometer?
+Why do some alarms latch until reset?
+What do the abbreviations on the PDU display stand for?
+What makes rack airflow turbulent?
+Why do sensor readings drift over years?
+Could you clarify how the exhaust sensor differs from the intake sensor?
+Why can overheating shut a server off by itself?
+How does a fan's pulse width modulation control speed?
+What's the logic behind separating power and data cabling?
+Is a slow fan more dangerous than a stopped fan, in principle?
+What is the engineering reason for a maximum rack weight?
+Could you explain how a temperature gradient forms across a rack?
+Why do manufacturers rate PDUs by amperage?
+How do humidity sensors age?
+Explain why a clogged filter raises the fan RPM.
+Why does the power draw vary with CPU utilisation?
+What does cooling capacity mean for a data hall?
+Let me understand how a temperature alarm threshold is usually chosen.
+What's the point of a fan speed warning level?
+How does airflow short-circuiting reduce efficiency?
+Why would a thermal sensor read high right after a fan stops?
+What's an exhaust plenum?
+How is a hot spot different from a general overtemperature?
+What does an uneven load across PDUs signal in theory?
+Why is it a bad idea to leave empty slots unblocked?
+What is meant by ambient conditions in the manual?
+Why do rack fans come in pairs?
+What is a heat sink doing in a server?
+How would you describe the function of a power supply unit?
+What does cfm mean for fans?
+Explain simply how a smoke detector in a data hall works.
+Why do voltage sags occur?
+Why does the manual say to keep humidity below a certain percentage?
+What is thermal inertia in a server room?
+What does it mean that a fan is stalling?
+Why are ground loops a concern?
+What can cause a PDU to show unbalanced phases?
+What is the difference between a warning and a critical alarm on a sensor?
+Walk me through how data centres keep temperature stable.
+What causes sudden temperature spikes in a rack?
+How is humidity measured accurately?
+Why do cooling units cycle on and off?
+Why does a missing blanking panel matter technically?
+What is a heat load?
+Could you explain a cooling failure cascade?
+Why are batteries in a UPS temperature sensitive?
+What is a fan's static pressure?
+Explain why warm air returns to the intake.
+Why does low airflow show up as a high delta T?
+What principle do thermistors work on?
+What is the point of keeping spare fans on site, technically speaking?
+Describe how power is distributed inside a rack.
+What does it mean when a status LED is off completely?
+Why do sensor values sometimes read as null?
+Explain the term baseline temperature.
+Why is a louder fan a possible early sign of trouble?
+How can I tell, conceptually, if a temperature rise is gradual or sudden?
+Explain what rack density means.
+What is the cause of coil whine in a power supply?
+Please explain what the cooling system manual means by recirculation.
+Why do PDUs have circuit breakers?
+How does humidification work in a server hall?
+What are common reasons for an alarm LED turning amber?
+Could you explain the term fault tolerance?
+What does a high fan duty cycle tell us in general?
+How can airflow be visualised?
+Help me understand temperature compensation in sensors.
+What's the rationale for hot aisle containment?
+Why do UPS units need periodic battery tests?
+Describe the physical difference between axial and centrifugal fans.
+Explain thermal conductivity as it relates to heat sinks.
+Why do some servers idle at high fan speed?
+What is the typical failure mode of electrolytic capacitors in power supplies?
+What does current imbalance on a PDU imply?
+What does the term critical load mean?
+Are there reasons a fan would spin but not move air?
+Why is rack temperature measured at several heights?
+How do you explain a gradual climb in power draw?
+What is the idea behind predictive maintenance?
+Why does a rack's front door matter for airflow?
+What makes a fan tray hot swappable?
+What's the physical meaning of an amber warning LED versus a red fault LED?
+Why does an overloaded rack become unstable?
+What is airflow bypass?
+How does a fan know when to speed up?
+Why is a flickering status LED a concern in principle?
+Explain what makes humidity swing during the day.
+Can you describe how a rack's cooling path works from intake to exhaust?
+Can you explain in simple terms why a rack that has a failed fan can overheat much faster than the rest of the servers around it in the hall?
+I keep hearing about thermal throttling in data centres, so what actually happens inside a processor when it gets too hot and why does performance drop?
+What is the physical reason that low humidity in a server hall increases the risk of electrostatic discharge damaging sensitive components inside the equipment?
+I would like to understand how hot aisle and cold aisle containment improve cooling efficiency compared with a room where the racks simply face the same direction.
+Why would the fans in a server run faster even though the room temperature has not changed, and what does that usually mean about the airflow path?
+Help me understand why a power supply that is working near its maximum rating tends to run hotter and fail earlier than one at moderate load.
+What exactly is the difference between a warning threshold and a critical threshold on a temperature sensor, and why do vendors define both?
+Could you describe how a UPS keeps servers running during an outage and why the batteries inside it need to be kept at a stable temperature?
+Why does dust building up on a filter cause the fan speed to increase, and at what point does that become a problem for the equipment?
+Explain how a PDU measures the current going through each outlet and why those readings can differ from what the servers report themselves.
+What is dew point?
+Why do fans whine?
+Explain thermal throttling.
+What's a blanking panel for?
+What does RPM mean?
+What is a UPS?
+Why does heat build up?
+Define hot aisle.
+What's airflow bypass?
+Explain redundancy briefly.
+What is power factor?
+How do thermistors work?
+whats a pdu
+what does RH mean
+why do racks get hot spots
+how do cooling fans work
+Why does leaving empty rack units open hurt cooling?
+How does air recirculation happen behind a cabinet?
+What is meant by bypass airflow?
+Why is the back of a rack hotter than the front?
+Why should the two temperatures differ at all?
+What does a large gap between intake and exhaust air suggest in general?
+What would a very small temperature rise across a server imply?
+Why is high humidity harmful to circuit boards?
+How does condensation form inside equipment?
+How does corrosion start on electrical contacts?
+What is electrostatic discharge and why should I care?
+Why does dry air increase static?
+What is the relationship between fan RPM and airflow?
+Does doubling fan speed double the cooling?
+Why does fan power rise so steeply with speed?
+What makes a bearing start to whine?
+Why would a fan vibrate after years of service?
+How can dust unbalance a fan blade?
+What does a stalled fan do to nearby components?
+Why do servers have more than one fan?
+What does N plus one redundancy mean?
+Explain redundant cooling in simple terms.
+What is a hot swappable part?
+Why can some components be swapped while powered?
+What is thermal throttling?
+Why would a processor slow itself down when warm?
+What happens to electronics that run hot for months?
+How does heat shorten capacitor life?
+Why do electrolytic capacitors dry out?
+What is a thermal runaway in a battery?
+Why do lead acid batteries swell?
+How does a lithium battery differ from a lead acid one in a UPS?
+What does a UPS do during a brownout?
+What is the difference between online and line interactive UPS?
+Why stagger server startup after an outage?
+What does a circuit breaker actually protect?
+What is the difference between watts and volt-amps?
+Explain power factor to me.
+Why is power draw not constant on a server?
+What makes a server use more electricity under load?
+Why might idle servers still consume significant power?
+What is the meaning of kilowatt hours compared with kilowatts?
+How is PUE calculated and what does it tell us?
+What is a CRAC unit?
+How does a CRAH differ from a CRAC?
+Why is the floor raised in some data halls?
+What is containment in a data centre?
+How does a perforated tile direct cold air?
+Why are perforated doors used on racks?
+What does a temperature sensor physically measure?
+How does a thermocouple work?
+Why do sensors drift over time?
+What is calibration and why is it needed?
+Why might two sensors at the same spot disagree slightly?
+What causes a sensor to report noisy values?
+Explain sampling interval for monitoring data.
+Why would there be a gap in a sensor log in general?
+What is hysteresis in an alarm?
+Why do alarms use a delay before triggering?
+What is the logic behind having two threshold levels?
+What does a blinking amber light usually signify?
+What is the meaning of a solid red indicator on hardware?
+Why do devices use a green light for healthy state?
+What is a baseboard management controller?
+How does IPMI report hardware health?
+What is SNMP used for in monitoring?
+What does a watchdog timer do?
+Why are cables separated into power and data runs?
+How can poor cable management affect temperature?
+What is electromagnetic interference and where does it come from?
+Why is grounding important for a metal cabinet?
+What is a bonding strap for?
+Why does a loose power connector generate heat?
+What is arc flash?
+How does resistance at a terminal cause burning smells?
+What does a burning plastic smell usually indicate?
+Why might equipment emit a high pitched whine?
+What causes coil whine?
+Is a humming sound from a transformer normal and why?
+What does the term mean time between failures mean?
+Why do hard drives dislike vibration?
+How does altitude affect air cooling?
+Why is thinner air worse at removing heat?
+How does heat transfer by convection work here?
+What is the role of a heat sink?
+Why is thermal paste used?
+What is liquid cooling and when is it used?
+How does a rear door heat exchanger work?
+What is free cooling?
+Why are data halls usually kept at a moderate temperature rather than very cold?
+What is the downside of overcooling a room?
+Why does the recommended temperature range have a lower bound?
+What standard guidance exists on server inlet temperature and why?
+Explain what an environmental envelope is.
+What does derating mean for a power supply?
+Why shouldn't a circuit be loaded to its full rating?
+What is phase balancing?
+Why does an unbalanced three phase load matter?
+What is harmonic distortion?
+How does a surge protector absorb spikes?
+What is a transfer switch for?
+Why do facilities have both UPS and generators?
+How does a battery runtime estimate work?
+Why does runtime drop faster at high load?
+What is depth of discharge?
+What makes a rack weight limit important?
+Why put heavy equipment at the bottom of a cabinet?
+What is the reason for anti tip feet?
+Why do fans run at full speed right after boot?
+Why does a server get loud when a sensor fails?
+How is airflow direction determined on a switch?
+What goes wrong when a switch exhausts into the cold aisle?
+Why is mixing airflow directions in one rack a bad idea?
+What is delta T?
+Explain heat density per rack.
+How is cooling capacity measured?
+What does one ton of refrigeration mean?
+How does refrigerant remove heat?
+Why would a compressor short cycle?
+What does a clogged filter do to static pressure?
+What is static pressure in fan terms?
+Why can a fan spin fast yet move little air?
+What is a fan's operating point?
+What is the tach wire for on a fan connector?
+Why might a fan controller ramp up without extra load?
+What could make exhaust temperature oscillate in principle?
+Why do temperatures lag behind changes in workload?
+How quickly does a rack typically heat up if cooling stops and why?
+What is the significance of a sustained upward trend compared with a brief spike?
+Why are averages sometimes misleading for temperature monitoring?
+What is an outlier in sensor data?
+Explain the difference between accuracy and precision for a probe.
+Why does placement of a sensor change the reading?
+Where is inlet air usually measured and why there?
+What makes exhaust readings higher near the top of a rack?
+Why does warm air rise and how does it matter for cabinets?
+How does a water leak detector sense water?
+What is a smoke aspiration system?
+Why are clean agent suppressants used instead of water?
+What is the risk of zinc whiskers?
+How do contaminants in air damage electronics?
+Why is cardboard discouraged in a server room?
+What is the point of an airflow management plan?
+Explain firmware and why it is updated.
+How does a redundant power feed work?
+What is A and B feed wiring?
+Why should dual power supplies go to different strips?
+What does load sharing between power supplies mean?
+Why would one supply in a pair run warmer?
+What is the difference between a fault and a warning state?
+Why can a warning clear itself?
+What does latching alarm mean?
+Explain root cause versus symptom for overheating.
+What typically links rising humidity to cooling problems?
+Why would a failing humidifier matter to servers?
+What happens to fans when ambient temperature rises?
+Why does a blocked rear vent raise the front temperature too?
+How does a neighbouring hot rack affect this kind of equipment in general?
+Can you teach me the basics of rack cooling?
+I don't understand what airflow management is, explain it.
+Make me understand why redundancy matters.
+Give me a short primer on UPS types.
+What's the science behind fan cooling?
+What's the theory of static build up?
+In plain words, what is relative humidity?
+What is absolute humidity compared to relative?
+Why does relative humidity fall when air warms up?
+How are dew point and temperature related?
+Tell me the reason electronics fail in damp air.
+What does inlet temperature tell us about a room?
+Is a higher fan speed a sign of a problem or just normal control, and why?
+What is normal behaviour for fans under changing load, conceptually?
+What is meant by a degraded state?
+How does a smart strip measure current?
+What is a current transformer?
+Why do outlets on a PDU have individual breakers sometimes?
+What is the difference between metered and switched power strips?
+What does a C13 connector do that a C19 doesn't?
+Why are locking power cords used?
+What is fibre bend radius and why care?
+Why does crushing a cable cause errors?
+What is crosstalk?
+Why is shielding used on some network cables?
+What's the purpose of a patch panel?
+How does a server rack differ from a network cabinet?
+What is a KVM switch?
+What is out of band management?
+Why do monitoring systems poll rather than wait?
+What is the advantage of event driven alerts?
+How does an infrared camera detect a hot joint?
+What is emissivity?
+Why can shiny metal mislead a thermal camera?
+What is an anemometer for?
+How is airflow volume estimated?
+What is the meaning of CFM?
+Why is noise level measured in decibels?
+Why does a failing fan change its pitch?
+What does grinding noise from a fan normally point to?
+What is preventive maintenance compared with predictive?
+How can vibration analysis predict failure?
+What is condition monitoring?
+why does dust matter so much
+why is amber worse than green
+how come the exhaust is warmer
+whats the diff between ups and pdu
+explane hot aisle containment
+how does a temprature probe work
+What does it generally mean if power draw climbs while load stays flat?
+What might a slow rise in fan RPM over weeks indicate as a concept?
+Why is it bad for a cabinet door to be left open in contained aisles?
+What is the effect of a missing side panel on airflow?
+How does a brush strip help with cooling?
+What is the function of an air dam?
+Why are vertical power strips mounted at the rear?
+What is meant by front to back cooling?
+How does side to side cooling work?
+Explain the chimney effect in a ducted cabinet.
+What is a thermal gradient?
+Why do CPUs tolerate more heat than batteries?
+Why do batteries prefer room temperature?
+How much does battery life suffer from heat and why?
+What is float charging?
+What is sulfation?
+Why do old batteries fail under load even though they show full?
+Explain internal resistance of a battery.
+What does a self test on a UPS check?
+How does a fuse differ from a breaker?
+What is earth leakage?
+What is residual current protection?
+Why does a neutral conductor get hot with harmonics?
+How does a switch mode power supply work?
+What is efficiency rating on a power supply?
+Why do lightly loaded supplies waste energy?
+What is the meaning of an 80 Plus label?
+What is the general cause of fan tray failures?
+What does MTTR stand for and why does it matter?
+How are alarm severities usually ranked?
+What's the concept behind escalation?
+Why document near misses?
+What is a single point of failure?
+How does a heartbeat signal show a device is alive?
+What happens during a graceful shutdown?
+Why is a hard power cut risky for disks?
+How do solid state drives differ in heat output from spinning disks?
+Which parts of a server produce the most heat and why?
+Why do GPUs change the cooling picture?
+What is rack density planning?
+Why are hot spots hard to see from room sensors?
+What is computational fluid dynamics used for in data halls?
+How does a variable speed drive save energy?
+What is setpoint drift?
+How does a control loop keep temperature stable?
+What is overshoot in temperature control?
+What is the role of a PID controller in cooling?
+Why might two cooling units fight each other?
+What is demand fighting in humidity control?
+How does a desiccant work?
+What does an economiser do?
+Why is filtered outside air a concern for humidity?
+What does pressure differential between aisles achieve?
+How can I think about airflow like water flow?
+What's the underlying reason for keeping cables off the floor plenum?
+Why do obstructions under the floor create uneven cooling?
+What is the reason servers measure their own temperature internally as well?
+How is internal component temperature different from room temperature?
+What's junction temperature?
+Why do memory modules need airflow too?
+How does a baffle inside a server guide air?
+Why should server covers stay closed while running?
+What is pressure drop across a rack?
+Why do densely packed cables raise temperatures?
+What does a dirty coil do in a cooling unit?
+Why does a low refrigerant charge reduce cooling?
+What is chilled water supply temperature?
+Why does a cooling unit need a condensate pump?
+How can a blocked drain lead to humidity trouble?
+What's the difference between sensible and latent cooling?
+What happens during a humidification cycle?
+Why can ultrasonic humidifiers leave residue?
+What is particulate contamination?
+How does sulphur in air affect silver contacts?
+What is a corrosion coupon?
+Why is seismic bracing used?
+What does ingress protection rating describe?
+What is the meaning of nameplate power?
+Why is actual draw usually below nameplate power?
+What is stranded capacity?
+What does redundancy level 2N mean?
+How does a static transfer switch differ from a mechanical one?
+What is a bypass for on a UPS, conceptually?
+What is total harmonic distortion?
+How does a generator synchronise with mains?
+Why does voltage matter for current draw?
+what is airflow
+what is a sensor
+Why does a cooling unit need regular servicing at all?

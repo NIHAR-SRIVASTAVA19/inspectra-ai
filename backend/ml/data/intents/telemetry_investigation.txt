@@ -1,0 +1,500 @@
+What is the current rack temperature?
+How hot did the equipment get during the recording window?
+Were there any readings above the temperature threshold?
+Check the latest power draw reading.
+What's the min and max humidity in this session's data?
+Is the rack temperature within the acceptable range?
+Did the fan RPM drop at any point?
+List all out-of-range sensor values.
+Plot-worthy question: how did temperature change over the capture period?
+What was the mean power consumption between 10:00 and 11:00?
+Is there an upward trend in exhaust temperature?
+How many times did the temperature exceed the limit?
+Compare power draw in the first hour to the last hour.
+Any abnormal readings in the monitoring data?
+When did the humidity peak?
+Give me the sensor statistics for fan speed.
+Could you show me the latest temperature reading?
+I want to know the current thermal condition of the rack.
+How high did the power draw go?
+Did any sensor report missing values?
+Are there gaps in the telemetry file?
+What's the lowest fan RPM recorded?
+Was the temperature stable throughout?
+Show me the readings that crossed the threshold.
+What time did the temperature first go above 30 degrees?
+Average humidity over the whole recording?
+How does the afternoon temperature compare with the morning?
+Is the power draw trending down?
+Tell me the peak exhaust temperature and when it occurred.
+Did the fan speed correlate with the rise in temperature?
+Look at the CSV and tell me which sensors look abnormal.
+How many valid readings are there for the temperature sensor?
+How hot is it running right now?
+Which sensor had the most exceedances?
+What did the humidity sensor read at its highest point?
+Is the fan RPM steady or erratic?
+Has the inlet temperature been rising over the last few hours?
+Summarise the measurements recorded for this rack.
+Was there a sudden drop in any sensor reading?
+Did the exhaust temp ever exceed the warning level?
+Number of readings outside the safe window?
+Is anything out of range in the sensor data I uploaded?
+What was the temperature between 09:30 and 10:15?
+Tell me the standard deviation, or at least the spread, of the fan speed readings.
+Any spikes in the load?
+Show the humidity values that were invalid.
+Were the readings consistent across the three temperature probes?
+What was the highest reading on any sensor?
+Compare today's humidity readings to yesterday's within the file.
+Did the cooling fans hit maximum RPM?
+Which time window had the highest power consumption?
+Is the temperature climbing steadily or in jumps?
+Give me an overview of the monitoring data.
+How warm was the rack at the start of the capture?
+Did the fan speed ever hit zero?
+What's the latest humidity value?
+Between 14:00 and 15:00, what was the average exhaust temperature?
+Identify the time of the highest fan speed.
+Any anomalies in the equipment measurements?
+What happened to the temperature around noon?
+Check if any temperature readings were flagged invalid.
+How many rows in the telemetry had missing fan data?
+Show me when the power draw crossed 5 kilowatts.
+What threshold did you use for the temperature exceedance count?
+Was humidity above sixty percent at any point?
+How different is the maximum from the average temperature?
+How long was the temperature above the limit?
+Pull up the recorded RPM values.
+Analyse fan speed from 08:00 to 09:00.
+Did the sensors record any gaps larger than a few minutes?
+Which sensor looks unhealthy based on the readings?
+Tell me the average temp.
+Was the exhaust temperature always higher than inlet?
+Give me every reading over the alarm level.
+How steady was the power draw?
+What are the temperature numbers for the last 30 minutes of the file?
+Is humidity trending up?
+Looking at the data, did fan speed increase when the temperature rose?
+What's the temperature delta between inlet and exhaust?
+Highest wattage recorded?
+How do the first and second halves of the recording differ in temperature?
+Were there repeated spikes in fan RPM?
+What's the humidity at the end of the file?
+Give me the temperature exceedances with timestamps.
+Did power consumption ever go below the baseline?
+Compare fan speed on fan one and fan two.
+Show readings where the value was missing or invalid.
+Evaluate whether the sensor data is trustworthy.
+Check how many samples the CSV holds for each sensor.
+What was the median exhaust temperature?
+Is there any sensor that flatlined?
+Did the temperature fall back under the limit afterwards?
+Max fan RPM in this dataset?
+When was the rack at its coolest?
+Is the temperature still going up?
+What does the data say about the power draw at 10:45?
+Do humidity and temperature move together in the file?
+Was there a period with no telemetry at all?
+Quantify how many readings exceed the humidity limit.
+Give me the five hottest readings.
+Tell me the units used for each sensor in the CSV.
+Run an analysis of the data between the start and 10:30.
+How often did the fan speed change by more than 500 RPM?
+Does the telemetry show any sustained high temperature period?
+Did the exhaust temperature spike when the fans slowed?
+Report the min, max and average for all sensors.
+Show what the sensors measured while the video was recording.
+Do any readings look physically impossible?
+Check the inlet temp trend.
+How many readings are flagged as invalid?
+What was the lowest temperature in the dataset?
+Did the power draw trend with the temperature?
+Is any sensor reading missing for the hour after midday?
+Tell me how the thermal readings behaved.
+What fraction of the readings were out of tolerance?
+Was there a point at which both temperature and power peaked?
+What exactly was the power usage in the last reading?
+Show me the telemetry findings.
+Were the fans spinning faster at the end than at the start?
+At what time was the maximum humidity?
+Do the monitoring numbers support what I'm hearing from the fans?
+Look at the temperature data for ASSET-012 and highlight problems.
+Is the load balanced between the two power feeds in the data?
+Give the average and the maximum fan speed side by side.
+Did the temperature probe on the top of the rack read higher than the bottom?
+What's the recorded exhaust temperature at its peak?
+Interpret the numbers in the CSV for me, which ones are unusual?
+How much has humidity changed through the capture?
+Did the readings return to normal after the spike?
+What is the overall range of the power draw?
+Between which times was the fan speed lowest?
+What does the data show about the temperature after the fan slowed?
+Which hour had the highest average temperature?
+Anything weird in the sensor values?
+What was the humidity when the temperature peaked?
+Could you check the telemetry for sudden jumps?
+How do the readings compare against the manual's limits?
+Do you see temperatures above 35 degrees in the data?
+How many minutes did the exhaust stay over its limit?
+Check for outliers in the power readings.
+What was the lowest humidity reading?
+Show the most recent five sensor measurements.
+What's the temperature trend in the final ten minutes?
+Anything unusual in the thermal profile of this rack?
+Summarise the data from the humidity sensor.
+Tell me which sensor has the most missing values.
+What's the delta between the highest and lowest temperature recorded?
+Did fan speed hold steady when the load went up?
+Show every time the power draw exceeded the baseline by ten percent.
+What were the readings at exactly 10:20?
+What was the recorded temperature when the amber LED appeared in the video?
+How did the exhaust temperature behave while the fans were slow?
+Is the cooling keeping the intake below the limit according to the data?
+Average the power draw by hour.
+What are the extremes in the readings?
+How reliable are the humidity readings in this file?
+Tell me whether the fan speed readings ever dipped below the threshold.
+What is the trend in the load?
+Are there any timestamps out of order in the data?
+Give me a table of the min, max and mean per sensor.
+What did the power sensor read right at the end?
+How much of the capture window was the temperature above normal?
+Did we get readings for all four sensors?
+Which sensor had the largest swing?
+Is the humidity within the recommended range throughout?
+Look at fan RPM versus exhaust temperature.
+What's the latest value for each sensor?
+Which minutes saw the sharpest temperature rise?
+Anything outside limits in the last hour of the readings?
+Calculate the average inlet temperature across the recording.
+What was the humidity in the first reading?
+Is the average fan speed lower than the rated speed?
+Are the measured values consistent with a healthy rack?
+Check how many telemetry rows were rejected during validation.
+Did power draw remain below the limit the whole time?
+What was the temperature doing right before the fan speed fell?
+Is power draw higher now than when we began recording?
+Any chance the humidity readings went above the limit?
+Find the hottest minute in the data.
+How many sensors reported usable values?
+Looking at the uploaded telemetry file, tell me the minimum, maximum and average exhaust temperature and how many readings went over the alarm limit.
+Between ten and eleven in the morning, how did the fan speed change compared to the temperature, and was there a point where the fans slowed while it got hotter?
+Can you compare the average power draw in the first half of the recording with the second half and tell me whether the load went up or down?
+I want to know whether any of the humidity readings were outside the allowed range, and if so at what times and by how much.
+Were there any gaps or invalid rows in the sensor data, and which sensors were affected by the missing values?
+How hot did the inlet get at its peak, what time was that, and what were the fan RPM values at that exact moment?
+Check all the sensors in the CSV and list the ones that ever crossed their thresholds along with the number of exceedances for each of them.
+Does the data show the temperature climbing steadily across the whole capture, or does it jump suddenly at some point during the session?
+Latest temperature?
+Max fan RPM?
+Average power draw?
+Humidity min and max?
+Any readings over limit?
+Hottest reading?
+Missing values count?
+Show the readings.
+Temperature trend?
+Lowest fan speed?
+Power peak?
+Threshold exceedances?
+How much power did the rack draw last month?
+What were the temperature readings yesterday?
+Do we have humidity figures from last summer?
+What was the fan speed a week ago?
+What was the energy use of this cabinet last year?
+What did the exhaust sensor read last Tuesday?
+Power figures for the previous quarter?
+How warm did this rack run during autumn?
+temp now?
+current humidity
+fan rpm latest
+power reading pls
+What value is the inlet probe reporting at the end of the data?
+Give me the last exhaust temperature sample.
+How warm is the air going in right now according to the sensors?
+What's the exhaust sitting at?
+What was the highest inlet temperature recorded?
+Lowest exhaust temperature in this capture?
+Peak power draw during the session?
+Minimum wattage seen?
+Average fan speed for the recording?
+What is the mean inlet temperature?
+Median humidity in the data?
+What's the spread of the exhaust values?
+How far apart were the max and min RPM?
+At what time did the temperature peak?
+When did the fan speed bottom out?
+What timestamp shows the highest power usage?
+What happened to the readings around 10:15?
+Show sensor values between 09:00 and 09:30.
+What was the humidity at 11:45?
+Exhaust temperature during the first ten minutes?
+How did the values change in the last half hour of data?
+Is the temperature going up or down over the capture?
+Is the fan speed stable?
+Are the humidity readings drifting?
+Plot-wise, what direction is power heading?
+Did the temperature recover after the peak?
+How long did it stay above the limit?
+When did the first threshold breach occur?
+When was the last exceedance?
+Were any critical level readings logged by the sensors?
+Count the warning level samples.
+Which sensors crossed their limits today?
+Is any sensor currently out of range?
+Are we within the safe band for humidity right now?
+Is the power draw over the allowed maximum in this data?
+Has the fan dropped below its minimum speed in the readings?
+How close did the inlet get to the threshold?
+What threshold applies to the exhaust reading and did we pass it?
+Check the sensor log for spikes.
+Any sudden drops in fan RPM in the data?
+Find the biggest jump between consecutive samples.
+Is there a step change in the power signal?
+Do the readings look noisy?
+Are there flat lines that suggest a stuck sensor?
+Were there dropouts in the monitoring feed?
+How many samples are missing?
+Is there a gap in the timeline of the CSV?
+How long was the longest gap in readings?
+Which channel lost data?
+How many rows does the sensor file contain?
+What time range does the telemetry cover?
+What's the sampling interval in the uploaded data?
+Did inlet and exhaust rise together?
+How big is the difference between intake and exhaust temperature in the data?
+Does power draw track the temperature here?
+When the fan speed fell, what did power do?
+Compare humidity at the start and end of the log.
+Compare the first and second half of the session.
+Is today's exhaust average higher in the second hour?
+Give me all the stats for inlet temperature.
+Full summary of the sensor data please.
+What do the measurements say?
+Interpret the trend in the readings for this rack.
+Is anything alarming in the numbers?
+Are the numbers okay?
+Is this rack running hot at the moment?
+Is it overheating according to the data?
+Is it too humid in there per the sensors?
+Is the fan actually spinning at normal speed per the log?
+Is the unit drawing unusual power?
+Did we exceed 27 degrees at the intake?
+Any sample above 40 on the exhaust?
+Was humidity ever under 20 percent?
+Did RPM ever read zero?
+Did power go above 5000 watts?
+How many minutes was the fan under 2000 RPM?
+What share of the samples were out of range?
+Tell me the worst reading in the file.
+What's the most concerning value?
+Which metric changed the most?
+Which reading is furthest from its limit?
+Give me a health check from the sensor numbers.
+Run through the measurements and flag exceedances.
+Scan the CSV for anything out of the ordinary.
+Look at the logged values for this session.
+What does the telemetry show for the fans?
+What does the telemetry show for power?
+What does the telemetry show for moisture?
+Temperature statistics, please.
+Fan speed statistics for this capture.
+Power statistics for the session.
+Humidity summary from the sensors.
+Did the sensors pick up a heat event?
+When exactly did the heat event begin in the data?
+How fast did the temperature climb during that stretch?
+What rate of rise do the exhaust readings show?
+Was the rise gradual or sharp in the logged values?
+Did values return to baseline?
+What was the baseline before the spike?
+What were readings like just before the anomaly?
+What followed the fan speed drop in the numbers?
+Are there anomalies on the power channel?
+Show anomalous points on the humidity channel.
+Highlight the outliers in exhaust temperature.
+List timestamps where values exceeded limits.
+Give me the exact values that breached.
+Which reading triggered the warning?
+Is the latest value back under the limit?
+What's the newest data point?
+How recent is the last sample?
+What did the first sample read?
+Difference between starting and ending temperature?
+How much did RPM decline overall?
+By how much did power increase?
+Percentage change in fan speed over the recording?
+Temperature delta across the session?
+Are the inlet values steady around one level?
+How variable is the humidity?
+Do readings fluctuate a lot on power?
+Is there a correlation between fan RPM and exhaust heat in this file?
+Did anything happen to both power and temperature at the same moment?
+Which changed first, the fan speed or the temperature?
+Check whether the warm period lines up with low RPM.
+Pull the sensor values for the period of the fault.
+Read me today's numbers.
+Sensor values please.
+Latest readings?
+Current figures for this rack?
+Numbers for the exhaust.
+What's the data saying about inlet air?
+Give me the current wattage.
+How much power is it pulling right now?
+What's the RPM at present?
+How humid is it around the rack right now?
+How hot is it at the back according to the probe?
+Is the intake temperature acceptable at present?
+Any live issue in the readings?
+Are the thresholds being respected?
+Show threshold compliance for all sensors.
+Which limits did we break during this inspection?
+Summarise exceedances by sensor.
+How severe were the breaches in the data?
+Was the humidity excursion brief in the recorded values?
+Check the monitoring data for the amber period.
+What did the sensors record when the light came on?
+What were the readings at the time of the video warning?
+Quantify the temperature rise for me.
+Put numbers on the fan slowdown.
+I need the measured maximum for my note.
+What figure should I quote for peak exhaust heat?
+Give me the measured range for inlet temperature.
+Do the sensor files show the problem I'm feeling by hand?
+The rack feels hot, what do the readings actually say?
+The fan sounds slow, check the RPM numbers.
+It feels damp, what is the measured humidity?
+Verify with the telemetry whether power spiked.
+Can the data confirm an overheating episode?
+Does the log back up a fan problem?
+Is there evidence in the readings of a cooling failure?
+Look at the numbers and tell me if cooling held up.
+Did the cooling keep temperatures under control during the capture?
+How did the thermal readings behave overall?
+whats the temprature
+humidty level?
+fan sped now
+powr draw max
+any readins over limit
+exhast temp peak
+sensor data summery
+show me telemtry
+was there a spik
+trend of temprature pls
+how many exceedences
+missing value in data?
+Is there anything off in the measured humidity trend?
+Sensor check for the current session.
+Analyse the uploaded CSV.
+What stands out in the CSV?
+Summarise the CSV readings in numbers.
+Which column in the data has problems?
+Are the values in the spreadsheet within limits?
+How did the metrics look between noon and one?
+Give me readings for the middle of the session.
+What was going on with the sensors early in the capture?
+Toward the end, did temperature settle?
+Average inlet over the final fifteen minutes?
+Max exhaust after 10:30?
+Min RPM before 10:00?
+Power at the moment of peak temperature?
+Humidity when the fan was slowest?
+How many sensors are reporting?
+Which sensors have data for this inspection?
+Do we have fan speed measurements?
+Is there power data in the upload?
+Which sensor has the highest variance?
+Rank the sensors by number of breaches.
+Is inlet temperature more stable than exhaust in the data?
+Which side of the rack shows the larger increase in measured heat?
+Readings look fine to you?
+Anything out of spec in the measurements?
+What's out of bounds?
+Where did the values go wrong?
+Show the extremes for each sensor.
+Latest, lowest and highest humidity please.
+Current versus average power draw?
+Is the current exhaust value above the session average?
+How does the present fan speed compare with the start of the log?
+Has the temperature been above the warning line for long?
+For how many samples was the power above threshold?
+Did the alarm level for humidity get reached in the data?
+current inlet reading
+current exhaust reading
+max fan speed
+min fan speed
+average power
+peak humidity
+lowest humidity
+fan trend
+power trend
+humidity trend
+any anomalies
+any breaches
+threshold status
+sensor stats
+data gaps?
+missing readings?
+how hot did it get
+how slow did the fan go
+did humidity spike
+did power surge
+is temp rising
+is rpm falling
+latest sample time
+first sample time
+what's the delta
+What was the inlet doing when the exhaust peaked?
+Give the readings at the exact middle of the capture.
+At 09:45 what did each sensor read?
+Between 10:00 and 10:30, what was the highest exhaust value?
+From 11:00 onwards, did the fan recover?
+Before the fan slowed, what was the normal RPM?
+After the spike, where did the temperature level off?
+Over the last twenty samples, what's the average power?
+In the first hour, were there any exceedances?
+Is the second spike bigger than the first in the data?
+How many separate excursions were there?
+Did the values cross back and forth over the limit?
+Which metric breached first?
+Was more than one sensor out of range at once?
+Which readings are suspicious and possibly faulty?
+Could any value be an instrument error?
+Are there impossible values in the file?
+Any negative numbers in the readings?
+Are there duplicate timestamps in the data?
+Is the timeline continuous?
+How complete is the sensor data?
+What percentage of readings are missing?
+Give me the data quality picture.
+Which unit are the fan values in and what's the max?
+Highest wattage and when it happened?
+Lowest RPM and when it happened?
+Peak exhaust and what the inlet read then?
+Has the latest reading improved compared with the worst?
+How far above the limit was the worst value?
+How far below the minimum did the fan get?
+Did the temperature stay inside limits for most of the session?
+Is the rack currently in alarm based on the data?
+Would these readings count as a warning or critical?
+Give me only the breaches, not the normal values.
+Any reading I should worry about?
+Is cooling performance visible in these numbers?
+Has heat output changed according to the sensors?
+Does the sensor log show the rack stabilising?
+What happened to humidity while the temperature climbed?
+Measured values for ASSET-012 today?
+Telemetry for this rack please.
+Pull the numbers for the current session.
+Open the sensor readings.
+Give me the figures, no explanation needed.
+How did the inlet average compare to the exhaust average?
+What are the threshold values and where do we stand against them?
+Tell me the margin left before the temperature limit.
+How much headroom is there on power according to the readings?
+Is humidity nearer the upper or lower bound?
+Did anything odd occur overnight in the recorded data?
+Is there a slow creep in exhaust temperature?
+Do the last values show an upward drift?
+What is the fan doing in the most recent stretch of data?

@@ -1,0 +1,46 @@
+text,label
+"yo which box am i poking at, need its code",asset_information
+"boss wants maker + serial in the ticket, help",asset_information
+"not sure i picked the right cabinet in the app",asset_information
+"did my csv actually make it in?",asset_information
+"who's listed as doing this check",asset_information
+"dumb question but why does damp air even matter for servers",technical_explanation
+"my junior asked what a blanking panel is for, how do i put it",technical_explanation
+"help me get why more rpm means so much more noise",technical_explanation
+"the concept behind warning vs critical limits?",technical_explanation
+"is there a reason batteries hate warm rooms",technical_explanation
+"feels like deja vu, this fan thing came up already didn't it",historical_investigation
+"what did the guys before me write about this rack",historical_investigation
+"was the july mess ever properly closed out",historical_investigation
+"roll the footage to where the light changes",historical_investigation
+"any paper trail for that psu",historical_investigation
+"how toasty is it in there rn",telemetry_investigation
+"numbers on the fan pls, it sounds tired",telemetry_investigation
+"did anything go past the red line today",telemetry_investigation
+"were there holes in the sensor feed",telemetry_investigation
+"is the wattage creeping up or am i imagining it",telemetry_investigation
+"talk me through yanking the dead fan",procedure_lookup
+"what's the book say i do before cracking open the pdu",procedure_lookup
+"ups is screaming, what are my moves",procedure_lookup
+"is there an official way to mop up under a rack",procedure_lookup
+"need the safe order to power this thing back up",procedure_lookup
+"heads up, bottom fan's dead, stick that in",finding_recording
+"theres gunk all over the intake, jot it down",finding_recording
+"i can see a split cable by my left knee, keep a note",finding_recording
+"that burnt toast smell is back, put it on the list",finding_recording
+"door won't shut, make sure it's on file",finding_recording
+"right, turn all this into the writeup",report_generation
+"can i get a pdf for the client",report_generation
+"good to go, stamp the report as approved",report_generation
+"boss is waiting on the summary doc for this check",report_generation
+"redo the doc, i binned one finding",report_generation
+"cheers that's me sorted",general_conversation
+"hiya, you awake?",general_conversation
+"hang fire a tick",general_conversation
+"no worries, forget i spoke",general_conversation
+"what sort of stuff can i throw at you",general_conversation
+"any good takeaway round here?",out_of_scope
+"who's gonna win the league this year",out_of_scope
+"help me pick a present for my sister",out_of_scope
+"what's 15 percent tip on 64 quid",out_of_scope
+"fancy telling me how to make carbonara",out_of_scope

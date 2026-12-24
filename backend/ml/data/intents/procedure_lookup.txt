@@ -1,0 +1,500 @@
+How do I replace a failed cooling fan according to the manual?
+What are the steps to reset the PDU after a trip?
+Give me the checklist for a routine rack inspection.
+What safety precautions apply before opening the rack?
+Walk me through the temperature sensor calibration procedure.
+Steps for cleaning the dust filter?
+How should I safely power down a server in this rack?
+What does the manual say to do when the amber LED comes on?
+Procedure for swapping a hot-swap power supply.
+What PPE do I need for this inspection?
+Which steps should I follow to check fan operation?
+How do I test the UPS battery per the maintenance guide?
+Tell me the recommended inspection sequence for a server rack.
+What's the correct way to clear a fan fault alarm?
+Instructions for checking the airflow direction.
+How do I verify that cable connections are secure?
+Outline the shutdown procedure for emergency cooling failure.
+Procedure to replace the humidity sensor?
+How do I inspect the PDU outlets safely?
+Give me the steps for resetting the temperature alarm threshold.
+Walk me through a visual inspection of the front panel.
+What is the process to restart a fan tray?
+Where do I find the torque specs and how do I apply them?
+How am I supposed to log a lockout on the rack?
+Please read the steps for checking the exhaust sensor.
+What are the required checks before closing out an inspection?
+Can I get the step-by-step for replacing a rack-mounted switch?
+Procedure for measuring the inlet temperature manually.
+What is the correct sequence to restore power after an outage?
+How to safely handle a swollen UPS battery?
+List the steps to verify the cooling unit is running.
+Manual steps for cleaning fan blades, please.
+Show me the ESD precautions.
+What's the drill when a status LED turns red?
+How do I remove a faulty server from the rack?
+Which documents describe the PDU maintenance routine?
+What is the escalation procedure if a fire alarm triggers?
+Steps for reseating a power cable?
+How should I check the blanking panels?
+Instructions on inspecting the dust filter condition.
+How should I document the checks while following the manual?
+Is there a standard operating procedure for noisy fans?
+Tell me how to confirm the fans are rotating at the right speed.
+What do I do before touching any live equipment?
+Show the checklist for a thermal inspection.
+Steps to take a manual temperature reading with a handheld probe?
+How does the manual say to test the leak detector?
+What is the correct way to label a cable?
+Explain how to carry out a visual check for loose rails, step by step.
+Is there a procedure for inspecting the cabinet door seals?
+What should the order of checks be at the start of a session?
+Describe the recommended way to test the alarm outputs.
+What's the safe way to swap out a fan while the system is running?
+Maintenance steps for the cooling unit?
+How do I bring a rack back online after maintenance?
+Document procedure for verifying humidity sensor accuracy?
+What steps do I follow when a PDU shows a phase imbalance?
+What does the manual list for annual UPS servicing?
+Please outline the steps to check the redundancy of the power feeds.
+Where in the manual is the procedure for fan removal?
+Give me the quick inspection checklist for ASSET-012.
+Required steps before powering off the cabinet?
+How can I safely measure the current draw on a circuit?
+What are the manual's instructions for cleaning the exhaust grille?
+What's the procedure for testing thermal alarms?
+How to clear the dust from heat sinks without damaging components?
+Tell me what the maintenance guide says about checking the airflow.
+What should I verify when I reset an alarm?
+How do I inspect a UPS for signs of leakage?
+Step-by-step to tighten the rack mounting screws?
+What are the precautions for working near high-voltage equipment?
+What's the recommended action list when the fan RPM is too low?
+Show me what to do if the humidity is too high.
+How do I confirm the PDU's breaker rating?
+Describe the standard checklist before sign-off.
+What are the first response steps to a power loss?
+How to run a self-test on the power supply?
+Where can I find the reset instructions for the monitoring unit?
+What is the routine for checking the status lights?
+Detail the steps for diagnosing hot spots with a thermal camera.
+How is the inspection of the cable trays meant to be done?
+What do the guidelines say about wearing gloves around the fans?
+Procedure to safely isolate a faulty power feed?
+What's the process for returning a failed fan to the supplier?
+Are there instructions on recalibrating the humidity sensor?
+Is a checklist available for post-maintenance verification?
+List the safety steps for working at the rear of the cabinet.
+What has to be checked in a quarterly inspection?
+How do I walk through the visual checks for corrosion?
+Explain the recommended method for testing fan redundancy.
+Which steps apply when replacing the rack's air filter?
+How would you verify the temperature alarm works, per procedure?
+Can I get the instructions to restart the cooling controller?
+What does the manual instruct about cable bend radius?
+What is the correct sequence for powering up the servers?
+Instruction to power cycle a switch remotely?
+What are the steps in the incident response plan for an overheated rack?
+How should I perform the lamp test on the status LEDs?
+How to inspect the battery terminals in the UPS?
+Tell me how to read the PDU display, step by step.
+Is there a procedure for testing leak sensors under the raised floor?
+Show the process for rotating spare fans into service.
+Which checks are mandatory before starting work on the rack?
+What is the sequence for swapping a drive in the array?
+What does the checklist say for verifying firmware version?
+How do I measure the ambient humidity with a handheld meter?
+What should I do about excessive dust per the guidelines?
+Which tools does the manual say I should bring?
+Can you give me the instructions for finding a tripped circuit?
+Steps for verifying a sensor's replacement was successful?
+Describe how to check the ground connection.
+What does the procedure say if a fan keeps failing after replacement?
+How do I verify the airflow path is clear?
+Walk me through the post-inspection cleanup steps.
+What documents must be signed after maintenance?
+Where's the steps list to test the fire suppression interlock?
+How is the cooling system flushed, according to the guide?
+What are the steps for swapping a failed PSU in a redundant pair?
+What is the recommended way to label inspection evidence?
+How should a technician check a fan's rotation direction?
+What does the manual say to do when the UPS shows a fault code?
+Is it safe to work on a PDU while it's powered? What does the procedure say?
+What is the procedure for verifying the telemetry sensors are connected?
+How would I carry out the humidity check mentioned in the manual?
+What should happen first if smoke is seen coming from the rack?
+Take me through the steps to clear dust from the intake.
+Where do I find the commissioning steps for new equipment?
+Show me the instructions for checking the cooling fans' bearings.
+What's the way to isolate a rack from the network?
+What are the cautions when removing a heavy server from the cabinet?
+Steps to confirm the thermal paste was applied correctly?
+Is there a step for checking the PDU's firmware?
+How do I pass a post-maintenance temperature check?
+Which procedure applies to a fan speed warning?
+What does it say to do next after confirming an alarm?
+Please read me the emergency contact steps.
+How to test a temperature probe's accuracy with a reference?
+How to record the serial numbers during inspection, per procedure?
+What do I need to do to complete a thermal walk-through?
+What should I check on the front panel first?
+How should I use the handheld thermometer on the exhaust?
+What's the correct handling of a damaged power cable?
+Steps to restart the monitoring agent?
+Which actions does the guide list for a high humidity alarm?
+How can I replace a cooling fan without shutting down the rack?
+What does the maintenance manual say about air filter intervals?
+Provide the steps for mounting a new PDU.
+What is the checklist for verifying that the equipment is safe to leave?
+How should I proceed if the manual's step doesn't match what I see?
+How do I clear a latched alarm on the PDU?
+Show the order of operations for a full inspection.
+What's the standard way to check rack grounding bars?
+What is the step to confirm the fans are free of obstructions?
+Tell me the lockout procedure for the cooling unit.
+What are the steps involved in a UPS bypass?
+Can you list the visual inspection points from the manual?
+What is the approved method for cleaning LED panels?
+What's step one when an alarm appears during an inspection?
+Provide the guidance for stopping a runaway fan.
+How to verify a fan replacement worked?
+What does the manual say about handling electrostatic-sensitive parts?
+What's the recommended procedure for lifting a UPS?
+Give me the procedure for storing a removed fan.
+Is there a protocol to follow for visiting the rack at night?
+How do I confirm that an alarm was properly cleared?
+Provide the instructions for testing battery runtime.
+What is the proper way to restart a tripped breaker?
+Explain the steps for re-routing cables safely.
+What should I confirm before I close the cabinet?
+How should the inspector verify cooling performance, as documented?
+Describe the method for testing the fan failure alarm.
+What does the guideline require when taking photos of live equipment?
+What's the process for reporting a safety hazard under the manual?
+What do I do to verify the humidity sensor is plugged in properly?
+Give me directions for checking oil or lubrication on large fans.
+Steps for connecting a temporary cooling unit?
+Outline the sequence for an emergency shutdown.
+How to tag a faulty unit?
+Run me through the fan inspection routine.
+What should I do when the rack's cooling unit alarms?
+Could you read me the steps from the maintenance manual for safely replacing a failed cooling fan while the rest of the rack stays powered on?
+Before I open the cabinet, what safety precautions and protective equipment does the guide require, and in which order should I carry out the preparation steps?
+Walk me through the complete routine from the manual for inspecting a PDU, including what to check visually and what to measure with the meter.
+What is the documented sequence for restoring power to all the servers after an outage so that nothing is overloaded when the equipment starts back up?
+Give me the checklist the manual provides for verifying that the cooling system is working properly at the end of a maintenance visit.
+How does the manual tell me to clean the dust filter, how often should it be done, and what should I check once the filter is back in place?
+What steps should I follow when an overtemperature alarm triggers during an inspection, and who does the manual say I need to notify?
+Explain the procedure step by step for testing the battery in the UPS and recording the result so that it can be included in the inspection report.
+Fan replacement steps?
+Safety checklist please.
+UPS shutdown procedure?
+Reset the PDU how?
+Lockout steps?
+Alarm reset procedure?
+Inspection checklist?
+Power-up sequence?
+PPE required?
+Sensor calibration steps?
+Emergency shutdown steps?
+ups battery swap procedure
+What is the lowest fan RPM the manual allows?
+What maximum intake temperature does the specification permit?
+What is the permitted humidity band for this equipment?
+What is the rated power limit stated in the manual?
+According to the documentation, how slow may a fan run before it counts as failed?
+What is the required minimum airflow for this cabinet per the guide?
+Which exhaust temperature does the manual treat as critical?
+What is the allowed ceiling for power draw on this unit?
+What procedure applies to the warning light visible in the footage?
+What should be done about the fault shown in the video, according to the manual?
+What are the steps for the blinking indicator seen in the recording?
+Which procedure covers the loose cable visible in the clip?
+How does the manual say to handle the red light seen on camera?
+how to reseat a cable
+safety rules before touching power
+What does the manual tell me to do when a fan alarm sounds?
+How should I respond to a high inlet temperature per the guide?
+What is the documented response to a humidity alarm?
+What should I do if the status light is amber, according to the manual?
+What actions come first when smoke is detected?
+What do the instructions say to do if I smell burning?
+Who do I notify and in what order for a cooling failure?
+What's the escalation procedure for a tripped breaker?
+How do I isolate a PDU safely?
+How do I power down this rack properly?
+In what order should equipment be switched back on?
+Give me the shutdown sequence from the manual.
+Restart procedure after a power interruption?
+How do I put the UPS into bypass?
+Steps to run a UPS self test.
+How do I replace a PDU fuse?
+Procedure for swapping a power supply unit.
+How do I hot swap a fan module without downtime?
+What must I check before pulling a fan tray?
+Which tools do I need to replace the fan?
+What protective equipment is required for this work?
+Do I need an anti static wrist strap for this task, per the manual?
+What are the lockout tagout steps?
+Is there a permit required before electrical work, according to the procedure?
+What precautions apply near a swollen battery?
+How should a leaking battery be handled?
+How do I dispose of a failed battery correctly?
+What is the cleaning method for the intake grille?
+Which cleaning materials are allowed inside the cabinet?
+How often should filters be changed according to the manual?
+What is the recommended maintenance interval for fans?
+How frequently must the UPS be tested per the guide?
+When does the manual say to replace batteries?
+What are the acceptance criteria after a fan replacement?
+How do I confirm the new fan is working?
+What checks follow a PDU reset?
+Post maintenance verification steps please.
+Give me the pre inspection checklist.
+What items are on the closing checklist?
+How do I inspect cables according to procedure?
+What should the front panel check include?
+What should I look for at the rear of the rack, per the checklist?
+How do I check grounding per the manual?
+How is a thermal scan supposed to be performed?
+How do I take a humidity measurement correctly?
+Where should I place the handheld probe, per instructions?
+How do I calibrate the inlet sensor?
+Procedure to verify a sensor that shows missing values.
+What are the troubleshooting steps for a silent fan?
+Troubleshoot a fan running at low speed, step by step.
+How do I diagnose an overheating server per the runbook?
+Give me the steps to find a failed power supply.
+What should I try first for a high power draw alert?
+How do I fix excessive humidity, per the environmental manual?
+What corrective actions does the guide give for low humidity?
+What does the manual prescribe for dust contamination?
+How should loose cabling be secured?
+How do I label a replaced component correctly?
+How should I tag a faulty outlet?
+What's the right way to document a lockout, per procedure?
+Instructions for opening the side panel.
+How do I remove the rear door?
+How do I rack mount a replacement unit safely?
+How many people are needed to lift a server, per the safety rules?
+What are the manual handling rules here?
+What clearance must be kept behind the cabinet according to the manual?
+What limits does the manual set for inlet temperature?
+What humidity range does the manual recommend?
+According to the guide, at what point should I raise an alarm?
+What does section on emergency shutdown say?
+Read me the instructions for emergency power off.
+Where is the emergency stop and how is it used per the document?
+What does the fire procedure say for this room?
+Water leak response steps please.
+What should be done about condensation on equipment?
+How do I handle a damaged power cord?
+Steps to replace a network cable without disrupting service.
+How do I seat a drive caddy properly?
+What is the firmware update procedure for the PDU?
+How do I reset the fan controller?
+How can I silence the alarm correctly after fixing the issue?
+How do I acknowledge a warning in line with the procedure?
+What is the handover procedure at shift end?
+What must be recorded during a routine check, according to the manual?
+Which measurements does the checklist require?
+Is there a torque setting for the rail screws in the manual?
+What does the manual say about blanking panel installation?
+How do I install a blanking panel?
+How do I seal a cable entry gap?
+Method for measuring airflow at the front of the rack?
+Guide me through replacing the air filter.
+Talk me through changing the battery pack.
+I need to change a fan now, what do I do first?
+I'm about to open the PDU cover, what should I do beforehand?
+The breaker tripped, how do I reset it safely?
+The fan is noisy, what does the manual say to do?
+It smells hot, what's the protocol?
+There's water under the rack, what are the steps?
+The UPS is beeping, how should I proceed?
+How to proceed with an amber LED?
+What's the next step after isolating power?
+And after removing the old fan, what comes next?
+Before I restart it, what must be verified?
+Is there a checklist for incident response?
+Can I see the standard operating procedure for cooling faults?
+SOP for humidity excursion.
+SOP for fan failure please.
+What's the official method for this repair?
+Give instructions, not theory, for cleaning the fan.
+What are the dos and don'ts when working on live equipment?
+What is forbidden during maintenance according to the safety section?
+Which warnings does the manual list for the UPS?
+What cautions should I read before touching the battery terminals?
+How long must I wait after power off before touching components, per manual?
+How do I discharge static before handling a board?
+Show the step list for reseating a power supply.
+How should I verify redundancy before removing one feed?
+What's the safe way to move a power cord to another strip?
+Do I need approval to change an outlet, per procedure?
+What form do I fill in for a part replacement?
+How is a replaced part supposed to be returned?
+What does the maintenance guide require after an incident?
+Required monitoring period after a repair?
+What follow-up checks are mandated after a thermal event?
+How to perform the monthly inspection?
+Quarterly maintenance tasks list from the manual?
+Annual service steps for this rack?
+Daily checks an inspector should perform per the guide?
+How do I carry out a load test?
+How do I measure current on each outlet per the instructions?
+What's the method to balance load across feeds?
+Procedure for adding equipment to a rack?
+Procedure for decommissioning a unit?
+What are the steps to set alarm limits in the monitoring tool per manual?
+How do I configure the temperature warning level?
+How do I export the sensor log from the device, per the manual?
+What is the right technique for routing power and data cables?
+How to tie cable bundles without crushing them?
+How do I check a bearing by hand, per the guide?
+What inspection steps apply to the PDU breakers?
+Steps to verify the status LEDs after startup.
+What is the lamp test procedure?
+How do I check the cooling unit airflow direction?
+how 2 replace fan
+proceedure for pdu reset
+safty steps for battery
+chek list for inspection
+steps 4 cleaning filter
+what manual says for humidty
+how do i isolat power
+give me the sop
+what are the steps
+what is the procedure here
+how should this be done properly
+what is the correct method according to documentation
+tell me how to carry this out
+list what I need to do to fix this
+what's the approved way to handle it
+I need the how-to for this repair
+instructions please for the fan tray
+checklist please
+safety precautions please
+what should I do next per the manual
+what does the guide recommend doing
+Does the manual allow cleaning with compressed air, and how?
+Can I replace this part live, what do the instructions require?
+Is two person working required for this job by the safety rules?
+What sign off is needed before reenergising per the manual?
+How do I make the rack safe before leaving it?
+How to secure the doors after maintenance?
+What should be checked before I hand the rack back to operations?
+Steps to verify that cooling has recovered after repair.
+How do I run the fan at full speed for testing per the manual?
+How do I test the failover between power feeds?
+Procedure for checking UPS runtime.
+How do I read the PDU's load display according to the guide?
+What should I do if a threshold is exceeded, per the manual?
+What response time does the procedure require for a critical alarm?
+Explain nothing, just give me the steps to reseat the sensor.
+Give me the numbered steps for dealing with a blocked intake.
+How do I clear the obstruction safely?
+What's the manual's advice for a rattling panel?
+How do I tighten loose rails correctly?
+How should I record ambient conditions before starting, per procedure?
+Which section of the manual covers power safety?
+Find the instructions about environmental monitoring.
+What does the handbook say about visitor access during maintenance?
+What isolation checks are required with a multimeter?
+How do I prove a circuit is dead?
+What's the reset button procedure on the breaker?
+How do I swap the management card?
+How do I restore default settings on the strip per the manual?
+Recommended steps when a sensor cable is frayed?
+What do I do with a cracked connector according to the guide?
+How is corrosion to be treated per maintenance instructions?
+What's the drill for a failed power supply in a redundant pair?
+How do I put monitoring into maintenance mode before work?
+How do I end maintenance mode afterwards?
+What preparation is needed before a fan swap?
+What documents must I have with me for electrical work, per the rules?
+How do I verify the replacement part is compatible, per manual?
+fan swap how to
+reset steps
+shutdown steps
+startup steps
+cleaning procedure
+calibration procedure
+inspection procedure
+emergency procedure
+escalation steps
+What is the step by step way to check the earth strap?
+How do I refit a blanking panel that fell out?
+How should a torn air filter be replaced?
+What do the instructions say about a jammed door?
+How do I replace a broken latch per the maintenance guide?
+What's the right way to deal with exposed copper?
+If a cable is damaged, what procedure applies?
+If the fan stops, what should be done first according to the manual?
+If the humidity alarm sounds, what are my actions?
+If the temperature passes the critical level, what does the runbook say?
+When the UPS shows replace battery, what is the process?
+When an outlet is dead, how do I troubleshoot it?
+For a burning smell, what are the immediate steps?
+For a water leak, who do I call first according to the document?
+Before replacing a part, what approvals does the procedure require?
+After replacing a part, what tests are required?
+While the rack is live, which tasks are permitted by the safety rules?
+How do I do a safe visual check without opening anything?
+What is the correct order for disconnecting battery leads?
+How do I move a server to another shelf?
+What's the procedure for adding a power cord to the second feed?
+Can you outline the steps for a controlled restart?
+Outline the process for reporting a hazard to the facility team.
+What's the guide's instruction on photographing equipment during maintenance?
+How do I record the replaced serial number in line with procedure?
+What steps verify the alarm has truly cleared?
+What is the manual's troubleshooting tree for high exhaust temperature?
+Troubleshooting steps for low humidity please.
+Troubleshooting steps for a beeping power strip.
+Troubleshooting for a blank status panel.
+How do I troubleshoot intermittent sensor readings?
+How to diagnose a tripped outlet group per the guide?
+How should I respond to vibration in a fan, per the manual?
+What action does the manual require for an intake obstruction?
+What does policy say about leaving items inside the cabinet, and how should they be removed?
+How do I decontaminate equipment after a spill?
+How to dry out a wet component according to the guide, if at all?
+What is the permitted cleaning frequency and method for coils?
+Which checks does the guide ask for on battery terminals?
+How do I measure battery voltage safely?
+Instructions for testing the emergency lighting in this room?
+How do I verify door seals per the checklist?
+What is the sequence for a full rack audit?
+Audit checklist for power distribution?
+Cooling audit steps?
+Environmental check steps from the manual?
+Safety briefing points before starting work?
+What PPE do I need to open the battery cabinet?
+Which gloves are specified for battery handling?
+Is eye protection required, and at which step?
+What barriers or signs should I put up before maintenance?
+How do I secure the area if there is a leak?
+What is the manual handover to the electrician?
+At which point must I stop and call a specialist, per the procedure?
+What conditions forbid restarting the equipment?
+How should I close the work order according to the process?
+How do I carry out the acceptance test for a new PDU?
+How is a new server's airflow direction verified before installation?
+What's the method to check that both power supplies are on separate feeds?
+How do I correct two supplies plugged into one strip?
+How do I fix an unmanaged cable bundle per the standard?
+How to install the cable management arm correctly?
+How to reattach a loose rail clip safely?
+steps to mount a shelf
+how to remove a drive sled
+how to update the strip firmware
+how to read error codes from the manual
+what to do for error code on pdu
+guide me through the reset
+show me the maintenance steps
+open the procedure for fans
+manual instructions for power faults
+what is the rule for working alone on live equipment
+what is the step after the lamp test
+repeat the safety steps for this task

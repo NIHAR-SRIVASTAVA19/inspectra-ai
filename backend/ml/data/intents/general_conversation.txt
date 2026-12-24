@@ -1,0 +1,500 @@
+Hello there.
+Hi, good morning.
+Hey assistant, are you there?
+Thanks, that helps.
+Thank you very much.
+What can you do?
+Who are you?
+How does this assistant work?
+Great, thanks for the answer.
+Okay, got it.
+Never mind.
+Good afternoon.
+Sorry, I didn't catch that, say it again.
+Can you speak a bit slower?
+That's all for now.
+You're really helpful.
+Hmm, interesting.
+Alright.
+Bye for now.
+See you later.
+How are you today?
+Nice work.
+I'll be back in a minute.
+Can you hear me?
+Is the microphone working?
+Cool.
+Let me think for a second.
+Hold on a moment.
+Awesome, thank you.
+Tell me a joke.
+What's your name?
+Are you a real person?
+Good evening, assistant.
+That makes sense, thanks.
+What languages do you speak?
+Wait, never mind that last thing.
+Sure.
+Yes please.
+No thanks.
+Nope, that's fine.
+Do you get tired?
+Take your time.
+What should I ask you?
+Give me a moment, my hands are full.
+Test, test, one two three.
+Well, that was quick.
+Hi, I'm starting my shift.
+Perfect.
+Right, let's get started.
+Ok, I'm ready.
+Thanks for waiting.
+Do you remember what we talked about earlier?
+That's not what I wanted, ignore it.
+How was your day?
+Good job, assistant.
+Is anyone there?
+Can we start over?
+What time is it?
+What's the weather like outside?
+Okay, cancel that.
+Haha, nice.
+Not really, no.
+Alright, thanks anyway.
+Morning!
+Evening!
+Yep.
+I'm a bit tired today.
+How do I talk to you, by voice or typing?
+Can you explain what this app is for?
+Are you connected to the internet?
+Do you work offline?
+You are a lot faster than I expected.
+Pardon?
+Say that again please.
+Excuse me.
+What's up?
+Good to meet you.
+Thanks a lot, I appreciate it.
+Did you understand me?
+Sorry, wrong button.
+Okay okay.
+Mm-hmm.
+Please be patient with me, it's my first day.
+Hello, hello?
+Alright, that's enough for today.
+I'm going for lunch now.
+Thanks, talk to you later.
+Have a good one.
+Do you ever make mistakes?
+So, what's new?
+Are you listening?
+That was helpful, thanks again.
+Never mind, I figured it out.
+It's loud in here, can you hear me okay?
+Be right back.
+Cheers.
+Goodbye.
+Hi again.
+How do you work?
+Who made you?
+I'm done for the day.
+This is a nice interface.
+Got it, thanks.
+Ha, that's funny.
+How are you doing?
+What do you think about robots in data centres?
+Do you ever sleep?
+Okay, let me see.
+Oh wow.
+Yes, sure, go ahead.
+Hmm, let me think.
+Right.
+Take care.
+Lovely, thanks.
+Is this the voice assistant?
+Do you speak only English?
+You're welcome too.
+Hi, new session, who is this?
+I'm just testing the microphone.
+It's cold in the server room, brr.
+Fine, whatever.
+Ugh, long day.
+Say something.
+Hey, it's me again.
+Can I use you without the microphone?
+Do I need to press anything to talk?
+You sound great.
+Ah, I see.
+Hm.
+Understood.
+Just saying hi.
+Do you like your job?
+Whoops.
+Well done.
+No worries.
+Talk soon.
+Absolutely.
+Thanks for the quick reply.
+Welcome back.
+What's the best way to use this tool?
+Perfect, thanks, that's all I needed from you.
+Don't worry about it.
+What a day.
+I'll take it from here.
+I appreciate your help.
+Okey dokey.
+Hi, is this thing on?
+Please hold.
+It's lunchtime, back in thirty minutes.
+Quiet in here today.
+Nice to see you again.
+Good luck to me, I guess.
+That's brilliant.
+Roger that.
+Fantastic.
+Okay thank you, bye.
+Alright, I'm going to take a short break.
+Thanks buddy.
+Let's chat.
+Cheerio.
+Morning, assistant, how's it going?
+Stop, that wasn't for you.
+Are you always this fast?
+Sorry, I sneezed.
+Haha, good one.
+Please forgive my accent.
+Just a sec.
+Interesting, tell me more about what you are.
+I think I'm done here.
+Thanks, you've been great.
+Good night.
+You know what, forget it.
+Okay, bye bye.
+What are you?
+Yeah, no problem.
+Let's get going then.
+Tough day at work.
+Hello, I'm about to start the inspection on this floor, so before we begin could you tell me a little about what you can and cannot help me with today?
+Sorry, I was talking to my colleague standing next to me and didn't mean to say that to you, please ignore the last few seconds of audio.
+Thanks so much for all your help this morning, that was really useful and I think I'm going to take a short break now and come back later.
+It's quite noisy in here with all the fans running, so I'm not sure whether you can hear me properly, can you tell me if my voice is coming through okay?
+I'm new to this application and I'm not sure how to talk to you, so should I speak in full sentences or can I just say short commands?
+Good morning, I hope you're doing well, I'll be working through the racks in this room for the next hour or so and I'll ask you things as they come up.
+Okay that's all I need for now, I'm going to go and get some lunch and when I come back I'll pick up from where we stopped.
+Wow, that was a fast answer, honestly I didn't expect the system to respond that quickly while I'm standing here with my hands full.
+That is a really funny way to put it, but I think we should get back to work now before my supervisor comes around the corner.
+Hello, can you help me with something today, I'm not quite sure how to describe it, but I'll try to explain in a moment.
+Hmm, I'll think about it, give me a moment and I will come back to you shortly with the next thing I need.
+Thank you, you've been very helpful today and I really appreciate how patient you were with me while I figured everything out.
+Hi.
+Thanks!
+Bye.
+Okay, thanks.
+Hey there.
+Good morning.
+Cheers, mate.
+You there?
+Thank you.
+Got it.
+See you.
+hey
+hello again assistant
+yo
+heya
+good day to you
+hi there, how's your morning going
+nice to meet you, assistant
+it's good to be working with you
+hope you're well
+hello, anybody home
+what should I call you
+do you have a nickname
+who am I talking to
+tell me about yourself
+are you a bot
+are you an AI or a person
+what kind of assistant are you
+what are your abilities
+what kind of things can I ask
+give me an idea of what you help with
+how can you assist me
+what are you good at
+are there limits to what you can help with
+do you learn from what I say
+are you recording this conversation
+is someone else listening
+do you keep my messages
+can you understand accents
+can you handle background noise
+can I type instead of speaking
+can you read your answers aloud
+can you talk louder
+please speak more slowly
+could you repeat your last answer
+repeat that
+what did you just say
+I missed that
+one more time please
+sorry, what
+can you say that in simpler words
+that was too long, keep it shorter from now
+please be brief
+you can be more detailed if you like
+thanks a million
+much obliged
+thank you kindly
+ta
+great help, thanks
+appreciated
+that answered it, thank you
+perfect answer
+spot on
+exactly what I needed
+good stuff
+excellent work
+impressive
+you nailed it
+not bad at all
+that's helpful to know
+good to know
+I see what you mean
+that clears it up
+makes sense now
+I understand now
+okay then
+alright then
+fair enough
+sounds good
+sounds right
+will do
+noted, thanks
+gotcha
+right you are
+yes that's right
+no that's not it
+not quite
+that wasn't what I meant
+you misunderstood me
+that's wrong, but never mind
+let's try again later
+forget what I just said
+scratch that
+ignore that last one
+cancel that request
+stop talking
+you can stop now
+pause for a moment
+wait a second
+hang on
+give me a sec
+one moment please
+I'll be right with you
+let me put my gloves on first
+I need to grab my torch
+my phone's ringing, hold on
+someone's calling me
+I'm going to step out
+back now
+I'm back
+ok I've returned
+where were we
+shall we continue
+let's carry on
+let's begin
+ready when you are
+are you ready
+whenever you're ready
+we can start
+I'm here
+still there
+did you disconnect
+is the connection still alive
+you went quiet
+why so quiet
+hello, did you hear me
+testing testing
+mic check
+checking the sound
+can you confirm you hear me
+is this working
+it's working then
+okay good, the voice works
+the audio sounds a bit choppy
+your voice is cutting out
+I can barely hear you
+it's really noisy today
+these fans are deafening
+my hands are cold
+it's freezing in here
+I've been on my feet all day
+almost finished my shift
+this is my last rack today
+long week, isn't it
+happy Friday
+have a nice weekend
+see you tomorrow
+catch you later
+I'm heading home
+signing off now
+bye now
+goodbye and thanks
+enjoy the rest of your day
+ciao
+night night
+take it easy
+all the best
+so long
+you're doing fine
+you're quite clever
+you're a bit slow today
+that took a while
+are you thinking
+that's funny
+lol
+made me laugh
+do you have a sense of humour
+what's your favourite thing
+do you get bored waiting
+are you having a good day
+I appreciate the company
+it's lonely in this room
+talking to you beats talking to myself
+I'm a little nervous, it's my first inspection
+wish me luck
+here goes nothing
+oh dear
+oh no
+oops, dropped my pen
+bless me
+pardon my cough
+just muttering to myself, ignore me
+I was speaking to my coworker
+that wasn't meant for you
+disregard, wrong window
+accidental press
+pressed the mic by mistake
+nothing, sorry
+no question right now
+no more questions
+that's everything for the moment
+nothing else, thank you
+I'm all set
+we're good
+all good here
+no problem at all
+don't apologise
+it's fine really
+you're fine
+hello?? you there
+helo
+hii
+thx
+thanx a lot
+ty
+ok thx bye
+gud morning
+whats ur name
+wat can u do
+Don't generate the report yet.
+Do not create the report.
+Hold off on the report for now.
+No need to make a report right now.
+Please don't write up the report until I say so.
+Stop, don't build the report.
+I'm not ready for the report yet.
+Let's not do the report today.
+Don't log that.
+Do not record that as a finding.
+No, don't add it to the findings.
+Please don't note that down.
+That was just a thought, don't save it.
+Don't write that up.
+Skip logging that one.
+Actually don't create a finding for this.
+Not now, leave the findings alone.
+Never mind the report.
+Cancel the report, I'm not done.
+I didn't ask you to record anything.
+You don't need to log it.
+No finding needed here.
+Don't approve it yet.
+Do not export anything.
+Wait before you generate anything.
+Please refrain from saving that remark.
+dont make the report
+dont log this
+Hello, just wanted to say the assistant has been useful this week.
+I'm curious, how were you built?
+Is there a manual for using you?
+Can you tell me how to use your voice mode?
+How do I end our conversation?
+How do I start a new chat with you?
+Do you have a help menu?
+Help.
+I need some help.
+Can you help me?
+I'm confused about what to ask.
+I'm not sure where to begin.
+Any tips on talking to you?
+What's a good first thing to ask you?
+Are you able to assist with inspections in general?
+Will you remember my name?
+My name is Sam, by the way.
+I'm the new technician.
+I'm covering for a colleague today.
+Just so you know, I talk quite fast.
+Apologies if I mumble.
+Let me clear my throat first.
+Okay, I'm listening.
+Go on.
+Carry on.
+Please continue.
+And?
+So?
+Well?
+Hm, okay.
+Uh huh.
+Yeah.
+Nah.
+Maybe later.
+Not at the moment.
+I'd rather not.
+Sure thing.
+Of course.
+Definitely.
+Why not.
+Suit yourself.
+As you like.
+Up to you.
+You decide what to say.
+Anyway.
+Moving on.
+Let's change the subject.
+Good to hear your voice.
+How's it going over there?
+Are you still awake?
+You again, hello.
+Morning, ready for another one?
+What should I expect from you?
+Do you take notes by yourself?
+Can you understand me if I whisper?
+Is there a shortcut to repeat?
+Thanks for your patience.
+That's kind of you.
+I didn't mean to interrupt.
+Sorry to cut you off.
+Keep going, sorry.
+Just thinking out loud.
+Ignore the background chatter.
+That was someone else talking.
+Alright, I'll ask later.
+Let's leave it there.
+Okay, that's clear, thank you.
+Much better, thanks.
+You've got it now.
+Nice, that worked.
+Don't do anything yet.
+Hold off, don't do anything.
+Please wait, don't act on that.
+I haven't decided yet.

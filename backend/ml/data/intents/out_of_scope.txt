@@ -1,0 +1,500 @@
+What is the population of Japan?
+Who is the president of Brazil?
+Which river is the longest in the world?
+What year did the first moon landing happen?
+Who painted the Mona Lisa?
+How far is the Moon from Earth?
+What is the currency of Sweden?
+Name the planets in order.
+Who discovered penicillin?
+When did the Second World War end?
+What's the square root of 529?
+Calculate seventeen percent of 840.
+What is forty two times nineteen?
+Help me solve a quadratic equation.
+What is the integral of x squared?
+Explain Pythagoras' theorem.
+What's the area of a circle with radius seven?
+How do I factorise this polynomial?
+Convert five miles into kilometres.
+How many ounces are in a pound?
+What's a good recipe for lentil soup?
+How long should I boil an egg?
+Give me a vegetarian dinner idea.
+How do I make sourdough bread at home?
+What wine goes with fish?
+How do I brew a better cup of coffee?
+Which spices go into garam masala?
+Can I freeze cooked rice?
+What's a healthy breakfast?
+How do I bake a chocolate muffin?
+Suggest a restaurant nearby.
+Find me a hotel in Rome.
+What are the best places to visit in Kyoto?
+Do I need a visa to travel to Canada?
+How long is the flight from London to Delhi?
+Plan a three day trip to Lisbon.
+What should I pack for a beach holiday?
+Book me a taxi to the airport.
+Which train goes to Manchester?
+What's the traffic like on the motorway?
+Who is leading the cricket series?
+What was the score in the tennis final?
+When is the next Olympics?
+How do I improve my golf swing?
+What are the rules of chess castling?
+Who holds the world record for the hundred metres?
+Give me a workout plan for beginners.
+How can I lose weight quickly?
+How much water should I drink daily?
+What exercises help with lower back pain?
+I have a headache, what medicine should I take?
+What are the symptoms of flu?
+How many hours of sleep do adults need?
+Is coffee bad for blood pressure?
+What should I do for a sprained ankle at home?
+How do I quit smoking?
+What vitamins are in spinach?
+Recommend a fantasy novel.
+Who wrote Pride and Prejudice?
+Summarise the story of Romeo and Juliet.
+Write me a short story about a dragon.
+Compose a haiku about autumn.
+Write song lyrics about friendship.
+Make up a bedtime story for my daughter.
+Give me a slogan for a bakery.
+Suggest names for my puppy.
+Write a birthday message for my dad.
+Draft a resignation letter.
+Help me prepare for a job interview.
+Improve my LinkedIn summary.
+Write an apology email to my landlord.
+Proofread my university essay.
+Translate good morning into French.
+How do you say thank you in Japanese?
+What does the word serendipity mean?
+Give me a synonym for happy.
+What's the plural of cactus?
+Teach me some Italian phrases.
+What movies are showing tonight?
+Who won the Oscar for best picture?
+Play my workout playlist.
+Play the latest episode of my podcast.
+Put on some relaxing sounds.
+Turn up the volume of the television.
+Turn off the living room lights.
+Set the thermostat in my bedroom to twenty.
+Remind me to buy milk tomorrow.
+Set a timer for ten minutes.
+Add eggs to my shopping list.
+Call my brother.
+Text Sarah that I'll be late.
+Email my boss about my holiday request.
+Schedule a dentist appointment for Friday.
+What's on my calendar next week?
+Check my bank balance.
+Transfer fifty pounds to Alex.
+What is the price of gold today?
+Should I invest in cryptocurrency?
+How do I file my income tax return?
+What's a good interest rate for a savings account?
+Help me make a monthly budget.
+How does a mortgage work?
+What's the exchange rate for the yen?
+How do I apply for a credit card?
+Is it a good time to buy a house?
+How do I change a flat tyre?
+Why is my car engine making a knocking sound?
+How often should I change motor oil?
+How do I jump start a car battery?
+What's the best electric car?
+How do I fix a leaking kitchen tap?
+How do I unclog my bathroom sink?
+My washing machine won't spin, help.
+Why is my fridge at home not cooling?
+How do I paint a wall evenly?
+How can I remove a coffee stain from a shirt?
+How do I assemble a flat pack wardrobe?
+How do I repair a torn sofa cushion?
+How often should I water a succulent?
+Why are my tomato leaves turning yellow?
+When should I prune roses?
+How do I get rid of garden weeds?
+How do I train my puppy to sit?
+What can rabbits eat?
+How often should I bathe a dog?
+Why does my cat knock things over?
+How do I set up a fish tank?
+How do I reset my phone to factory settings?
+Why is my laptop battery draining so fast?
+How do I recover deleted photos?
+My home wifi is slow, what can I do?
+How do I connect bluetooth earphones to my TV?
+Which game console should I buy?
+How do I beat the final level of this game?
+Write a Python function to sort a list.
+Explain what a closure is in JavaScript.
+Help me debug my SQL query.
+How do I centre a div in CSS?
+What is a git rebase?
+Build me a website for my cafe.
+What is machine learning?
+Explain blockchain like I'm five.
+How does a transformer neural network work?
+What is quantum entanglement?
+How do black holes form?
+What causes earthquakes?
+Why do leaves change colour?
+How do vaccines work?
+What is photosynthesis?
+How do aeroplanes fly?
+Why is the ocean salty?
+What causes rainbows?
+How do bees make honey?
+Why did the dinosaurs disappear?
+What is inflation in economics?
+Explain the theory of relativity.
+What is the difference between a virus and bacteria?
+How was the pyramid of Giza built?
+Tell me about the French Revolution.
+Who was Cleopatra?
+Explain the rules of democracy.
+What is the meaning of the word philosophy?
+What happens when we dream?
+Why do people yawn?
+Give me advice on a difficult friendship.
+How do I ask someone out?
+I'm feeling stressed about my exams, what should I do?
+What gift should I buy for an anniversary?
+How do I plan a wedding on a budget?
+What should I wear to an interview?
+What's trending on social media?
+Read me today's headlines.
+Who is the richest person in the world?
+What is the weather forecast for Paris next week?
+Will it rain in Mumbai tomorrow?
+What's my horoscope for this week?
+Pick lottery numbers for me.
+Flip a coin.
+Roll two dice.
+Choose a random number between one and fifty.
+Give me a riddle.
+Let's play twenty questions.
+Quiz me on capital cities.
+Tell me a fun fact about octopuses.
+What's the fastest animal on land?
+How many bones are in the human body?
+What is the boiling point of nitrogen?
+What is the chemical symbol for silver?
+How do magnets work?
+What is the speed of light?
+Why is Mars red?
+How many countries are in Africa?
+What is the tallest building in the world?
+Who invented the telephone?
+What language is spoken in Argentina?
+When is Diwali this year?
+How do people celebrate Lunar New Year?
+What day of the week was I born on?
+How many days until the summer holidays?
+Order groceries for delivery.
+Cancel my streaming subscription.
+Track my parcel.
+Return the shoes I bought online.
+Compare two smartphone plans.
+Find me cheap running shoes.
+What's the best laptop for students?
+Recommend a coffee machine.
+Is this jacket available in blue?
+What time does the supermarket close?
+Where is the nearest pharmacy?
+How do I get to the central library?
+What bus goes to the university?
+Renew my passport, how?
+How do I register to vote?
+How do I contest a parking fine?
+Can my employer change my contract?
+What are tenant rights for deposit returns?
+How do I write a will?
+Give me legal advice about a dispute with my neighbour.
+How do I start a small business?
+Write a marketing plan for a clothing brand.
+Analyse the stock market trend this month.
+Generate a tax report for my freelance income.
+Create a sales report for last quarter.
+Write a book report on Animal Farm.
+Summarise this news article about elections.
+Make a study timetable for me.
+Explain how to cite a journal article.
+Do my maths homework.
+What is the procedure for adopting a child?
+What are the steps to apply for a student loan?
+How do I replace the screen on my phone?
+How do I replace the chain on a bicycle?
+Steps to make homemade candles?
+Checklist for moving house?
+Safety precautions for scuba diving?
+How do I calibrate my kitchen scale?
+Have we met before at the conference?
+What did the government say about fuel prices?
+What happened in the last episode of that show?
+Show me previous winners of the World Cup.
+History of the guitar, please.
+Record a video of my garden.
+Note down my mum's birthday.
+Log my calories for lunch.
+Add a reminder to call the plumber.
+Save this recipe for later.
+What is the temperature in New York right now?
+How hot will it be on Saturday?
+What's the humidity like in Singapore?
+How fast is my internet connection?
+How much power does my home television use?
+Why is my electricity bill so high at home?
+How loud is a jet engine?
+How do I cool my bedroom without air conditioning?
+My laptop fan is loud while gaming, any tips for my home PC?
+Which ceiling fan should I buy for my flat?
+How do I lower the temperature of my aquarium?
+What is the location of the Eiffel Tower?
+Who is the manufacturer of the iPhone?
+What's the model number of a popular blender?
+Is the museum open today?
+What's the serial killer documentary called?
+Status of my pizza order?
+Who is the inspector in that detective novel?
+asdfgh
+qwertyuiop
+zzzz zzz
+lkj lkj poiu
+mmm nnn bbb
+abc abc abc
+aaaaaaaa
+fghj dfgh sdfg
+poiuytrewq
+zxcvbnm
+ghfj dkls aopq
+wqerty plokij
+dfsg hfgj
+jkjkjk
+uiop uiop
+???
+...
+!!!!
+??!!
+12345
+98 76 54
+###
+$$$ %%%
+;;;;
+----
+=+=+=
+blorp flimble snork
+glim glam zorp
+wibble wobble fnord
+yada yada yada
+la la la la
+na na na batman
+dum dee dum
+beep boop bop
+foo bar baz
+quux corge grault
+spam spam spam
+potato potato tomato
+green sleeps furiously tonight
+spoon umbrella giraffe seventeen
+cloud sandwich violin
+table river mustard kite
+seven purple staircases whisper
+orange bicycle under moonlight
+pickle engine marmalade
+What is the national animal of India?
+Which ocean is the deepest?
+Who was the first person to climb Everest?
+How old is the universe?
+What's the largest desert on Earth?
+Name three Greek gods.
+Who composed the Four Seasons?
+What is the capital of Australia?
+Which element has atomic number six?
+How many teeth does an adult have?
+What's one hundred and forty four divided by twelve?
+Simplify this fraction for me.
+What is a prime number?
+Help with my algebra assignment.
+How do I calculate compound interest on my savings?
+What is the probability of rolling a double six?
+Recipe for pancakes please.
+How do I make hummus?
+What can I cook with chickpeas and spinach?
+How long does it take to roast a chicken?
+Best way to store fresh basil?
+Is tofu a good source of protein?
+What's a good dessert for a dinner party?
+How do I sharpen a kitchen knife?
+Where should I go for my honeymoon?
+Cheapest month to visit Thailand?
+How do I get a refund for a cancelled flight?
+What currency do they use in Switzerland?
+Are there any concerts this weekend?
+Book two cinema tickets.
+Reserve a room for Saturday night.
+Where can I park near the stadium?
+Who is the top scorer in the football league this season?
+How do I serve properly in badminton?
+What's a good stretch before running?
+How many steps should I walk a day?
+Can I take ibuprofen with food?
+Why do I get hiccups?
+How do I treat a mild sunburn?
+What helps with a sore throat?
+Is it normal to feel tired after lunch?
+How can I improve my posture?
+Suggest a meditation routine.
+Recommend a podcast about history.
+Who directed Inception?
+What's a good series to binge?
+Lyrics to the national anthem?
+Draw me a picture of a castle.
+Write a limerick about a cat.
+Create a logo idea for my band.
+Help me name my novel.
+Write a speech for a graduation.
+Give me a toast for a retirement party.
+Rewrite this paragraph from my diary.
+How do I write a thank you note?
+Translate where is the station into German.
+What does bonjour mean?
+How do you spell necessary?
+Is it affect or effect?
+Who coined the word robot?
+Set the alarm clock for half past five.
+Snooze my alarm.
+What's the time in Tokyo?
+Remind me about my gym class.
+Delete yesterday's photos.
+Open my music app.
+Take a selfie.
+Share my location with mum.
+Dial the pizza place.
+Turn on do not disturb on my phone.
+How much is a litre of petrol?
+What's the best mutual fund?
+How do I open a savings account?
+Explain what a stock dividend is.
+How can I pay off my student debt faster?
+What insurance do I need for a motorbike?
+How do I transfer car ownership?
+How do I parallel park?
+What does the engine warning light on my dashboard mean?
+How do I replace windscreen wipers?
+My boiler at home is making noise, who do I call?
+How do I bleed a radiator?
+How do I hang a picture without nails?
+How do I remove mould from my shower?
+What plant grows well indoors with little light?
+How do I compost kitchen scraps?
+Why won't my hydrangeas bloom?
+How do I stop my dog barking at night?
+What fish can live with a betta?
+How do I free up storage on my phone?
+How do I block spam calls?
+Why won't my printer connect at home?
+What password manager should I use?
+Which streaming service has the most films?
+How do I edit a video for YouTube?
+How do I make a spreadsheet for my wedding guests?
+Write a regex to match email addresses.
+What is the difference between a list and a tuple?
+How do I deploy a React app?
+Explain recursion with an example.
+What is an API in web development?
+Why is my Docker build slow for my side project?
+Train a model to recognise cats.
+What is dark matter?
+How do tides work?
+Why do we have seasons?
+How do volcanoes erupt?
+What is natural selection?
+How do antibiotics work?
+Why do stars twinkle?
+What is supply and demand?
+Who started the industrial revolution?
+What was the Silk Road?
+Tell me about ancient Egypt.
+What happened during the Cold War?
+History of chocolate, please.
+How did the internet begin?
+What is stoicism?
+Do aliens exist?
+Is time travel possible?
+What's your opinion on the election?
+Which religion is the oldest?
+Help me decide between two job offers.
+How do I deal with a noisy neighbour?
+What should I say to a friend who is grieving?
+How do I become more confident?
+Give me study tips for medical school.
+How do I learn to draw?
+What's an easy instrument to pick up?
+How do I knit a scarf?
+How do I fold a paper crane?
+Teach me a card trick.
+What are the rules of sudoku?
+Solve this crossword clue, five letters, large bird.
+Unscramble the letters l p e p a.
+What rhymes with orange?
+Count backwards from one hundred by sevens.
+Generate a random password.
+What's the zodiac sign for early June?
+Predict who will win the match tonight.
+Sell me this pen.
+Pretend you are a pirate.
+Tell me a ghost story.
+Sing me a song.
+Do an impression of a robot chef.
+Order a taxi and then play music.
+Buy more printer paper online.
+Find a plumber near my house.
+Register my child for school.
+How do I report a lost wallet?
+What's the emergency number in Spain?
+How do I donate blood?
+Where can I recycle old clothes?
+What time is sunset today?
+Is there a full moon tonight?
+How long do tortoises live?
+Why do flamingos stand on one leg?
+How heavy is a blue whale?
+Can penguins fly?
+What do caterpillars eat?
+How do octopuses change colour?
+What makes popcorn pop?
+Why does bread go stale?
+How is paper made?
+How is glass recycled?
+Who makes the best running watch?
+Is the new tablet worth buying?
+asd asd asd
+hjkhjk
+qazwsx edcrfv
+mnbvc xzlkj
+ooooooo
+brrrr grrr
+blah blah blah
+nonsense words here flarn
+zip zap zop
+hocus pocus alakazam
+jellybean tractor nineteen
+window carrot philosophy
+ladder soup december
+whisker telescope marzipan
+harbour pencil glacier
+velvet trumpet noodle
+@@@@ &&&&
+((( )))
+<<<>>>
+How do I grow mushrooms at home?
+What's a good way to memorise vocabulary?
+Who designed the Sydney Opera House?
+How do I make ice cream without a machine?

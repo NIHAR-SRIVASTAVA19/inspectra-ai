@@ -1,0 +1,500 @@
+Have we seen this kind of overheating on this rack before?
+What did the last inspection of ASSET-012 find?
+Show me previous incidents involving fan failures.
+Were there any earlier reports mentioning an amber LED?
+Has this unit had a cooling problem in the past?
+Pull up the maintenance history for this rack.
+When was the last time the PDU was serviced?
+Any similar incidents in the historical reports?
+What happened the last time the temperature alarm went off here?
+Did earlier inspections flag the same noise from the fans?
+List past inspections for this asset.
+Is there a prior report that mentions humidity problems?
+Look through old reports for power outages on ASSET-019.
+What did the technician note in the previous visit?
+Has the rack been repaired before?
+Were any findings left unresolved from the last inspection?
+Check the incident history for anything like this.
+Have other racks in the hall shown this behaviour?
+Search earlier reports for UPS battery issues.
+Is this a recurring problem?
+Did anyone report a burning smell around here previously?
+Find past reports where the exhaust temperature was above normal.
+What was the outcome of the earlier incident with the PDU trip?
+Show me what we recorded last quarter for this rack.
+Any history of water leaks in this room?
+When did we last have an inspection finding of high severity here?
+Has the fan alarm triggered in earlier sessions?
+Were there repeated problems with the same power supply?
+What do the old inspection reports say about airflow?
+Bring up past incidents with similar symptoms to what I'm seeing.
+Have we had a warm rack complaint in the past year?
+Was this alert ever raised before?
+What actions were taken after the last overheating event?
+Show the earlier inspections for ASSET-007.
+Any record of previous firmware or hardware changes?
+Did the last report recommend any follow-up that we should check?
+In the video, when does the amber LED first show up?
+Which part of the recording shows the rack's front panel?
+Is there a moment in the video where the fan noise gets louder?
+Find where in the footage the technician touches the PDU.
+Show me frames from the video where the status light is visible.
+At what timestamp does the video show the cable bundle?
+Does the video show any LED that isn't green?
+Where in the clip does the narrator mention the fans?
+Go to the part of the recording where the door is opened.
+What does the footage show at the start of the video?
+Can you locate the moment in the video when the display reads an error?
+Did the earlier walkthrough video capture the same panel?
+Does the recording include any shot of the exhaust grille?
+What was said in the video transcript about the noise?
+Pinpoint the frame that shows the amber indicator.
+Is there visual evidence in the uploaded video of dust on the filter?
+Which frames show the rear of the rack?
+What does the camera see at the 30 second mark?
+Did any previous incident involve the same model of cabinet?
+Reports from last year, anything about power supply faults?
+Have we ever logged a humidity alarm for this hall?
+Was a similar LED warning noted in the historical documents?
+Did the previous team resolve the airflow complaint?
+Can I see how many times this rack has been flagged?
+What's the earliest incident on file for ASSET-021?
+Were there past reports on this site involving condensation?
+Does any past incident mention the same sensor failing?
+Check whether the amber light has been reported on this unit earlier.
+Have previous inspectors recorded unusual vibration?
+What follow-ups from earlier visits are still open?
+Is there anything in past reports about a tripped breaker?
+Dig out any earlier notes about noisy fans.
+Did the previous inspection of ASSET-014 pass?
+Anything historical about this cabinet's cooling capacity?
+Did the earlier incident affect neighbouring racks?
+What was the root cause given in the old incident report?
+Are there past findings of overheating in this room?
+How often has this fan failed before?
+Have we replaced the battery in the UPS earlier?
+Were similar symptoms recorded before the last outage?
+Tell me about previous visits to this asset.
+What did the earlier report say was the fix?
+Was the same alarm mentioned in last month's report?
+Did the earlier recordings show this LED as green?
+In the old report, what was the exhaust temperature noted?
+Did anyone previously log a hot spot near the top of the rack?
+What incidents have been reported in the last six months?
+Have there been incidents where the fans stopped completely?
+Earlier inspection results for this equipment, please.
+Did a past incident involve a dust filter being clogged?
+Is there precedent for this symptom?
+Pull past reports that talk about airflow blockage.
+What's the history of power problems on ASSET-003?
+Has anything like this been recorded before in our documents?
+Which previous inspections found problems with cabling?
+Has the amber LED appeared in any previous video?
+Show me past reports that include thermal findings.
+Who handled the last incident here and what did they do?
+Was the PDU ever replaced in the past?
+What did we conclude last time about the noise?
+What has been written about this rack in older reports?
+Did previous reports list this rack as high risk?
+Is anything similar in the incident log for the data hall?
+When did the last fan alarm occur?
+Anything in earlier records about the cooling unit failing?
+Did we have this exact temperature complaint earlier this year?
+Which earlier visits mentioned noise from the cabinet?
+Could you go through the old incident reports and summarise what was found on this rack?
+Give me the incident timeline for this asset.
+What happened in the recording when the door was opened?
+Search the past documents for a mention of ground faults.
+Find an earlier report where an amber light was noted on the PDU.
+Did last week's walkthrough video capture the fan area?
+Has this symptom led to a shutdown before?
+What happened in the past after the humidity went out of range?
+Were there outages tied to this rack in earlier reports?
+Show previous inspections that ended with findings review.
+Were the issues from the previous inspection fixed?
+Any earlier incident where the fan was reported louder than normal?
+Do the historical documents mention a similar cooling issue in ASSET-028?
+What is the previous inspector's conclusion for this rack?
+How many incidents are on file for this equipment?
+I'd like to know whether this has happened before.
+Show me the last report generated for this asset.
+Which inspections for this asset were completed in the past?
+Did previous videos catch any smoke or discolouration?
+Was a power surge ever noted in an earlier report?
+Which incident reports mention exhaust fans?
+Has the rack ever been moved, according to old records?
+Has any past inspection recorded a green status LED turning amber?
+Show historical reports mentioning thermal paste or heat sinks.
+What did the earlier report recommend for dust management?
+What does the transcript say when the camera pans to the PDU?
+Give me earlier occurrences of humidity above the limit.
+Do earlier recordings mention a burning odour?
+What were the open actions from the previous inspection?
+Was there ever a cooling failure on this asset?
+Are there previous inspection notes on this cable tray?
+Any historical mention of the exhaust sensor being replaced?
+What was reported about airflow after the last upgrade?
+Did earlier visits note the fan speed as unusual?
+What were the previous problems with ASSET-016?
+Does the footage show anyone adjusting the fans?
+What does the oldest report on file say about this rack?
+Did the last report mention the temperature probe being faulty?
+Who flagged the issue with the cooling fans before?
+Which earlier report talks about a power draw spike?
+What did we previously decide about replacing this PSU?
+Was this alarm resolved in the last session?
+Tell me about incidents with the same fan model.
+Which earlier inspection touched on rack humidity?
+Is there any video from before that shows the same LED?
+When in the recording does the narrator describe a smell?
+Do old maintenance reports mention loose rails?
+Have we had overheating followed by shutdown in the past?
+Where in the clip can we see the rack's rear cabling?
+Which previous reports reference ASSET-012?
+What was noted during the prior visit about the front panel light?
+Were there past incidents involving high exhaust temperature?
+Tell me everything the earlier reports say about this fan.
+What did the incident from last summer involve?
+Was there earlier damage to this cabinet recorded anywhere?
+Did the last inspection mention how loud the fans were?
+Which timestamp in the video shows the display panel?
+Was the same technician involved in earlier incidents?
+Earlier work orders on this rack?
+Retrieve earlier incident documents about cooling.
+Which of my previous inspections for this asset included telemetry findings?
+Are there past reports with a recommendation to replace fans?
+Is there a precedent for fans running at full speed in this room?
+Did the incident last time begin with an amber LED?
+What did the walkthrough video from the first visit show?
+Check the history to see if the PDU ever overheated.
+What did we log previously about intermittent alarms here?
+Has the rack ever been rated unsafe in an earlier inspection?
+What happened previously when the power draw went over the limit?
+Is there an earlier recording where the fan sound is audible?
+Do past reports say anything about blocked vents?
+What did earlier staff say about a warm smell from the rack?
+Summarise what the previous reports say about this asset.
+How did earlier incidents get resolved?
+Which previous reports were approved for this asset?
+Have we ever had a situation on this rack where the fans got louder and the amber light came on at roughly the same time, and what was done about it?
+Look through all the earlier inspection reports for this asset and tell me which problems were flagged more than once and whether they were ever properly resolved.
+I'd like to know what the technician found the last time the cooling unit alarmed in this hall, and whether the same fault has come back since then.
+Can you check the old incident reports and see whether any of them mention a humidity problem close to this cabinet or in the same row of racks?
+At what points in the uploaded walkthrough video can I see an indicator light that isn't green, and what does the narration say at those moments?
+Was there any previous maintenance recorded on the power distribution unit of this rack, such as replacements or repairs, and who carried out that work?
+Summarise everything the earlier reports say about overheating events on this asset, including when they happened and what actions were recommended afterwards.
+Find me the part of the recording where the technician opens the rack door and describes what they can hear from the fans inside.
+Are there open follow-up actions from the previous inspection of this rack that we should be verifying again during today's visit?
+Show me similar incidents from the document archive where a warm rack was followed by a power supply failure within a few days.
+Past incidents on this rack?
+Last inspection result?
+Any earlier fan failures?
+Earlier reports on ASSET-012?
+Seen this before?
+Previous maintenance records?
+Show old incident reports.
+When was it last serviced?
+Earlier amber LED reports?
+Past overheating events?
+What happened last time?
+Any prior cooling issues?
+any past incidents?
+previous faults on this rack
+last inspection results
+did this happen before
+What went wrong the last time someone checked this cabinet?
+Has anyone reported this noise previously?
+Is there any record of this smell from an earlier visit?
+Dig up older complaints about this unit.
+What's the fault history of ASSET-004?
+Has ASSET-019 ever tripped a breaker before?
+Were there power failures on ASSET-052 in earlier records?
+What did the quarterly inspection say?
+Summarise what the February report found.
+What did the July incident report conclude?
+What was the root cause in the humidity incident?
+How was the previous overheating resolved?
+What fix was applied last time the fan failed?
+Did the earlier repair actually work according to later reports?
+When was the fan last replaced?
+When was the PDU last serviced, according to the records?
+When did someone last clean the filters here?
+Who did the last maintenance on this rack?
+Which technician signed the previous report?
+What date was the incident logged?
+How many times has this cabinet had a fault?
+How often has the humidity alarm come up in past reports?
+Is there a pattern across the older inspections?
+Compare what we see today with the previous inspection.
+Has anything changed since the last visit?
+Was the amber light already there last quarter?
+Did the earlier inspector notice loose cables?
+What recommendations were left open from before?
+Were the previous recommendations ever carried out?
+Any follow-ups still pending from the old incident?
+What did we say we'd monitor after the last event?
+Show the timeline of past problems.
+Give me the chronology of events for this rack.
+List every incident involving this cabinet.
+Past findings on the PDU, please.
+Earlier observations about dust.
+Anything historical about condensation here?
+Was there a water leak recorded in the past?
+Have other inspectors flagged the rear door?
+Did a previous report mention the UPS battery?
+What did the service record say about the fan module?
+Check the scanned service record for past work.
+What work was done according to the old service sheet?
+Find the earlier note about a replaced part.
+Which part number was swapped out last time?
+Was this component under repair before?
+Is this the second time the sensor has failed?
+Look through past reports for similar temperature spikes.
+In previous incidents, how high did it get?
+What was the fan speed in the earlier fault according to the report?
+What load did the last report record?
+What humidity level was noted in the past incident document?
+What did the previous report state about exhaust temperature?
+Is there precedent for this behaviour?
+Have we had a similar case on another rack?
+Which other equipment had the same fault previously?
+Did a sister rack ever show these symptoms?
+What happened the last time the status light turned amber?
+What actions did the team take during the last incident?
+How long did the previous outage last?
+Was any hardware damaged in the earlier event?
+Did the last incident cause downtime?
+Search the archived reports for the word vibration.
+Do older documents mention a burning smell?
+Where in the past reports is airflow discussed?
+Pull the relevant passage from the old incident report.
+Quote what the earlier inspector wrote about cabling.
+What's in last year's inspection for this location?
+Were there any findings marked critical before?
+What severity was assigned to the previous fan issue?
+Were previous findings confirmed or rejected?
+Show resolved issues from earlier sessions.
+What problems recur on this equipment?
+Is there a known weak point in this cabinet based on history?
+Has the same alarm been logged repeatedly?
+Give me a recap of prior maintenance.
+What servicing has this rack had so far?
+Any notes from the previous shift about this unit?
+What was observed during the night incident?
+Did anyone open a ticket for this before?
+Is there an older ticket about the intake filter?
+What did the video show at the start?
+What can be seen in the recording?
+When does the amber light appear in the footage?
+At what timestamp does the warning LED show up on video?
+Show me the frame where the fan is visible.
+Is there any smoke visible in the recording?
+Does the video show loose cables at the back?
+What does the clip show on the front panel?
+Find the moment in the video where the display changes.
+Which part of the recording shows the PDU?
+Can you locate the rack label in the footage?
+Did the camera capture any damaged connector?
+What appears on the screen at around one minute in the video?
+Is dust visible on the filter in the clip?
+Does the footage show the cabinet door open?
+Show the frames where an indicator is lit.
+What colour is the status light in the video?
+Is there anything unusual in the frames I uploaded?
+Scan the recording for signs of damage.
+What did the narration mention about the fan?
+What did I say in the video recording about the noise?
+Find where the speaker talks about heat in the recording.
+What is said at the beginning of the clip?
+Does the recording show water on the floor?
+Go through the footage and tell me what's visible.
+Is the amber LED steady or blinking in the video?
+Where in the video can I see the temperature display?
+What number is shown on the display in the recording?
+Show me the part of the footage with the cabling.
+Did the video capture the rear of the rack?
+Have recordings from this session shown any warning lights?
+Anything in the past reports that matches today's symptoms?
+Has this exact fault code appeared historically?
+What did earlier engineers suspect was causing the heat?
+Did past reports blame the cooling unit?
+What was the previous conclusion about the fan noise?
+Was replacement recommended in an older report?
+Was the recommended replacement done?
+Who approved the last repair?
+Which reports cover the period around March?
+What happened in the spring incident?
+Anything from the first quarter inspection I should know?
+Get me the findings from report IR-2026-0214.
+What does INC-2026-031 describe?
+Summarise IR-2026-0719.
+What was noted in the incident report about timing?
+How did the previous incident start according to the report?
+What early warning signs were mentioned before the last failure?
+Were there warnings before the earlier breakdown?
+Did the old report mention threshold breaches?
+How bad was the previous humidity excursion?
+What was the duration of the earlier temperature excursion in the report?
+Has this cabinet's condition worsened over successive inspections?
+Track how the fan issue evolved across reports.
+Is the dust problem new or long standing?
+Was the intake already blocked at the previous check?
+Did we log anything about this PSU in an earlier session?
+What did the last person do about the rattling?
+Show me any old mention of rattling.
+Previous cases of unit overheating, please.
+Prior occurrences?
+Any history here?
+Old reports on this?
+What's the track record of this equipment?
+Has it been reliable?
+Has it misbehaved before?
+Been here before with this problem?
+I think we saw this last month, can you check?
+My colleague says this fan was changed recently, is that in the records?
+The last inspector told me there was a humidity issue, can you verify it?
+Is it true that there was an incident on this rack this year?
+Was there ever a fire alarm related to this cabinet in the records?
+Look back and see whether the breaker has tripped previously.
+Check history for power supply replacements.
+What maintenance actions are recorded after the incident?
+Did anybody follow up on the finding about cabling?
+What's outstanding from earlier visits?
+Which earlier defects were never fixed?
+Are there unresolved historical issues on ASSET-012?
+Give me anything on ASSET-034's earlier breakdowns.
+What did past inspections of ASSET-046 conclude?
+Recall the previous observation regarding airflow.
+Do the archives contain anything about a failed probe?
+Were sensor faults ever documented for this location?
+When did the temperature last cause an incident according to reports?
+What did the historical documents say about fan bearing wear?
+Retrieve the previous inspection summary for reference.
+Open the old incident write-up and tell me the key points.
+What lessons were recorded after the last event?
+Was corrosion mentioned in any earlier visit?
+Did older reports note condensation on the door?
+Previous humidity readings mentioned in reports?
+Who noticed the earlier fault first, according to the document?
+What time of day did the earlier incident happen?
+Was the previous failure sudden or gradual per the records?
+Show the earlier video observations.
+In the footage, is anyone touching the equipment?
+Can you see any blinking light in the recording?
+Is the fan shown spinning in the video?
+Play back the part where the LED changes colour.
+When in the clip does the panel light up?
+Which frames show the rack front?
+What can you see on the second unit in the video?
+Look for an open cable tray in the footage.
+Does anything in the video look broken?
+past reports mentionning humidity
+prevous inspection findings
+histroy of fan failures
+has this hapened before
+maintenence history pls
+what did they find last time
+anything like this in old records
+earlier video showed what
+was this noted already
+who fixed it last time
+how was it fixed before
+did it come back after the fix
+how long ago was that incident
+which report talks about it
+is this documented anywhere in past work
+let's review previous visits
+walk through what happened historically
+I want the backstory on this rack
+background of past issues please
+what has gone wrong here over time
+list previous anomalies written up by inspectors
+were there complaints about noise earlier
+what did operations report previously
+any earlier advisories about this cabinet
+did the manufacturer visit before according to records
+has the warranty repair happened already per the history
+what was replaced during the July visit
+what was checked during the February visit
+did the quarterly check raise any concern
+what concerns were carried over
+Has someone already reported the loose cable I'm looking at, in an earlier inspection?
+Did we ever document overheating in the summer?
+What were the earlier readings written in the report from the first quarter?
+According to past paperwork, when did the fan begin to fail?
+Which earlier visit first raised the airflow concern?
+Was there a temporary fix recorded?
+Is that temporary fix still mentioned as in place?
+What did the post incident review decide?
+Who was involved in the last incident?
+Did the old report attach any photos or observations of the panel?
+Are there older notes about the front door?
+Is there any mention of a UPS alarm in the archive?
+What has been written about this PDU before?
+Has the humidifier caused trouble previously?
+Did water ever reach this cabinet according to reports?
+Any record of pests here in the past?
+How did earlier inspections rate the overall condition?
+Was the rack passed or failed last time?
+What grade did the last visit give it?
+Were all items closed after the February inspection?
+Did the July visit find anything new compared with February?
+What changed between those two reports?
+Cross reference this with old incidents.
+Match these symptoms against past cases.
+Find similar past events.
+Is there an earlier case that looks like this one?
+Who else has had this problem in the logs of past reports?
+Recall what happened in March.
+Tell me what occurred on the day of the incident.
+What sequence of events led to the last failure?
+How was the last alert first detected, per the report?
+Did anyone replace the sensor in the past?
+Has firmware been updated on this unit before, according to records?
+When was the last known good inspection?
+When was it last signed off as healthy?
+What's the oldest entry about this equipment?
+What's the most recent historical report?
+Past work orders mentioned anywhere?
+Show what previous inspectors wrote.
+previous inspectors comments?
+any old notes
+older incidents please
+last visit notes
+prior report summary
+earlier findings list
+past failures on this unit
+historic temperature problems
+historic power problems
+old humidity events
+did the video record the incident
+what's on screen in the recording
+show the clip where the light is red
+is there footage of the front panel
+which frame has the rack label
+what is visible behind the cabinet in the video
+does the video show the fan stopping
+at what second does the indicator change
+what did the recording capture around the thirty second mark
+list what appears in the uploaded footage
+can the video confirm the amber status
+did I film the loose cable earlier
+show the recorded view of the PDU
+what was said in the narration about humidity
+does the narration mention a replacement
+find the spot in the video about the filter
+Has this equipment been flagged in any report before today?
+Did the earlier team recommend replacing the fan tray?
+Was monitoring increased after the last incident according to the write-up?
+What preventive action was promised previously?
+Was that promised action recorded as completed?
+Which of the old findings relates to cooling?
+Which old findings relate to electrical issues?
+Are there previous safety observations for this rack?
+Show the history of warnings.
+Tell me if an earlier inspector saw the same discolouration.
+How many prior reports exist for this equipment?
+What do those prior reports have in common?
+Give a brief history before I start inspecting.
+Brief me on past problems.
+What should I know from earlier visits?

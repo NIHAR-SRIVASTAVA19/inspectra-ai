@@ -1,0 +1,676 @@
+text,label
+What equipment category does this rack fall under?,asset_information
+Which inspection session is currently open?,asset_information
+What's the file name of the telemetry data we attached?,asset_information
+"What's the maker and model, I need both.",asset_information
+Fetch the registration details for ASSET-030.,asset_information
+Inspection status?,asset_information
+What identifies this cabinet uniquely?,asset_information
+Name the location where this rack sits.,asset_information
+Check what the system says this rack is.,asset_information
+Uploaded files?,asset_information
+which make is this one,asset_information
+What's listed under manufacturer for the thing I'm checking?,asset_information
+Under what title did we save this inspection?,asset_information
+tell me about this asset,asset_information
+Model and make for the label I'm printing.,asset_information
+Look up where ASSET-027 is kept.,asset_information
+What is the registered status of the equipment I'm standing next to?,asset_information
+What entry does the asset database have for this location?,asset_information
+What is R-12's asset code?,asset_information
+serail number?,asset_information
+What type is each attached file?,asset_information
+What state is the current inspection in?,asset_information
+Give me a quick overview of the rack under inspection.,asset_information
+Quick facts on this rack?,asset_information
+Who is listed as the manufacturer for this rack?,asset_information
+"The door says ASSET-021, is that what this inspection is for?",asset_information
+What does the register say about the equipment's manufacturer?,asset_information
+Give me the equipment's catalogue entry.,asset_information
+Is the inspection still in draft?,asset_information
+"Give me the session summary details like date, inspector and asset.",asset_information
+"What was the inspection opened for, which equipment?",asset_information
+Inspector name on this inspection?,asset_information
+Do you know the model of this cabinet?,asset_information
+Which room is ASSET-009 installed in?,asset_information
+Provide the asset name together with its code.,asset_information
+Is the humidity manual among the attached documents?,asset_information
+Count the uploaded documents.,asset_information
+Is this unit under maintenance according to the register?,asset_information
+What kind of equipment have we registered under this code?,asset_information
+Which uploads are in the queue?,asset_information
+Can you list the evidence files by name?,asset_information
+Where in the facility is the rack I'm inspecting?,asset_information
+Which data hall is ASSET-007 in?,asset_information
+What's the inspection type for this session?,asset_information
+Whose hardware is this?,asset_information
+Under which inspector was this session opened?,asset_information
+What are we inspecting?,asset_information
+What do we have registered for ASSET-055?,asset_information
+Is the telemetry file part of this inspection?,asset_information
+Is the telemetry file already processed?,asset_information
+"Hey, which unit is this inspection for?",asset_information
+"Give me its code, maker and whereabouts.",asset_information
+"Basic facts about the unit, please.",asset_information
+What's the official designation of this rack?,asset_information
+Can you double check which unit I'm assigned to?,asset_information
+What number identifies this rack in our inventory?,asset_information
+Is this session for the rack I think it is?,asset_information
+Could you list the identifiers for this rack?,asset_information
+Give me the registry information for the current equipment.,asset_information
+"Where do I find it, which room?",asset_information
+"Which cage is the rack in, as registered?",asset_information
+What is the location field set to for this equipment?,asset_information
+Could you tell me the asset type and location?,asset_information
+Could you read the registry details aloud?,asset_information
+Provide the registered name of ASSET-025.,asset_information
+Tell me the model.,asset_information
+What does the inventory say this is?,asset_information
+Rack location?,asset_information
+What status does ASSET-026 have today?,asset_information
+Is the service record scan part of this session?,asset_information
+What is the current status of this inspection record?,asset_information
+Remind me which rack we are looking at.,asset_information
+How many files does this session hold?,asset_information
+Which files are attached to this inspection so far?,asset_information
+Which asset are we on?,asset_information
+How does a rear door heat exchanger work?,technical_explanation
+"What exactly is the difference between a warning threshold and a critical threshold on a temperature sensor, and why do vendors define both?",technical_explanation
+What is preventive maintenance compared with predictive?,technical_explanation
+What happens electrically when a power supply fails?,technical_explanation
+"How can I tell, conceptually, if a temperature rise is gradual or sudden?",technical_explanation
+What does derating mean for a power supply?,technical_explanation
+whats the diff between ups and pdu,technical_explanation
+What is phase balancing?,technical_explanation
+whats a pdu,technical_explanation
+What is a bonding strap for?,technical_explanation
+What is liquid cooling and when is it used?,technical_explanation
+Why are vertical power strips mounted at the rear?,technical_explanation
+Help me understand why a power supply that is working near its maximum rating tends to run hotter and fail earlier than one at moderate load.,technical_explanation
+Why do monitoring systems poll rather than wait?,technical_explanation
+Please explain what the cooling system manual means by recirculation.,technical_explanation
+What would cause an amber LED to blink instead of stay solid?,technical_explanation
+How is internal component temperature different from room temperature?,technical_explanation
+How does a CRAH differ from a CRAC?,technical_explanation
+Give me the theory behind variable speed fans.,technical_explanation
+Why do some alarms latch until reset?,technical_explanation
+What could make exhaust temperature oscillate in principle?,technical_explanation
+Why can some components be swapped while powered?,technical_explanation
+What is the physical reason that low humidity in a server hall increases the risk of electrostatic discharge damaging sensitive components inside the equipment?,technical_explanation
+What does N plus one redundancy mean?,technical_explanation
+What makes an amber light different from a green one on a switch?,technical_explanation
+How do contaminants in air damage electronics?,technical_explanation
+"Is a humming noise from a PDU something to worry about, and what causes it?",technical_explanation
+"Is a higher fan speed a sign of a problem or just normal control, and why?",technical_explanation
+What is SNMP used for in monitoring?,technical_explanation
+Why would power draw spike when fans ramp up?,technical_explanation
+What is a fan's static pressure?,technical_explanation
+What is the typical failure mode of electrolytic capacitors in power supplies?,technical_explanation
+How does a fuse differ from a breaker?,technical_explanation
+"What is a bypass for on a UPS, conceptually?",technical_explanation
+Explain simply how a smoke detector in a data hall works.,technical_explanation
+What is the dew point and why do data centres care?,technical_explanation
+Why do old thermal paste layers cause overheating?,technical_explanation
+Why do batteries prefer room temperature?,technical_explanation
+What's junction temperature?,technical_explanation
+Why do obstructions under the floor create uneven cooling?,technical_explanation
+How is PUE calculated and what does it tell us?,technical_explanation
+How is a hot spot different from a general overtemperature?,technical_explanation
+What is delta T?,technical_explanation
+What does the term critical load mean?,technical_explanation
+Describe how a server's temperature sensors are laid out.,technical_explanation
+Explain redundant cooling in simple terms.,technical_explanation
+Why is a fan curve used instead of a fixed speed?,technical_explanation
+Why stagger server startup after an outage?,technical_explanation
+Why do dust filters matter for rack cooling?,technical_explanation
+What is setpoint drift?,technical_explanation
+What is the reason servers measure their own temperature internally as well?,technical_explanation
+What is airflow bypass?,technical_explanation
+How does resistance at a terminal cause burning smells?,technical_explanation
+Why is seismic bracing used?,technical_explanation
+What is the purpose of a hygrometer?,technical_explanation
+What do the abbreviations on the PDU display stand for?,technical_explanation
+Why do UPS units need periodic battery tests?,technical_explanation
+Why would a thermal sensor read high right after a fan stops?,technical_explanation
+Why do sensor values sometimes read as null?,technical_explanation
+"I don't understand what static electricity has to do with low humidity, can you explain?",technical_explanation
+What is the role of a heat sink?,technical_explanation
+"In plain words, what is relative humidity?",technical_explanation
+Explain how a PDU measures the current going through each outlet and why those readings can differ from what the servers report themselves.,technical_explanation
+What's the science behind fan cooling?,technical_explanation
+Why are ground loops a concern?,technical_explanation
+Explain why a clogged filter raises the fan RPM.,technical_explanation
+Define hot aisle.,technical_explanation
+How does a heartbeat signal show a device is alive?,technical_explanation
+What happens during a graceful shutdown?,technical_explanation
+Why can ultrasonic humidifiers leave residue?,technical_explanation
+What is a heat sink doing in a server?,technical_explanation
+What are the usual causes of an intermittent fan fault?,technical_explanation
+Why is it bad for a cabinet door to be left open in contained aisles?,technical_explanation
+Explain how a differential temperature is used in cooling.,technical_explanation
+Where is inlet air usually measured and why there?,technical_explanation
+Were the previous recommendations ever carried out?,historical_investigation
+Give me the chronology of events for this rack.,historical_investigation
+Is the dust problem new or long standing?,historical_investigation
+Can you check the old incident reports and see whether any of them mention a humidity problem close to this cabinet or in the same row of racks?,historical_investigation
+Check history for power supply replacements.,historical_investigation
+How was the previous overheating resolved?,historical_investigation
+any old notes,historical_investigation
+What did earlier staff say about a warm smell from the rack?,historical_investigation
+Is the fan shown spinning in the video?,historical_investigation
+Can I see how many times this rack has been flagged?,historical_investigation
+Were there outages tied to this rack in earlier reports?,historical_investigation
+Show resolved issues from earlier sessions.,historical_investigation
+When was it last signed off as healthy?,historical_investigation
+Is there any record of this smell from an earlier visit?,historical_investigation
+Look back and see whether the breaker has tripped previously.,historical_investigation
+What happened the last time the status light turned amber?,historical_investigation
+Is there any smoke visible in the recording?,historical_investigation
+Any earlier fan failures?,historical_investigation
+What did the technician note in the previous visit?,historical_investigation
+Show what previous inspectors wrote.,historical_investigation
+Did the earlier inspector notice loose cables?,historical_investigation
+Summarise what the February report found.,historical_investigation
+"My colleague says this fan was changed recently, is that in the records?",historical_investigation
+Show me what we recorded last quarter for this rack.,historical_investigation
+Did the old report attach any photos or observations of the panel?,historical_investigation
+Does the video show loose cables at the back?,historical_investigation
+can the video confirm the amber status,historical_investigation
+Is that temporary fix still mentioned as in place?,historical_investigation
+Dig out any earlier notes about noisy fans.,historical_investigation
+Give me the incident timeline for this asset.,historical_investigation
+Show old incident reports.,historical_investigation
+When did someone last clean the filters here?,historical_investigation
+Does the recording show water on the floor?,historical_investigation
+How bad was the previous humidity excursion?,historical_investigation
+did the quarterly check raise any concern,historical_investigation
+Did anyone replace the sensor in the past?,historical_investigation
+Compare what we see today with the previous inspection.,historical_investigation
+Were any findings left unresolved from the last inspection?,historical_investigation
+what was checked during the February visit,historical_investigation
+"According to past paperwork, when did the fan begin to fail?",historical_investigation
+Were all items closed after the February inspection?,historical_investigation
+Is there a moment in the video where the fan noise gets louder?,historical_investigation
+Were there past incidents involving high exhaust temperature?,historical_investigation
+What has been written about this PDU before?,historical_investigation
+walk through what happened historically,historical_investigation
+Is there any mention of a UPS alarm in the archive?,historical_investigation
+Find me the part of the recording where the technician opens the rack door and describes what they can hear from the fans inside.,historical_investigation
+What problems recur on this equipment?,historical_investigation
+Give me a recap of prior maintenance.,historical_investigation
+what was said in the narration about humidity,historical_investigation
+What work was done according to the old service sheet?,historical_investigation
+What's the fault history of ASSET-004?,historical_investigation
+Has ASSET-019 ever tripped a breaker before?,historical_investigation
+"Have we ever had a situation on this rack where the fans got louder and the amber light came on at roughly the same time, and what was done about it?",historical_investigation
+Is there a pattern across the older inspections?,historical_investigation
+Scan the recording for signs of damage.,historical_investigation
+Show me the last report generated for this asset.,historical_investigation
+At what timestamp does the warning LED show up on video?,historical_investigation
+Do the historical documents mention a similar cooling issue in ASSET-028?,historical_investigation
+Seen this before?,historical_investigation
+Earlier amber LED reports?,historical_investigation
+Bring up past incidents with similar symptoms to what I'm seeing.,historical_investigation
+Has anyone reported this noise previously?,historical_investigation
+Which earlier report talks about a power draw spike?,historical_investigation
+earlier video showed what,historical_investigation
+Show the earlier inspections for ASSET-007.,historical_investigation
+What date was the incident logged?,historical_investigation
+"Has the rack ever been moved, according to old records?",historical_investigation
+Open the old incident write-up and tell me the key points.,historical_investigation
+Did anyone report a burning smell around here previously?,historical_investigation
+Search the archived reports for the word vibration.,historical_investigation
+Did a past incident involve a dust filter being clogged?,historical_investigation
+Have there been incidents where the fans stopped completely?,historical_investigation
+Can you locate the rack label in the footage?,historical_investigation
+What early warning signs were mentioned before the last failure?,historical_investigation
+powr draw max,telemetry_investigation
+Is today's exhaust average higher in the second hour?,telemetry_investigation
+Is the fan actually spinning at normal speed per the log?,telemetry_investigation
+What's the spread of the exhaust values?,telemetry_investigation
+Can the data confirm an overheating episode?,telemetry_investigation
+power trend,telemetry_investigation
+"Over the last twenty samples, what's the average power?",telemetry_investigation
+When was the last exceedance?,telemetry_investigation
+"I want to know whether any of the humidity readings were outside the allowed range, and if so at what times and by how much.",telemetry_investigation
+Anything unusual in the thermal profile of this rack?,telemetry_investigation
+Median humidity in the data?,telemetry_investigation
+Min RPM before 10:00?,telemetry_investigation
+Find the hottest minute in the data.,telemetry_investigation
+Power peak?,telemetry_investigation
+What threshold did you use for the temperature exceedance count?,telemetry_investigation
+Did we exceed 27 degrees at the intake?,telemetry_investigation
+What are the threshold values and where do we stand against them?,telemetry_investigation
+Was there a sudden drop in any sensor reading?,telemetry_investigation
+Is the temperature still going up?,telemetry_investigation
+Current figures for this rack?,telemetry_investigation
+How much power did the rack draw last month?,telemetry_investigation
+What did the humidity sensor read at its highest point?,telemetry_investigation
+Could you check the telemetry for sudden jumps?,telemetry_investigation
+When did the humidity peak?,telemetry_investigation
+Is there anything off in the measured humidity trend?,telemetry_investigation
+"How hot did the inlet get at its peak, what time was that, and what were the fan RPM values at that exact moment?",telemetry_investigation
+What was the median exhaust temperature?,telemetry_investigation
+I need the measured maximum for my note.,telemetry_investigation
+Is the timeline continuous?,telemetry_investigation
+Current versus average power draw?,telemetry_investigation
+Which unit are the fan values in and what's the max?,telemetry_investigation
+Could any value be an instrument error?,telemetry_investigation
+How complete is the sensor data?,telemetry_investigation
+Tell me the peak exhaust temperature and when it occurred.,telemetry_investigation
+What value is the inlet probe reporting at the end of the data?,telemetry_investigation
+Full summary of the sensor data please.,telemetry_investigation
+Is the unit drawing unusual power?,telemetry_investigation
+Tell me the worst reading in the file.,telemetry_investigation
+Power figures for the previous quarter?,telemetry_investigation
+Is the intake temperature acceptable at present?,telemetry_investigation
+Did the alarm level for humidity get reached in the data?,telemetry_investigation
+"Report the min, max and average for all sensors.",telemetry_investigation
+What was going on with the sensors early in the capture?,telemetry_investigation
+how many exceedences,telemetry_investigation
+Tell me the margin left before the temperature limit.,telemetry_investigation
+How many samples are missing?,telemetry_investigation
+is temp rising,telemetry_investigation
+How many rows does the sensor file contain?,telemetry_investigation
+What's the min and max humidity in this session's data?,telemetry_investigation
+humidity trend,telemetry_investigation
+Look at the temperature data for ASSET-012 and highlight problems.,telemetry_investigation
+"Does the data show the temperature climbing steadily across the whole capture, or does it jump suddenly at some point during the session?",telemetry_investigation
+"Between 14:00 and 15:00, what was the average exhaust temperature?",telemetry_investigation
+missing readings?,telemetry_investigation
+What were the temperature readings yesterday?,telemetry_investigation
+Any readings over limit?,telemetry_investigation
+peak humidity,telemetry_investigation
+max fan speed,telemetry_investigation
+Is the second spike bigger than the first in the data?,telemetry_investigation
+Pull the sensor values for the period of the fault.,telemetry_investigation
+trend of temprature pls,telemetry_investigation
+Is there an upward trend in exhaust temperature?,telemetry_investigation
+Tell me whether the fan speed readings ever dipped below the threshold.,telemetry_investigation
+What does the data say about the power draw at 10:45?,telemetry_investigation
+Fan speed statistics for this capture.,telemetry_investigation
+Does the log back up a fan problem?,telemetry_investigation
+how hot did it get,telemetry_investigation
+Tell me the average temp.,telemetry_investigation
+What did the first sample read?,telemetry_investigation
+Check how many telemetry rows were rejected during validation.,telemetry_investigation
+data gaps?,telemetry_investigation
+At 09:45 what did each sensor read?,telemetry_investigation
+Peak exhaust and what the inlet read then?,telemetry_investigation
+fan sped now,telemetry_investigation
+When exactly did the heat event begin in the data?,telemetry_investigation
+What are the troubleshooting steps for a silent fan?,procedure_lookup
+How do I confirm the PDU's breaker rating?,procedure_lookup
+"What should I do if a threshold is exceeded, per the manual?",procedure_lookup
+How do I verify door seals per the checklist?,procedure_lookup
+What is the process to restart a fan tray?,procedure_lookup
+What should I do when the rack's cooling unit alarms?,procedure_lookup
+how to update the strip firmware,procedure_lookup
+Outline the process for reporting a hazard to the facility team.,procedure_lookup
+Quarterly maintenance tasks list from the manual?,procedure_lookup
+What does the manual say about blanking panel installation?,procedure_lookup
+What is the lowest fan RPM the manual allows?,procedure_lookup
+How to verify a fan replacement worked?,procedure_lookup
+What follow-up checks are mandated after a thermal event?,procedure_lookup
+What should the front panel check include?,procedure_lookup
+What's the drill when a status LED turns red?,procedure_lookup
+How should I tag a faulty outlet?,procedure_lookup
+How do I verify the airflow path is clear?,procedure_lookup
+What's the recommended action list when the fan RPM is too low?,procedure_lookup
+Steps to restart the monitoring agent?,procedure_lookup
+Lockout steps?,procedure_lookup
+calibration procedure,procedure_lookup
+How do I carry out a load test?,procedure_lookup
+What's the safe way to move a power cord to another strip?,procedure_lookup
+chek list for inspection,procedure_lookup
+What are the lockout tagout steps?,procedure_lookup
+What action does the manual require for an intake obstruction?,procedure_lookup
+how to reseat a cable,procedure_lookup
+How do I clear a latched alarm on the PDU?,procedure_lookup
+Which procedure applies to a fan speed warning?,procedure_lookup
+Steps to run a UPS self test.,procedure_lookup
+Show the order of operations for a full inspection.,procedure_lookup
+startup steps,procedure_lookup
+Emergency shutdown steps?,procedure_lookup
+SOP for fan failure please.,procedure_lookup
+What are the acceptance criteria after a fan replacement?,procedure_lookup
+Is a checklist available for post-maintenance verification?,procedure_lookup
+How should I document the checks while following the manual?,procedure_lookup
+"How should I record ambient conditions before starting, per procedure?",procedure_lookup
+Tell me the lockout procedure for the cooling unit.,procedure_lookup
+How do I test the UPS battery per the maintenance guide?,procedure_lookup
+Show the process for rotating spare fans into service.,procedure_lookup
+How can I replace a cooling fan without shutting down the rack?,procedure_lookup
+When does the manual say to replace batteries?,procedure_lookup
+What are the steps for the blinking indicator seen in the recording?,procedure_lookup
+Tell me what the maintenance guide says about checking the airflow.,procedure_lookup
+How am I supposed to log a lockout on the rack?,procedure_lookup
+What are the steps to set alarm limits in the monitoring tool per manual?,procedure_lookup
+How to inspect the battery terminals in the UPS?,procedure_lookup
+What is the routine for checking the status lights?,procedure_lookup
+What are the precautions for working near high-voltage equipment?,procedure_lookup
+"If a cable is damaged, what procedure applies?",procedure_lookup
+How do I swap the management card?,procedure_lookup
+Sensor calibration steps?,procedure_lookup
+"Is there a permit required before electrical work, according to the procedure?",procedure_lookup
+What is the correct sequence to restore power after an outage?,procedure_lookup
+How do I troubleshoot intermittent sensor readings?,procedure_lookup
+Is there a standard operating procedure for noisy fans?,procedure_lookup
+What is the lamp test procedure?,procedure_lookup
+"For a burning smell, what are the immediate steps?",procedure_lookup
+What's the drill for a failed power supply in a redundant pair?,procedure_lookup
+What is the right technique for routing power and data cables?,procedure_lookup
+What sign off is needed before reenergising per the manual?,procedure_lookup
+"How to record the serial numbers during inspection, per procedure?",procedure_lookup
+How to reattach a loose rail clip safely?,procedure_lookup
+Environmental check steps from the manual?,procedure_lookup
+Please read me the emergency contact steps.,procedure_lookup
+How do I check the cooling unit airflow direction?,procedure_lookup
+Instructions for testing the emergency lighting in this room?,procedure_lookup
+What humidity range does the manual recommend?,procedure_lookup
+"I'm about to open the PDU cover, what should I do beforehand?",procedure_lookup
+"How should I respond to vibration in a fan, per the manual?",procedure_lookup
+How does the manual say to test the leak detector?,procedure_lookup
+What's the reset button procedure on the breaker?,procedure_lookup
+Alarm reset procedure?,procedure_lookup
+What is the proper way to restart a tripped breaker?,procedure_lookup
+The probe is taped on the wrong side of the rack.,finding_recording
+Include that the door sensor is not triggering.,finding_recording
+Capture the observation that the thermal display shows dashes.,finding_recording
+Open a finding for the unsecured cable tray.,finding_recording
+Cardboard has been left inside the cabinet.,finding_recording
+note it: cracked panel,finding_recording
+"I think the temperature probe is hanging loose, make a note.",finding_recording
+The floor grommet has come loose.,finding_recording
+"Something smells like melting insulation, log it now.",finding_recording
+Add a manual observation: no airflow felt at the top vent.,finding_recording
+Two blanking panels are missing in the middle of the rack.,finding_recording
+Observation: LED on management card is off.,finding_recording
+Create a finding for the humidity sensor display showing an error.,finding_recording
+Save this finding: the power cord looks pinched.,finding_recording
+The display shows dashes instead of a temperature.,finding_recording
+Please document the visibly bulging capacitor.,finding_recording
+Let's record the bent bracket.,finding_recording
+Register a finding: the power strip is warm.,finding_recording
+Let's record that one of the vents is blocked by a box.,finding_recording
+I see a cracked cable sleeve on the third shelf.,finding_recording
+Note a defect on the cable management arm.,finding_recording
+My observation is that the rack feels hot at the back.,finding_recording
+Log a finding about the bent mounting rail.,finding_recording
+"Add a finding for me, the PDU cord is too hot to touch.",finding_recording
+record water on floor,finding_recording
+Note that the equipment tag is unreadable.,finding_recording
+And add that the cable tray is overfull.,finding_recording
+Remember that the lower drive bay has a fault light.,finding_recording
+Log that no fan noise can be heard at all.,finding_recording
+pls ad finding loose screw,finding_recording
+Store an observation: rear exhaust partially taped.,finding_recording
+"Record a medium finding, the front filter looks yellowed.",finding_recording
+Report that the PDU has a cracked display.,finding_recording
+The battery casing is bulging.,finding_recording
+Save a finding that the warning sticker is missing.,finding_recording
+I'd like this logged: intermittent buzzing from the strip.,finding_recording
+Let's log the discolouration on the terminal block.,finding_recording
+Please note the absence of a ground wire.,finding_recording
+Just noting that the cooling fans seem to be running at maximum.,finding_recording
+Create a note about the heat I feel near the PSU.,finding_recording
+Keep note of this: there's a gap between the rack and the wall seal.,finding_recording
+Raise a finding for the frayed power lead.,finding_recording
+Please add this to my inspection notes: fan guard rattles.,finding_recording
+Create an issue regarding the missing rack label.,finding_recording
+Add that the sensor cable is not plugged in.,finding_recording
+"Something is dripping from above, add it to the findings.",finding_recording
+"Put on record that the filter was last cleaned some time ago, as far as I can tell.",finding_recording
+Flag this: the battery is leaking.,finding_recording
+I can smell something scorched near the lower supply.,finding_recording
+"Add a finding with high severity, there is a strong burning smell near the bottom power supply and the casing is noticeably warmer than every other unit in the rack.",finding_recording
+Plus note the smell of hot plastic.,finding_recording
+log it: fan noisy,finding_recording
+"Dust again on the left filter, same as described, log it.",finding_recording
+What I see: an orange stain under the battery.,finding_recording
+Add a finding that the exhaust fan is vibrating against the frame.,finding_recording
+"The drive activity light is stuck on, note that.",finding_recording
+Note to file: filter replaced.,finding_recording
+Put an observation that the power cord is under tension.,finding_recording
+The top server is making a clicking sound.,finding_recording
+Log that I switched off the alarm buzzer.,finding_recording
+The door mesh is torn.,finding_recording
+Write a finding for that fan that keeps cutting out.,finding_recording
+"Add it to my findings, the cooling unit's compressor is noisy.",finding_recording
+Can you note that the fan tray isn't fully inserted?,finding_recording
+Can you register that the humidity reading on the wall display is odd?,finding_recording
+Vent holes are painted over on one side.,finding_recording
+The whole cabinet is vibrating slightly.,finding_recording
+Log: slight smell of ozone near the rack.,finding_recording
+Issue: left rail not fixed properly.,finding_recording
+"Air is leaking through the gap under the cabinet, record this.",finding_recording
+Unit one's light is blinking red.,finding_recording
+Note: fan two intermittently stalls.,finding_recording
+There's a puddle under the cabinet.,finding_recording
+I spotted frayed insulation near the hinge.,finding_recording
+The asset tag is missing from the front.,finding_recording
+Generate the audit document for this cabinet.,report_generation
+Produce a progress report for this inspection.,report_generation
+I need the write up for my manager.,report_generation
+Bring up the report draft for review.,report_generation
+Review report now.,report_generation
+"Once you're ready, create the report.",report_generation
+"Based on today's session, produce a report.",report_generation
+Convert this session into a final deliverable.,report_generation
+Write me an inspection summary.,report_generation
+"Server rack report, generate.",report_generation
+Fill in the report template with what we gathered.,report_generation
+Final report now.,report_generation
+Check the status of the report and download it.,report_generation
+Create an executive-style write-up of the findings.,report_generation
+Take everything we have and write the report.,report_generation
+"New report version, please.",report_generation
+I want a hard copy of the inspection summary.,report_generation
+"My supervisor needs the inspection write-up by five, create it.",report_generation
+Finalise and approve the draft.,report_generation
+Update the report to include the latest observation.,report_generation
+Export the inspection summary file.,report_generation
+"I need the report emailed later, so generate it first.",report_generation
+Create a report only with confirmed findings.,report_generation
+Run the report.,report_generation
+Finalise the report for this session.,report_generation
+Generate a new draft.,report_generation
+Please start a fresh report draft.,report_generation
+Start report creation.,report_generation
+Has the report been exported?,report_generation
+Write a maintenance report for ASSET-012.,report_generation
+Please produce the inspection report in the standard format.,report_generation
+"Could you put together the report for this inspection with all the confirmed findings, the references to the video timestamps and the follow-up actions that we agreed on?",report_generation
+Generate the inspection report.,report_generation
+Sort out the final report.,report_generation
+Get the PDF ready.,report_generation
+Create and show the report.,report_generation
+"Go ahead and generate it, the report I mean.",report_generation
+Time to issue the report.,report_generation
+Create the report and put the thermal problem in the summary.,report_generation
+final summary doc,report_generation
+Write up what I've confirmed.,report_generation
+Draft the recommendations report for this rack.,report_generation
+Finalise the paperwork.,report_generation
+Approve the report.,report_generation
+Finalise the document.,report_generation
+Time to export.,report_generation
+Produce a handover report.,report_generation
+Prepare the report's PDF.,report_generation
+Is the report approved yet?,report_generation
+Give me a version of the report I can approve.,report_generation
+Create the document that includes all the telemetry observations.,report_generation
+Give me a clean summary report to hand over.,report_generation
+I want everything documented in a formal report now.,report_generation
+Finalise and export.,report_generation
+"The draft is fine, approve it.",report_generation
+Please generate report version three.,report_generation
+Execute report generation for this inspection.,report_generation
+Refresh the report draft.,report_generation
+Write the report now that all findings are reviewed.,report_generation
+Please build the report document now.,report_generation
+Show the report content.,report_generation
+Turn this session into a written report.,report_generation
+I need the report file.,report_generation
+Get me the inspection document in its final form.,report_generation
+Trigger report creation.,report_generation
+Let me download what we've got.,report_generation
+Convert the findings into a report.,report_generation
+Can you make the report available as a download?,report_generation
+"I need a report covering telemetry, findings and past issues.",report_generation
+Let me have the PDF of the approved report.,report_generation
+Create the report and include unresolved items.,report_generation
+Get the final write-up compiled.,report_generation
+"I'm done reviewing, produce the output.",report_generation
+Finalise it.,report_generation
+Create a hand-over document summarising the day.,report_generation
+How's it going over there?,general_conversation
+are you an AI or a person,general_conversation
+Evening!,general_conversation
+Help.,general_conversation
+"It's loud in here, can you hear me okay?",general_conversation
+Never mind the report.,general_conversation
+this is my last rack today,general_conversation
+Hey there.,general_conversation
+"Nope, that's fine.",general_conversation
+what are your abilities,general_conversation
+I need to grab my torch,general_conversation
+please be brief,general_conversation
+"Sorry, I didn't catch that, say it again.",general_conversation
+"Stop, that wasn't for you.",general_conversation
+I'm covering for a colleague today.,general_conversation
+Wait before you generate anything.,general_conversation
+Please don't write up the report until I say so.,general_conversation
+do you learn from what I say,general_conversation
+did you disconnect,general_conversation
+Please forgive my accent.,general_conversation
+Are you connected to the internet?,general_conversation
+"I'm new to this application and I'm not sure how to talk to you, so should I speak in full sentences or can I just say short commands?",general_conversation
+ready when you are,general_conversation
+"Okay thank you, bye.",general_conversation
+I'll take it from here.,general_conversation
+I'm back,general_conversation
+"that answered it, thank you",general_conversation
+spot on,general_conversation
+someone's calling me,general_conversation
+"I'm curious, how were you built?",general_conversation
+I haven't decided yet.,general_conversation
+Sure.,general_conversation
+I missed that,general_conversation
+is this working,general_conversation
+Please don't note that down.,general_conversation
+it's good to be working with you,general_conversation
+You there?,general_conversation
+I'm a bit tired today.,general_conversation
+"hello, did you hear me",general_conversation
+Skip logging that one.,general_conversation
+no problem at all,general_conversation
+where were we,general_conversation
+almost finished my shift,general_conversation
+wat can u do,general_conversation
+perfect answer,general_conversation
+"Haha, nice.",general_conversation
+mic check,general_conversation
+Ignore the background chatter.,general_conversation
+impressive,general_conversation
+I was speaking to my coworker,general_conversation
+Have a good one.,general_conversation
+are you ready,general_conversation
+all the best,general_conversation
+What's the weather like outside?,general_conversation
+pardon my cough,general_conversation
+Take care.,general_conversation
+Say that again please.,general_conversation
+Whoops.,general_conversation
+You're welcome too.,general_conversation
+Talk soon.,general_conversation
+"Wait, never mind that last thing.",general_conversation
+what did you just say,general_conversation
+Tell me a joke.,general_conversation
+How are you doing?,general_conversation
+Do not record that as a finding.,general_conversation
+Let's change the subject.,general_conversation
+That's brilliant.,general_conversation
+"Awesome, thank you.",general_conversation
+You sound great.,general_conversation
+"That makes sense, thanks.",general_conversation
+How are you today?,general_conversation
+"Keep going, sorry.",general_conversation
+it's really noisy today,general_conversation
+Do you ever make mistakes?,general_conversation
+that's helpful to know,general_conversation
+nonsense words here flarn,out_of_scope
+$$$ %%%,out_of_scope
+What is quantum entanglement?,out_of_scope
+How fast is my internet connection?,out_of_scope
+Read me today's headlines.,out_of_scope
+What's the time in Tokyo?,out_of_scope
+How old is the universe?,out_of_scope
+=+=+=,out_of_scope
+@@@@ &&&&,out_of_scope
+Explain what a closure is in JavaScript.,out_of_scope
+What language is spoken in Argentina?,out_of_scope
+What should I pack for a beach holiday?,out_of_scope
+How do I lower the temperature of my aquarium?,out_of_scope
+How do I donate blood?,out_of_scope
+Explain blockchain like I'm five.,out_of_scope
+How many steps should I walk a day?,out_of_scope
+Cancel my streaming subscription.,out_of_scope
+What is the difference between a list and a tuple?,out_of_scope
+dum dee dum,out_of_scope
+How do I write a will?,out_of_scope
+How do I calibrate my kitchen scale?,out_of_scope
+Explain Pythagoras' theorem.,out_of_scope
+<<<>>>,out_of_scope
+What is forty two times nineteen?,out_of_scope
+Let's play twenty questions.,out_of_scope
+Which spices go into garam masala?,out_of_scope
+What does bonjour mean?,out_of_scope
+How do I bake a chocolate muffin?,out_of_scope
+Who holds the world record for the hundred metres?,out_of_scope
+How do I ask someone out?,out_of_scope
+What are the rules of chess castling?,out_of_scope
+What are the steps to apply for a student loan?,out_of_scope
+Suggest a meditation routine.,out_of_scope
+What's the plural of cactus?,out_of_scope
+How do I jump start a car battery?,out_of_scope
+How many hours of sleep do adults need?,out_of_scope
+Explain how to cite a journal article.,out_of_scope
+How do I write a thank you note?,out_of_scope
+How do I serve properly in badminton?,out_of_scope
+Give me advice on a difficult friendship.,out_of_scope
+What can I cook with chickpeas and spinach?,out_of_scope
+Convert five miles into kilometres.,out_of_scope
+Recipe for pancakes please.,out_of_scope
+jellybean tractor nineteen,out_of_scope
+"I have a headache, what medicine should I take?",out_of_scope
+Create a sales report for last quarter.,out_of_scope
+asdfgh,out_of_scope
+How does a mortgage work?,out_of_scope
+Do my maths homework.,out_of_scope
+What is the speed of light?,out_of_scope
+How long does it take to roast a chicken?,out_of_scope
+What's the best mutual fund?,out_of_scope
+"History of chocolate, please.",out_of_scope
+Order a taxi and then play music.,out_of_scope
+What's the fastest animal on land?,out_of_scope
+Have we met before at the conference?,out_of_scope
+zip zap zop,out_of_scope
+Which ocean is the deepest?,out_of_scope
+What's a good interest rate for a savings account?,out_of_scope
+What's a good way to memorise vocabulary?,out_of_scope
+How do I factorise this polynomial?,out_of_scope
+Text Sarah that I'll be late.,out_of_scope
+What rhymes with orange?,out_of_scope
+Give me legal advice about a dispute with my neighbour.,out_of_scope
+What is the population of Japan?,out_of_scope
+Play the latest episode of my podcast.,out_of_scope
+Why won't my printer connect at home?,out_of_scope
+na na na batman,out_of_scope
+What is dark matter?,out_of_scope
+What is natural selection?,out_of_scope
+Who coined the word robot?,out_of_scope
+How do black holes form?,out_of_scope
+What is a prime number?,out_of_scope
+Tell me about the French Revolution.,out_of_scope
+Open my music app.,out_of_scope

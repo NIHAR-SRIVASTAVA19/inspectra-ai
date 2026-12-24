@@ -1,0 +1,500 @@
+What is the asset code for this rack?
+Who manufactured ASSET-012?
+Tell me the model number of this unit.
+Where is this rack located?
+serial number please
+Can you pull up the details for the asset I'm inspecting?
+Which data hall is ASSET-007 in?
+Is this equipment currently marked as operational?
+What type of asset is this?
+Give me a quick overview of the rack under inspection.
+What's the make and model on this cabinet?
+I need the serial number for the maintenance ticket.
+Show me the asset record.
+Who is assigned as the inspector for this session?
+What's the title of the current inspection?
+When was this inspection scheduled?
+How many evidence files have been uploaded to this inspection?
+Remind me which rack we are looking at.
+Is this unit under maintenance according to the register?
+Which vendor supplies this equipment?
+Details on the rack, please.
+What's the inspection type for this session?
+Can you confirm the asset ID I selected?
+What is the operational status of the cabinet in front of me?
+List the basic metadata for this asset.
+Is the processing finished for the video I uploaded?
+Which files are attached to this inspection so far?
+What's the description entered for this inspection?
+Name of the person doing this inspection?
+I forgot which rack this session is for, can you tell me?
+What is this asset's current registration status?
+Is ASSET-018 decommissioned?
+Where's the physical location recorded for this equipment?
+Give me the asset code and name.
+What inspection date did we set for this one?
+Is the inspection still in draft?
+Which manufacturer built the PDU on this rack?
+What are the registered details of the server rack I'm standing at?
+Pull the equipment record for me.
+What's the model of the unit in ASSET-026?
+Am I inspecting the right asset? Read me its name and code.
+Could you tell me the asset type and location?
+Which uploaded manuals belong to this session?
+What does the register say about this equipment's status?
+Who made this cabinet and what's the model?
+tell me about this asset
+Which room is ASSET-009 installed in?
+Is there a serial number on file?
+Quick check: what asset code is this inspection linked to?
+What information do we hold on this rack?
+Is the session in progress or completed?
+How many files did I upload for this inspection?
+Fetch the registration details for ASSET-030.
+Which asset are we on?
+Can I see the equipment specifications entered in the system?
+Who is listed as the manufacturer for this rack?
+What type of cabinet is ASSET-011 registered as?
+What is the location field set to for this equipment?
+Display the inspection information for the current session.
+Is the server rack flagged as operational right now?
+Hey, which unit is this inspection for?
+I'd like the model number and the serial number together.
+Are all my evidence uploads marked as processed?
+Is any of the evidence for this inspection still processing?
+Date and title of this inspection, please.
+What status does the system hold for ASSET-022?
+Give me the rack's identity details.
+Which building is this asset in?
+What kind of equipment have we registered under this code?
+Does this inspection have a description?
+Show me who the inspector of record is.
+Which inspection session is currently open?
+What's the asset name for the rack I selected?
+Look up the manufacturer and model of ASSET-016.
+Which videos have I uploaded here?
+How many documents are in this inspection's evidence list?
+What is the current status of this inspection record?
+Can you tell me when this session started?
+Is the asset I'm inspecting active or retired?
+Name, type and status of the asset, short answer.
+What is the asset id for the cabinet by the door?
+Check what the system says this rack is.
+Do we have a model number recorded for this server rack?
+Provide the registered name of ASSET-025.
+Tell me the vendor and serial for this unit.
+What equipment am I assigned to inspect today?
+Are there any uploaded images in this session?
+Which inspection type did I choose when creating this?
+Has the evidence processing failed for any file?
+Is this unit listed under maintenance?
+What does the asset register show for the rack in hall B?
+Share the identification details of this machine rack.
+Can you recall the asset code of this session's rack?
+So what exactly is the equipment we're inspecting?
+Give me the status and location of ASSET-002.
+What's recorded as the model of the equipment I'm looking at?
+Inspector name on this inspection?
+Where does the system say ASSET-028 is installed?
+Is the cabinet's registered manufacturer the same on file as on its nameplate? Tell me what's registered.
+Details for the current inspection session, please.
+How was this asset classified when it was registered?
+What's the code of the rack we inspected this session?
+I need the asset's serial, model, and manufacturer for the report header.
+Name the location where this rack sits.
+What date is the inspection entered under?
+Which asset is linked to this session's evidence?
+Can you list the evidence files by name?
+Is the telemetry file part of this inspection?
+Give me the summary of this asset's registration.
+Which rack is it again?
+What exactly is registered for ASSET-005?
+Tell me the model.
+Please confirm the manufacturer of this server rack.
+What's the serial on the asset register for ASSET-010?
+What is the registered asset type for the cabinet?
+Did the manual upload complete?
+Read the location of this rack aloud.
+Can you tell me where ASSET-019 is physically installed?
+Which uploaded files are videos?
+Show the record for the equipment I picked at the start.
+Is the asset marked out of service?
+Who is the vendor of the unit in this inspection?
+How is this equipment identified in our system?
+Provide the asset name together with its code.
+When was the inspection created?
+What's the status label on this inspection?
+Is this the rack with the serial ending in 4471? Check the register.
+Find the asset called Server Rack R-12 and show its details.
+What are the manufacturer and model for the equipment on my screen?
+Name the inspector and the inspection date.
+Which asset code did I choose for this inspection?
+Give me the asset's registered attributes.
+Are there any PDFs in this session's uploads?
+Could you give me the rack's location and operational status?
+Which rack does the current session cover?
+Look up ASSET-031 for me.
+What type of unit is ASSET-006 and who made it?
+Do you know the model of this cabinet?
+Retrieve the equipment metadata for the rack under review.
+Anything on file about the unit's serial number?
+Which evidence has finished processing?
+What was entered as the inspection title?
+Let me see the asset information.
+What is the registered status of the equipment I'm standing next to?
+Which site is this equipment at?
+Does the system know the manufacturer of ASSET-029?
+Show which inspection this evidence belongs to.
+Has the inspection started yet?
+What equipment category does this rack fall under?
+Where in the facility is the rack I'm inspecting?
+What are the asset details for the session I opened?
+When was the asset registered, and what is its status?
+Tell me the rack name and serial number.
+Can you state the inspection code for this session?
+What's the inspection code?
+Which cabinet is registered under ASSET-008?
+Is the rack I'm inspecting still listed as operational?
+What does the register say about the equipment's manufacturer?
+Can you tell me which files I attached to this session?
+Give me the location of the cabinet.
+What is ASSET-017's registered type?
+Show me the inspector and status for this inspection.
+Which model is the server rack in this session?
+How many videos and documents are attached here?
+What's the full name of the asset under inspection?
+Who built ASSET-027?
+I need the inspection title and its current state.
+Where is the equipment kept?
+Which serial number is stored for the asset?
+Has anything failed to process in this session's uploads?
+Tell me the code for this inspection.
+What kind of rack is listed for ASSET-013?
+Whose inspection is this?
+Remind me of the equipment's registered name and model.
+Is the asset still in service?
+Before I start checking anything, could you tell me which asset this session is attached to and who is registered as the inspector for it?
+I'm filling in the header of my paperwork and need the manufacturer, the model number and the serial number of the rack that's registered for this inspection.
+Can you tell me whether the equipment I am standing in front of is still marked as operational in the register, or has someone changed its status recently?
+I uploaded a video, a manual and a CSV file a little while ago, so which of those have actually finished processing and which are still waiting?
+Tell me the physical location recorded for this rack, including the data hall and row if the register has them, because the label on the door is unreadable.
+Which inspection session is currently open for this asset, what is its title, and what state is it in at the moment?
+Please read out the complete registration details for the server rack in this inspection, including its code, name, type and current operational status.
+Is there any serial number on file for ASSET-012, and does the manufacturer listed in the system match the one printed on the cabinet?
+I want to double check that I am working on the right equipment, so give me the asset name, its code and the location it is registered to.
+How many evidence items are attached to this inspection so far, and are any of them marked as failed during processing?
+Remind me what type of inspection this is, when it was scheduled, and which inspector the system lists as responsible for it.
+Is ASSET-024 registered as operational or maintenance, and where in the building is it supposed to be installed?
+Show me what files are part of this session, including their types, so I know whether the telemetry CSV is already in there.
+Asset code?
+Rack location?
+Serial number?
+Manufacturer name?
+Inspection status?
+Who's the inspector?
+Which rack is this?
+Model number please.
+Asset type?
+Equipment status?
+Uploaded files?
+Inspection title?
+whats the asset id here
+asset tag?
+which make is this one
+rack model pls
+who built this cabinet
+Which vendor's name is on the record for this unit?
+I need the manufacturer for a warranty claim.
+Is there a serial on file for this equipment?
+Give me the identifier I should write on the sticker.
+What name is this asset registered under?
+Under what code is this cabinet listed in the register?
+Which room does this rack live in?
+What floor is the equipment on?
+Which row is this cabinet in, according to the record?
+Can you tell me the site this asset belongs to?
+I lost my way, where is this unit supposed to be?
+Is the asset marked as operational?
+Is this rack still in service according to the register?
+Has this equipment been marked as under maintenance in the system?
+Show the asset card.
+Open the details page for this equipment.
+Summarise the registry entry for the rack.
+What type of equipment is ASSET-004?
+Is ASSET-041 a rack or a UPS?
+What do we have registered for ASSET-055?
+ASSET-063 details please
+Look up the unit with code ASSET-009.
+What equipment is this inspection about?
+Confirm the rack code before I start.
+Can you double check which unit I'm assigned to?
+Am I looking at the right cabinet, what's its code?
+Who is down as inspector here?
+Whose name is on this inspection?
+Under which inspector was this session opened?
+What date is on this inspection?
+When was the current session created?
+What is this inspection called?
+Read me the title of the session.
+Is the inspection still in progress or already closed?
+What state is the current inspection in?
+Has this session been marked complete?
+What kind of inspection did we open, routine or incident?
+What's written in the session description?
+Which files have been uploaded so far?
+Did the CSV upload go through?
+Is the manual attached to this inspection?
+How many documents are attached right now?
+Do we have a video for this session yet?
+Has my narration recording been uploaded?
+List the evidence attached to this inspection.
+What's the processing status of the PDF?
+Did the video finish processing?
+Anything still waiting to be processed?
+Which uploads failed, if any?
+What is in the evidence list right now?
+Is there a telemetry file linked to this session?
+Which past report files are attached here?
+Give me an overview of this inspection session.
+Basic facts about the unit, please.
+I need the nameplate information.
+What does the nameplate data say in the register?
+How is this cabinet labelled in the database?
+Which data centre is the asset assigned to?
+Tell me the exact location string on record.
+What's the maker and model, I need both.
+Do you have the vendor details for the unit I'm inspecting?
+serial no. of the rack?
+Model designation of this equipment?
+Is the asset record complete or are fields missing?
+Which fields are blank in this asset's profile?
+What details were entered when this rack was registered?
+I want to confirm the manufacturer before ordering parts.
+The procurement team wants the model number, what is it?
+Can you fetch the asset code, I need it for an email.
+Remind me of the inspection date again.
+Who else is listed on this session?
+What's the current session ID?
+Is this the rack R-12 or a different one?
+Which hall and row should I be standing in?
+What is the unit's friendly name?
+Tell me how this asset is categorised.
+What is the equipment class of this asset?
+What is the lifecycle status recorded for the cabinet?
+Did someone mark this unit as faulty in the register?
+Check whether ASSET-022 exists in the system.
+Is there an asset registered as Server Rack B?
+Find me the record for the second rack in the register.
+How many assets are associated with this inspection?
+What equipment code should the finding be filed under?
+Read out the asset profile.
+Quick facts on this rack?
+Which make and model am I checking today?
+Give me the registry information for the current equipment.
+What inspection did I open for this rack?
+What evidence has been added since we started?
+Is the service record scan part of this session?
+How long is the uploaded video?
+What's the file name of the telemetry data we attached?
+Who created this inspection entry?
+Where exactly in the building is ASSET-033 installed?
+Tell me the zone this cabinet sits in.
+What is the asset's registered owner team?
+Does the record show a manufacturer at all?
+Unit identity check, please.
+I'm not sure this is the right asset, what are its details?
+Which inspection am I in right now?
+What is the reference number of this session?
+Is the inspection marked as draft?
+Show me the header information for this inspection.
+The label is unreadable, what code does the system have for it?
+What was entered as the asset location when it was added?
+Do you have the model number for ASSET-017?
+Who is the maker of ASSET-048?
+What status does ASSET-026 have today?
+Name of the manufacturer, nothing else.
+Just the location.
+Status of the unit?
+Inspector name?
+Can I get the particulars of this equipment?
+What particulars are stored for this cabinet?
+Fill me in on which asset this is.
+Before anything else, identify the rack for me.
+What are we inspecting?
+Which piece of kit is this?
+What is this thing registered as?
+Is this cabinet listed as active equipment?
+Pull the registration info for the unit in front of me.
+I need the asset number for the work order.
+What number identifies this rack in our inventory?
+Is it in the inventory?
+What does the inventory say this is?
+Where does inventory place this unit?
+Which vendor should I call about this cabinet?
+Whose hardware is this?
+Tell me the product line of this rack.
+Do we know the model year or model name of this unit?
+Is the humidity manual among the attached documents?
+Which manuals are loaded for this inspection?
+Are there any historical reports uploaded to this session?
+What type is each attached file?
+Was the photo evidence attached?
+How many pieces of evidence do we have?
+What got uploaded last?
+Is everything processed and ready to query?
+Give me the session summary details like date, inspector and asset.
+What is the start time of this inspection session?
+Did I open this inspection today?
+Which day was this session started?
+Who should be named as inspector on the paperwork?
+Whats the rack called
+were is this rack
+serail number?
+manufactuer of this unit?
+I want the asset details before I walk over to it.
+Send me to the asset record.
+Display this equipment's profile information.
+What identifies this cabinet uniquely?
+Is there an internal code for it?
+The work ticket asks for site and room, what are they?
+What attributes does the register hold for ASSET-002?
+Tell me if ASSET-015 is currently operational.
+Which rack is ASSET-039?
+Has ASSET-050 been assigned a location?
+Is ASSET-061 the one with the recorded serial number?
+What's known about ASSET-044 as equipment?
+Can you confirm the inspector assigned to ASSET-012's session?
+Which inspection type was chosen when we set this up?
+What's the current inspection's status flag?
+Is this session approved or still open?
+Give me the basics on the equipment.
+Equipment identification, please.
+Asset profile.
+Rack info?
+Unit specs on record?
+What specs are stored in the register for this unit?
+How many rack units is it listed as in the asset record?
+Does the register list an install location for this cabinet?
+What's the name shown on the asset entry?
+Which organisation manufactured the enclosure?
+Who's the supplier listed for this asset?
+I need to verify the code printed on the door against your record.
+Does code ASSET-012 match the rack I'm inspecting?
+Cross-check the asset code for this session.
+The door says ASSET-021, is that what this inspection is for?
+Which asset did I pick when creating this inspection?
+What did I set as the inspection name?
+Which evidence categories are present for this session?
+Are there any documents here at all?
+Has anything been uploaded for this inspection yet?
+Is the telemetry file already processed?
+What's the status of the files I added this morning?
+Tell me the registered details of the unit under review.
+What entry does the asset database have for this location?
+Read me the inventory line for this cabinet.
+Could you identify the equipment in this session for my notes?
+I have an auditor here asking for the asset identity, what is it?
+The auditor wants to know who is inspecting, who is it?
+What's the official designation of this rack?
+How is the unit referred to in our records?
+Which model variant is registered?
+Is the maker's name recorded for ASSET-005?
+Do you have a location entry for ASSET-010?
+When was ASSET-012 added to the register?
+What is the current inspection's asset?
+Tell me about this unit's registration.
+Give me its code, maker and whereabouts.
+Where do I find it, which room?
+Is the cabinet listed as retired?
+What's this session's inspector name and title?
+Just confirm the rack's identity.
+Remind me what I'm inspecting.
+I came back from break, which rack was this session about?
+Which asset profile is loaded?
+Is this inspection tied to a server rack?
+What equipment record is open?
+Current asset, please.
+Who owns the inspection I have open?
+What label did we give this session?
+Attached files list, please.
+Which documents do you have access to for this inspection?
+Do you have the environmental manual uploaded here?
+Is there a ground of record for the serial number of this unit?
+Which fields do you have on the equipment?
+What does our system call this piece of hardware?
+Any idea who made this enclosure?
+Model and make for the label I'm printing.
+The status shown on the asset, what is it?
+What was the inspection opened for, which equipment?
+Could you list the identifiers for this rack?
+What's the inventory status of the unit?
+Look up where ASSET-027 is kept.
+I need the vendor name for ASSET-036.
+Has the session got a video attached or not?
+Tell me whether the narration audio is in the evidence list.
+Which uploads are in the queue?
+What's the asset's full registered name?
+Can you give me the code that goes with Server Rack R-12?
+Which rack has the code ASSET-012?
+What is R-12's asset code?
+Where is R-12 installed?
+Who makes the R-12 cabinet?
+R-12 model number?
+What's on file for R-7?
+Is R-7 operational according to the register?
+What inspection sessions details are set for this one, date and owner?
+Let me know the manufacturer and serial of the current asset.
+Identity of the current equipment?
+How was this asset registered?
+What's the recorded site?
+Could I have the building and room for this asset?
+I want the registry view of this cabinet.
+Tell me its recorded condition status in the asset list.
+What's the general info on this inspection?
+Describe the asset record to me.
+Which equipment am I signed up to check?
+Name the unit.
+What is its code again?
+And the manufacturer of this one?
+Do you have its serial?
+Which model is it?
+Which location is it at?
+What's its registered status?
+Give me the equipment's catalogue entry.
+What's listed under manufacturer for the thing I'm checking?
+I want to copy the model number into my notebook.
+What number is on record as the serial?
+Which campus is this unit at?
+Which cage is the rack in, as registered?
+Is the rack recorded in hall A or hall B?
+How should I refer to this unit in an email?
+Tell me the code and nothing more.
+Is there a description stored for this asset?
+What does the asset description say?
+Was a status of degraded set on this equipment's record?
+Who entered the inspector name for this session?
+What's the inspector field say?
+Under what title did we save this inspection?
+When was the inspection record last updated?
+Has the inspection been closed already?
+Which asset was selected in the sidebar?
+Confirm the selected asset for me.
+Is this session for the rack I think it is?
+How many files does this session hold?
+Count the uploaded documents.
+Which of my uploads are videos?
+Are any of the attachments still pending?
+Has the manual been indexed yet?
+Is the old incident report attached to this session as a file?
+Do we have both inspection PDFs uploaded?
+What did I upload a minute ago?
+Is the CSV listed as processed or failed?
+Why does the evidence list show a failed status, which file is it?
+Tell me the asset type.
+Is it a cooling unit or a server rack, per the record?
+What kind of unit does the register call this?
+Could you read the registry details aloud?
+What's printed in the system for this rack's location?
+I need the address of this equipment in the facility.
+Give me the maker's name for my report header.
+Fetch the basic record.

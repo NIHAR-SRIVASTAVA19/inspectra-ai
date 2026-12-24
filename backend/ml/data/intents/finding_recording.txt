@@ -1,0 +1,500 @@
+Record a finding: the fan on unit three is much louder than the others.
+I can see an amber LED on the second PDU.
+Log this observation, the rack feels warm to the touch.
+Note that there is dust buildup on the intake filter.
+Add a finding about loose cabling at the back of the rack.
+I'm noticing a burning smell near the power supply.
+The front door seal looks damaged, please write that down.
+Make a note: top-of-rack switch has a blinking red light.
+Create a finding for the humidity sensor display showing an error.
+There's a puddle of water under the cooling unit.
+Write this down, the exhaust air is noticeably hot.
+I see a cracked cable sleeve on the third shelf.
+Mark that the UPS battery looks swollen.
+Please record that the cabinet door doesn't latch properly.
+One of the drives has an orange fault light.
+Add to the findings that the temperature probe cable is frayed.
+Just noting that the cooling fans seem to be running at maximum.
+Finding: unusual vibration coming from the bottom server.
+I want to log that the airflow from the rear vent feels weak.
+Flag the rust spot on the rack frame.
+Put it down that the display on PDU two is dead.
+Log a high severity finding for the smoke smell.
+New finding, the ground strap is disconnected.
+I just saw an alarm banner on the monitoring screen, note it.
+Take a note: fan tray four is clogged with dust.
+Record that the cable bundle blocks the exhaust path.
+The inlet side feels cooler than yesterday, add it as an observation.
+There's an amber light on the switch, log it please.
+Jot down that the rack's rear door was left open.
+Record an observation: the fan noise changed pitch.
+Can you save that the floor tile under the rack is wet?
+Please log that the fan speed display shows zero.
+I'd like to create a finding about the loose power plug.
+The status LED on the UPS is flashing, write it down.
+Write up the discolouration on the power cable.
+This is worth recording, the exhaust grille is covered with debris.
+Observation, the temperature display reads 38 degrees.
+Add a note that someone left tools inside the cabinet.
+Note that the humidity feels high in this aisle.
+Open a finding for a broken latch.
+Heard a clicking noise from the fan, log that.
+Log: server in slot 12 has no light on its power button.
+Findings update: cooling is struggling to keep up.
+Please capture my remark that the rack looks overfilled.
+Record the following: the cable labels are inconsistent.
+I think the temperature probe is hanging loose, make a note.
+Put on record that the filter was last cleaned some time ago, as far as I can tell.
+Making a note: oil stain under the fan housing.
+Add an observation that the rack is sitting at a slight tilt.
+It looks like one PSU is offline, can you log that?
+Add this: the amber LED is steady, not blinking.
+Include that the door sensor is not triggering.
+There's a visible crack in the plastic housing, record it.
+Keep a record that the thermal paste looks dried out on the exposed unit.
+Enter a finding: patch panel ports are not labelled.
+Capture an observation about the pungent smell from the PDU.
+Note that the humidity sensor is missing from the rack.
+Mark this as an issue: the fans are very loud today.
+Write a finding saying the server rails look bent.
+That fan is wobbling, make a note.
+Submit a finding that the cable ties are brittle.
+Make a record of the dripping sound from the ceiling.
+Log that I switched off the alarm buzzer.
+Add a manual observation: no airflow felt at the top vent.
+I believe the exhaust sensor is covered, please add that.
+I see sparks near the outlet, log it right now.
+New observation: the cold aisle feels warmer than usual.
+I want to add a finding that the intake fan is rattling.
+Let's record that one of the vents is blocked by a box.
+Log a comment that the display brightness is very low.
+Add this to the report notes: the rack door was fogged with condensation.
+Can you note the loud buzzing from the PDU?
+Create an issue regarding the missing rack label.
+Please add that the UPS shows a fault code on the screen.
+Capturing a finding: the lower fans have stopped.
+Take a note that the video shows a dim status LED.
+Save a finding that the humidity gauge seems stuck.
+Update the findings, I've confirmed a loose rail with my own eyes.
+Add the observation that the fan blades are chipped.
+Log: slight smell of ozone near the rack.
+It looks to me like the filter is torn, note that down.
+Add a finding for me, the PDU cord is too hot to touch.
+Note that the equipment tag is unreadable.
+I noticed discolouration on the heat sink, please document it.
+Observation to log: breaker is half tripped.
+Record: no leak, but moisture around the pipe joint.
+Add that the rack's thermal display does not match my handheld probe.
+Put in the findings that the batteries are warm.
+Write down that I heard a beep from the UPS.
+Document this: a fan was replaced with the wrong model.
+Record the loose grounding bar please.
+Insert a finding saying the exhaust is partially blocked.
+Record a new observation, cooling seems to be underperforming.
+Please log the missing dust cover.
+Make the entry: front panel LED is amber.
+The label says 220 volts but the sticker's torn, record that.
+Add that the humidity probe cable is pinched by the door.
+Add this one as high severity, the PDU smells like burning plastic.
+Write that the fans respond slowly when the load rises.
+Keep note of this: there's a gap between the rack and the wall seal.
+Put an observation that the power cord is under tension.
+Record that the thermal sensor sticker has fallen off.
+Log it: the alarm panel is showing a red light.
+Add it to my findings, the cooling unit's compressor is noisy.
+Please include an observation about the unsealed floor cutout.
+I'd like to record that the fan speed seems higher than yesterday.
+Could you add a finding about dust on the top shelf?
+Make a note of what I'm seeing: amber lights on two drives.
+Report that the PDU has a cracked display.
+Record: smell of overheated plastic near the back of the rack.
+My observation is that the rack feels hot at the back.
+Insert the line, the server fans are idling too fast.
+Enter into the findings that the temperature in the aisle seems higher than normal.
+Let it be known that the door hinge is sagging.
+Note down that I found a stray screw on the floor.
+Log the observation that the dust filter is missing entirely.
+Create a draft finding that the LED indicator for fan four is off.
+A cable is hanging in front of the exhaust, log that.
+Save this finding: the power cord looks pinched.
+Add an item about the strange hum near the battery cabinet.
+I want that on record, the amber LED stays on after reset.
+Please enter that the fan on the left sounds like it's grinding.
+Add that the sensor cable is not plugged in.
+Create a note about the heat I feel near the PSU.
+Log what I see: condensation on the back door.
+I see that the cooling fan guard is missing, record that.
+Note: the rack temperature display is flickering.
+Put this down as a finding: uneven airflow across the shelf.
+Can you write that the monitoring terminal is unresponsive?
+Add an observation that the rack seems too close to the wall.
+Create a finding about the tangled cables on the left side.
+Record a medium finding, the front filter looks yellowed.
+Can you register that the humidity reading on the wall display is odd?
+Just recording: noticed an unfamiliar device attached to the rack.
+Document that rack airflow seems reversed on one server.
+Add that the sealant around the cable entry is cracked.
+Pls log: red led on switch port 12.
+Log a finding, the battery cabinet is warm.
+Record the observation that the cooling air smells musty.
+Put this in as an observation, the temperature sticker has gone dark.
+Log that the PDU is making a ticking sound.
+I observed a loose ceiling tile above the rack, note it.
+Save a note about the corroded connector.
+My finding is that the exhaust vent is partially covered.
+Take note that the UPS battery indicator reads low.
+Write a finding for that fan that keeps cutting out.
+Log that a cable is draped over the PDU display.
+Register an observation, the rack feels humid.
+Record what I'm hearing, a squeal from the fan.
+Please add that the signage on the door is outdated.
+Open a finding for the unsecured cable tray.
+Include a record of the dim LED on the PDU.
+Note this as high priority: fans have stopped and rack is hot.
+Add the following observation: server 2 is rebooting repeatedly.
+Mark down the leaning cabinet.
+Make a record that the alarm silenced itself.
+Enter a manual observation, the sensor mount is loose.
+Log that no fan noise can be heard at all.
+Please document the visibly bulging capacitor.
+I want a finding raised for the blocked floor vent.
+Note a minor issue: scratches on the front door.
+Add a finding that the exhaust fan is vibrating against the frame.
+Log a note about the missing cover on the breaker panel.
+I notice the amber light flickers when someone walks past, record that.
+Record that the rack's temperature sticker reads higher than the display.
+Create a finding for the water stain on the ceiling tile.
+Note that the PDU on the right side is humming louder than the left.
+Please write down that the cabling behind the door is in a mess.
+Put a finding in: no airflow from the rear fan.
+Take this down, the warning label is covered by tape.
+Please log the half-open cabinet door.
+Add an entry about the broken fan guard.
+I want to note a strong dust smell near the intake.
+Report that fan seven is running intermittently.
+Write up the loose ethernet cable on the bottom switch.
+Capture the observation that the thermal display shows dashes.
+Register a finding: the power strip is warm.
+Record that the amber LED on the UPS has gone solid.
+Log a finding about the bent mounting rail.
+I'd like it recorded that the humidity looks high on the wall gauge.
+I want to record a finding: while standing at the back of the rack I can hear one fan grinding and I can feel much less air coming from that area than the others.
+Please log this observation for me, the amber light on the second power distribution unit has been on since I arrived and it does not change when I press the test button.
+Add a finding with high severity, there is a strong burning smell near the bottom power supply and the casing is noticeably warmer than every other unit in the rack.
+Note this down for the report: the cable bundle behind the door is pressed against the exhaust grille and is probably restricting airflow from the servers in the middle.
+Can you create a finding because the dust filter at the front of the cabinet is so clogged that I can't see through it, and it looks like it hasn't been cleaned in months?
+I noticed that the humidity display on the wall is showing an error code and the sensor cable seems to be hanging loose, so please make a note of both of those things.
+Record that two of the four fans in the tray at the top are stationary, while the other two are running very fast as if compensating for them.
+Create an observation that the front door seal is torn along the bottom edge, which could allow warm air to leak back into the cold aisle.
+Log: fan stopped.
+Note: amber LED.
+Record loose cable.
+Add finding, rack hot.
+Observation: burning smell.
+Log damaged seal.
+Missing blanking panel.
+Dusty filter, note it.
+Write down: PSU warm.
+Add: fan noise.
+Water under rack.
+Log red LED.
+log it: fan noisy
+note dust on filter
+amber light on unit two, record
+loose cable, add finding
+The rear door hinge is bent, put that on record.
+I noticed water droplets on the bottom shelf.
+There's a puddle under the cabinet.
+I can smell something scorched near the lower supply.
+The top server is making a clicking sound.
+One of the fans has completely stopped.
+The second fan is spinning much slower than its neighbour.
+I can feel very little air coming out of the back.
+Hot air is blowing out of the front, which looks wrong.
+The intake grille is clogged with lint.
+There are cable ties cutting into the power leads.
+A power cord is hanging unsupported across the exhaust.
+The outlet labelled four looks discoloured.
+I see melting on one of the plugs.
+The breaker switch is sitting in the off position.
+There is a crack in the display of the power strip.
+The status panel is completely dark.
+Unit one's light is blinking red.
+The label on the cabinet has peeled off.
+Two blanking panels are missing in the middle of the rack.
+The earth strap is disconnected from the frame.
+There is rust along the bottom rail.
+White residue is visible on the battery terminals.
+The battery casing is bulging.
+I found a loose screw lying on top of a server.
+There's a foreign object stuck in the fan guard.
+Cardboard has been left inside the cabinet.
+The lock on the front door is broken.
+The side panel is not seated.
+I hear a rattling noise from the left side.
+The whole cabinet is vibrating slightly.
+The floor tile in front of the rack is loose.
+Condensation has formed on the inside of the door.
+The filter has turned grey and needs attention, make a note.
+The network cables are blocking the fan outlets.
+A patch cable is pinched in the door.
+The sensor probe has fallen out of its clip.
+The probe is taped on the wrong side of the rack.
+I want to report a damaged connector on the back.
+I'd like to record that the fan guard is dented.
+Let me report something: the top shelf is sagging.
+Make a note that the airflow arrows point the wrong way.
+Write down that the exhaust feels unusually warm.
+Jot down that the humidity gauge on the wall reads high.
+Take note, the fan hum is louder than last hour.
+Remember that the lower drive bay has a fault light.
+Keep a record that I replaced the dust filter just now.
+Note for the record that the door was open when I arrived.
+Mark down that nobody had locked the cabinet.
+Put on file that the labels don't match the diagram.
+Save this: the PSU on the right is very hot to touch.
+Capture this observation, grille partially blocked by paper.
+Raise a finding for the frayed power lead.
+Open a finding about the leaking seal.
+Create a finding: breaker shows signs of arcing.
+New finding, cracked faceplate on the second unit.
+Another finding: missing screws on the rail kit.
+One more observation, there's tape covering a vent.
+Also record that the rear fan is coated in dust.
+And add that the cable tray is overfull.
+Plus note the smell of hot plastic.
+Finding: intake obstructed by a stored box.
+Observation: LED on management card is off.
+Issue: left rail not fixed properly.
+Defect to log: bent pin on a power connector.
+Record severity high, sparking seen at the plug.
+Flag this as urgent, the cable is smoking a bit.
+Mark as low severity: minor scratch on the door.
+Please log a medium issue about the noisy bearing.
+This needs to be in the findings: coolant smell at the back.
+Can you note that the fan tray isn't fully inserted?
+Could you add an entry saying the handle is snapped?
+Would you record that the green light is now amber?
+I want it written that the exhaust is obstructed.
+I'd like this logged: intermittent buzzing from the strip.
+Please capture that I saw the display flicker twice.
+Register an issue: unlabeled cables at the back.
+File an observation about the dirty intake.
+Enter a note saying the top vent is covered by a manual.
+Put it in the findings that the rack is leaning.
+Document that the power cord isn't the locking type.
+Document this, one outlet cover is missing.
+I spotted frayed insulation near the hinge.
+I just heard a loud pop from inside the cabinet.
+I've found scorch marks behind the lower unit.
+I'm seeing a fault indicator on the network switch.
+I'm hearing a high whine from the right fan.
+I'm feeling heat radiating off the side panel.
+We have a broken latch here.
+Looks like the fan blade is chipped.
+Looks like someone plugged both supplies into the same strip.
+Both power leads go to the same feed, that's wrong.
+The spare outlet is being used by a desk heater.
+Someone left a screwdriver in the rack.
+There's an extension lead daisy chained into the strip.
+The cabinet isn't bolted to the floor.
+Airflow is blocked by a bundle of old cables.
+The exhaust side is pressed against a wall.
+Pest droppings visible at the bottom, note that.
+Insulation on the sensor wire is split.
+The amber LED on unit three has started flashing.
+The power strip's digital readout shows an error code.
+Error message on the front panel, please log it.
+The handheld meter shows thirty one degrees at the intake, record it.
+I measured the exhaust at forty two degrees by hand, note that.
+My meter reads seventy percent humidity here, add it as a finding.
+Record that my reading at the door was 26.5 degrees.
+Log that the strip display shows 4.8 kilowatts.
+Note the fan display says 1200 RPM.
+Add to findings: ASSET-012 door seal torn.
+Record for ASSET-007: cracked casing.
+On ASSET-023 the rear fan is dead, log it.
+For this unit, note that the foam gasket is loose.
+Finding for the PDU: outlet six is dead.
+Finding on the UPS: fault lamp lit.
+UPS is showing replace battery, please log that.
+The UPS keeps beeping every few seconds, write it up as an observation.
+The fan makes a scraping sound when it starts, note it.
+It's noticeably warmer at the top than usual, record that observation.
+There's a strange odour, not sure what, but log it.
+I'm not certain, but the fan may be wobbling, please note it.
+Possibly a loose connection on unit two, add it for review.
+I suspect moisture near the base, record it.
+Dust again on the left filter, same as described, log it.
+Everything on the second shelf is coated in grime, record.
+Cables are unmanaged and tangled, add this.
+The grommet is missing where cables pass through, note it.
+Air is leaking through the gap under the cabinet, record this.
+The rubber foot is missing on one corner.
+A blanking plate has fallen inside the rack.
+The door perforations are clogged with fluff.
+The rear door is jammed and won't open fully.
+The handle came off in my hand.
+The mounting ear on unit four is cracked.
+One drive sled is hanging out.
+The console cable is left dangling to the floor.
+A label says decommissioned but the unit is powered on.
+The fan speed sticker is peeling, minor, note it.
+Sharp metal edge exposed on the side, add as a safety finding.
+Exposed copper on a cable, log it as critical.
+The floor under the rack is damp.
+There's frost on the cooling pipe nearby.
+The ceiling is dripping onto the cabinet.
+noise from fan, note
+dust, add to findings
+broken latch log it
+red light on psu record pls
+smell of burning, urgent, log
+cable damged, make a note
+fan stoped working, record
+ther is water near the rack
+i see amber led again
+heat at top shelf, note down
+pls ad finding loose screw
+recrod that the door is bent
+Note: fan two intermittently stalls.
+Note to file: filter replaced.
+Record that I tightened the loose rail just now.
+Record that the alarm sounded while I was here.
+Log that I had to reseat a power cord.
+Log my visit observation: no visible damage but high noise.
+Add a finding saying the cabinet is in poor condition.
+Add an observation that cable labelling is inconsistent.
+Please note the absence of a ground wire.
+Please put down that the exhaust fan cover is loose.
+Let's log the discolouration on the terminal block.
+Let's record the bent bracket.
+We should note the missing filter.
+I need to report that a sensor is physically detached.
+I have to flag a hazard: trailing cable across the aisle.
+Flag this: the battery is leaking.
+Flag the scorched outlet for follow up.
+Mark the noisy fan as something to replace.
+Track this as a finding, the hinge pin is out.
+Make an entry about the loose plug on the left.
+Start a finding for dirty air intake.
+Insert a finding about the warped panel.
+Observation from me: rear area smells musty.
+My observation is that airflow feels weak at unit five.
+What I see: an orange stain under the battery.
+What I hear: repeated clicking from the supply.
+I see two dead LEDs in a row.
+The LEDs on the switch ports are all off.
+Port lights flashing oddly on the top switch, record it.
+The drive activity light is stuck on, note that.
+Fan cable is unplugged, I can see it.
+The fan is installed backwards from what I can tell.
+The wrong size screws were used on the rails, note it.
+There's glue residue on a vent.
+Vent holes are painted over on one side.
+A cup was left on top of the rack, record it.
+Liquid spilled on the lower unit.
+The keyboard tray doesn't slide, add that.
+Rack doors don't close because of thick cables.
+The door seal is flapping.
+Add this remark to the findings: temperature feels high by touch.
+Put a finding in about excessive noise levels.
+Record a finding about the smell from the back.
+Log a finding regarding the unstable shelf.
+Write up an observation regarding poor airflow.
+Note an issue with the circuit labelling.
+Note a defect on the cable management arm.
+The cable management arm is detached.
+A rail clip is broken on unit two.
+The top cover of the unit is slightly open.
+The PDU is hanging by one bracket.
+One of the vertical strips is not fixed.
+I can see bare wire at the back.
+The plug is only half inserted.
+The cord is stretched tight and pulling on the socket.
+There's a burn mark around outlet two.
+The fuse holder is cracked.
+The air filter is torn.
+The cooling vent is bent inward.
+Somebody has stacked manuals on the exhaust.
+The unit is warmer than its neighbours, I want that noted.
+note it: cracked panel
+log fan vibration
+add finding burnt smell
+record water on floor
+finding loose earth wire
+observation dirty coil
+put on record missing label
+Please write down that the alarm light stayed on after reset.
+Please log that the replacement fan is still noisy.
+Record that the problem persists after cleaning.
+Note that the door was found unlocked again today.
+Add a note that I could not access the rear of the cabinet.
+Log that the filter was wet when removed.
+Record that two cables have no labels at either end.
+Put down that the top shelf temperature felt higher than the bottom.
+I want to note a hissing sound near the cooling pipe.
+I noticed the cooling unit beside the rack is icing over.
+I noticed an outlet cover with a hairline crack.
+I observed the fan slowing and speeding up repeatedly.
+I observed smoke staining on the upper vent.
+I found dead insects inside the bottom tray.
+I found the side panel lying on the floor.
+I can see the battery date label is from years ago, note it.
+I can hear an alarm from inside unit two, record that.
+Something is dripping from above, add it to the findings.
+Something smells like melting insulation, log it now.
+The handle is hot to the touch, I want that recorded.
+The rear of the rack is much warmer than usual by hand, log it.
+The exhaust fan grille is blocked with a plastic bag.
+A zip tie tail is poking into the fan.
+The fan cage is loose and knocking.
+One power supply light is off while the other is green.
+The PSU fan isn't turning at all.
+The switch at the top has a red system light.
+The strip's surge indicator is off.
+A fuse appears blown on the lower strip.
+The connector on the sensor is corroded.
+The sensor cable has been cut.
+The display shows dashes instead of a temperature.
+The UPS panel reads overload, note this.
+Voltage warning lamp is lit on the strip.
+There's a sticker saying out of service but it's still powered.
+The asset tag is missing from the front.
+The rail on the right is noticeably bowed.
+The bottom unit is resting on the unit below without rails.
+There's tension on the fibre, it's bent sharply.
+A fibre is crushed under the door.
+The door mesh is torn.
+The cabinet top brush strip is missing.
+Gaps around the floor cutout are unsealed.
+The floor grommet has come loose.
+Boxes are stacked against the front of the rack.
+The aisle containment curtain is torn next to this cabinet.
+The containment door is propped open.
+Lighting above the rack is out, note it as a safety observation.
+The fire detector above has its cover still on.
+Trip hazard: a cable runs across the floor.
+Save a finding that the warning sticker is missing.
+Store an observation: rear exhaust partially taped.
+Please add this to my inspection notes: fan guard rattles.
+Include in the findings that the cabinet shows impact damage.
+Make sure it's recorded that the PSU was warm.
+Don't let me forget, the hinge needs oil, add it as a finding.
+Before I move on, note the dust on unit five.
+Quick note, unit six has a bent handle.
+One thing to record, the front bezel is missing.
+For the record, the left feed cable is scuffed.
+For the findings, the lower fan is weak.
+This should go in: damaged insulation near the inlet.
+log the broken rail
+note a missing screw
+record scorched cable
+add finding: wet floor
+finding: door gap
+record that the fan is noisy again
+please note the outlet is loose
+The vent on the side is stuffed with tissue.
+A label is stuck over the air intake.
+The cabinet key was left in the lock, note that.
+I want to add that the room light flickers above this rack.
