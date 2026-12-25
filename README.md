@@ -8,7 +8,7 @@ statement shows where it came from (`observed`, `ml_signal`, `llm_interpretation
 * A classical **ML model** decides the intent (not the LLM).
 * **Retrieval** finds evidence: documents, transcripts, video frames and telemetry statistics.
 * The **LLM** only writes language from numbered evidence, and its answers are validated.
-* The **inspector** confirms every finding.
+* The **inspector** confirms every finding and approves the report.
 
 All demo data is **synthetic**. Hosted AI services (Gemini, Groq) only ever see synthetic data.
 
@@ -98,6 +98,9 @@ inspection (demo)", then choose the **2. AI Copilot** tab. Ask
 **Stop and start again:** `docker compose stop`, then `docker compose up -d --wait`. Your data is kept.
 `docker compose down -v` deletes the containers **and all inspection data**.
 
+**Update an existing copy:** `git pull`, `docker compose build`, then `docker compose up -d --wait`. The
+database is upgraded when the API starts, and your inspections are kept.
+
 ### If something goes wrong
 
 | What you see | What to do |
@@ -111,8 +114,9 @@ inspection (demo)", then choose the **2. AI Copilot** tab. Ask
 
 ### How this path was tested
 
-On 25/12/2026 these seven steps were run on Windows 11 with Docker Desktop, from a clean clone of this version, with no
-`models/` folder and a new database.
+On 25/12/2026 these seven steps were run on Windows 11 with Docker Desktop, from a clean clone, with no
+`models/` folder and a new database. Report approval was made a single step after that run; the images were
+then rebuilt and an existing database was upgraded with the commands above.
 
 | Step | Result |
 |---|---|
@@ -130,7 +134,13 @@ default models were checked with the same files on 24/12/2026. **macOS and Linux
 
 An inspection has five steps, and each opens when the one before it is done (Metrics is always open):
 
-**1. Evidence → 2. AI Copilot → 3. Findings → 4. Report → 5. Metrics**
+| Step | What you do |
+|---|---|
+| **1. Evidence** | upload the video, PDFs and telemetry CSV, then process them |
+| **2. AI Copilot** | ask questions by typing or speaking, and record findings |
+| **3. Findings** | confirm, edit or reject each suggestion |
+| **4. Report** | generate the report, read it, approve it and download the PDF |
+| **5. Metrics** | see response times, intent confidence and the saved model evaluations |
 
 In the copilot, for example:
 
@@ -145,10 +155,15 @@ In the copilot, for example:
 | "When does the amber LED appear on the fan tray in the video?" | frames are retrieved, interpreted from the image, then cited with timestamps |
 | "What is the procedure for replacing the water cooling pump?" | refused: there is no such evidence |
 
-Then log a finding ("Record a finding: fan 3 is below minimum speed") and press **Finish questions
-and review findings**. In step 3 the app also suggests a
-finding for every sensor outside its limits; confirm, edit or reject each one, then generate and approve the report in step 4
-(downloadable as PDF). Step 5 shows live latency, intent confidence and the saved model evaluations.
+Then finish the inspection:
+
+1. Log a finding: "Record a finding: fan 3 is below minimum speed". Press **Finish questions and review
+   findings**.
+2. In step 3, the app also suggests a finding for every sensor outside its limits. Confirm, edit or reject
+   the suggestions; at least one must be confirmed or edited to continue.
+3. In step 4, press **Generate report** and read the draft. You can generate a new version if needed.
+4. Press **Approve and complete inspection**. This makes the report final and closes the inspection. There
+   is no separate review step, because the same inspector does both.
 
 ## 4. Voice
 
@@ -222,7 +237,7 @@ streamlit run frontend/app.py
 ```
 backend/app/    API, services, ingestion, retrieval, telemetry, workflow, voice, observability
 backend/ml/     intent dataset, training, inference, evaluation artefacts
-frontend/       Streamlit UI and the browser microphone panel
+frontend/       Streamlit UI and the question bar (text and microphone)
 eval/           retrieval, visual and demo-question evaluation scripts + saved results
 data/synthetic/ generators and output for the telemetry, PDFs and demo video
 scripts/        download_models.py, seed_demo.py
@@ -237,4 +252,5 @@ scripts/        download_models.py, seed_demo.py
   After that, answers or search are reported as unavailable until the limit resets.
 * **Licences:** PyMuPDF is AGPL-3.0 and `piper-tts` is GPL-3.0; the speech-emotion model is tagged MIT;
   the Piper voice's training dataset has its own licence.
-* **Known gaps** are listed in the evaluation report.
+* **Known gaps** are listed in the Evaluation and Testing Report, which is sent with the submission together
+  with the architecture and the models and data documents.
