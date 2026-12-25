@@ -179,6 +179,47 @@ def test_review_validation_and_guards(client: TestClient,
     client.post(f"/api/v1/inspections/{iid}/findings", json={"title": "x", "description": "y"})
     client.patch(f"/api/v1/inspections/{iid}", json={"status": "findings_review"})
     report = client.post(f"/api/v1/inspections/{iid}/reports/generate").json()["id"]
-    for step in ("submit", "approve"):
-        assert client.post(f"/api/v1/reports/{report}/{step}").status_code == 200
+    assert client.post(f"/api/v1/reports/{report}/approve").status_code == 200
     assert client.patch(f"/api/v1/findings/{fid}", json={"action": "confirm"}).status_code == 409
+
+
+def _upload_csv(client: TestClient, iid: str, name: str, data: bytes) -> None:
+    eid = client.post(f"/api/v1/inspections/{iid}/evidence", files={
+        "file": (name, io.BytesIO(data), "text/csv")}).json()["id"]
+    client.post(f"/api/v1/evidence/{eid}/process")
+
+
+def test_readings_outside_their_limits_are_suggested_once_and_wait_for_review(
+        client: TestClient) -> None:
+    iid = _inspection(client)
+    url = f"/api/v1/inspections/{iid}/findings"
+    assert client.post(f"{url}/suggestions").json() == []  # nothing uploaded, nothing invented
+    _upload_csv(client, iid, "t.csv", (ROOT / "telemetry_r12.csv").read_bytes())
+    made = client.post(f"{url}/suggestions").json()
+    assert {f["title"] for f in made} == {
+        "Exhaust temperature above its limit", "Inlet temperature above its limit",
+        "Fan speed below its limit", "Power draw above its limit", "Humidity above its limit"}
+    assert {(f["status"], f["generated_by"], f["provenance"]) for f in made} == {
+        ("pending_review", "system", "observed")}
+    exhaust = next(f for f in made if f["title"].startswith("Exhaust"))
+    assert "19 readings" in exhaust["description"] and "41.9 C at 10:50" in exhaust["description"]
+    assert [e["label"] for e in exhaust["evidence"]] == ["telemetry analysis: temperature_exhaust"]
+
+    client.patch(f"/api/v1/findings/{exhaust['id']}", json={"action": "reject"})
+    assert client.post(f"{url}/suggestions").json() == []  # a rejected one does not come back
+    assert len(client.get(url).json()) == 5
+
+
+def test_healthy_readings_suggest_nothing(client: TestClient) -> None:
+    iid = _inspection(client)
+    _upload_csv(client, iid, "ok.csv", b"timestamp,fan_speed_rpm,humidity_pct\n"
+                b"2026-12-10T14:00:00Z,6100,48\n2026-12-10T14:01:00Z,6120,47\n")
+    assert client.post(f"/api/v1/inspections/{iid}/findings/suggestions").json() == []
+
+
+def test_suggestions_are_closed_with_the_inspection(client: TestClient) -> None:
+    aid = client.post("/api/v1/assets", json={
+        "asset_code": "A-9", "name": "R", "asset_type": "server_rack"}).json()["id"]
+    draft = client.post("/api/v1/inspections", json={"asset_id": aid, "title": "t"}).json()["id"]
+    assert client.post(f"/api/v1/inspections/{draft}/findings/suggestions").status_code == 409
+    assert client.post(f"/api/v1/inspections/{uuid4()}/findings/suggestions").status_code == 404

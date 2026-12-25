@@ -72,5 +72,5 @@ def report_node(state: WorkflowState, deps: WorkflowDeps) -> WorkflowState:
                 "answer_status": "direct", "warnings": [*state.get("warnings", []),
                                                          "report_validation_failed"]}
     note = " It is partial: some AI-written sections were left out." if report.is_partial else ""
-    return {"final_text": (f"Draft report v{report.version} created.{note} Review and approve "
-                           "it in the Reports tab."), "answer_status": "direct"}
+    return {"final_text": (f"Draft report v{report.version} created.{note} Read it and approve "
+                           "it in step 4, Report."), "answer_status": "direct"}

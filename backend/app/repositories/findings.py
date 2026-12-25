@@ -25,7 +25,9 @@ def get(db: Session, finding_id: UUID) -> Finding | None:
 def list_for_inspection(db: Session, inspection_id: UUID,
                         status: str | None = None) -> list[Finding]:
     stmt = (select(Finding).where(Finding.inspection_id == inspection_id)
-            .options(selectinload(Finding.evidence)).order_by(Finding.created_at))
+            .options(selectinload(Finding.evidence))
+            # suggestions made together share a time; without the title they would swap places
+            .order_by(Finding.created_at, Finding.title))
     if status:
         stmt = stmt.where(Finding.status == status)
     return list(db.scalars(stmt))

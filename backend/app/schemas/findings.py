@@ -59,10 +59,10 @@ class FindingOut(BaseModel):
     source_message_id: UUID | None
     title: str
     description: str
-    original_text: str | None  # the AI's wording, kept even after the inspector edits
+    original_text: str | None  # the suggested wording, kept even after the inspector edits
     severity: Severity | None
     status: FindingStatus
-    generated_by: Literal["ai", "inspector"]
+    generated_by: Literal["ai", "inspector", "system"]  # system: a check, not a model
     provenance: str
     reviewed_by: str | None
     reviewed_at: datetime | None

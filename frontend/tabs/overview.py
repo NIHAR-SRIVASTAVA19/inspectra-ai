@@ -4,15 +4,11 @@ from typing import Any
 import streamlit as st
 
 from frontend import api_client as api
+from frontend import steps
 from frontend.ui import call, status_badge
 
-NEXT_STEP = {
-    "draft": ("in_progress", "Start inspection"),
-    "in_progress": ("findings_review", "Finish evidence gathering → findings review"),
-}
 
-
-def render(inspection: dict[str, Any]) -> None:
+def render(inspection: dict[str, Any], now: str | None) -> None:
     iid = inspection["id"]
     asset = call(lambda: api.get_asset(inspection["asset_id"]))
     c1, c2 = st.columns(2)
@@ -41,14 +37,11 @@ def render(inspection: dict[str, Any]) -> None:
     m[2].metric("Findings pending review", f_status["pending_review"])
     m[3].metric("Confirmed / edited", f_status["confirmed"] + f_status["edited"])
 
-    step = NEXT_STEP.get(inspection["status"])
-    if step:
-        target, label = step
-        if st.button(label, key=f"advance_{iid}", type="primary"):
-            if call(lambda: api.set_inspection_status(iid, target)):
-                st.rerun()
-    elif inspection["status"] == "findings_review":
-        st.info("Review the findings, then generate and approve a report. "
-                "Approving a report completes the inspection.")
-    else:
+    if inspection["status"] == "draft":
+        if st.button("Start inspection", key=f"advance_{iid}", type="primary"):
+            if call(lambda: api.set_inspection_status(iid, "in_progress")):
+                steps.go_to(steps.EVIDENCE)
+    elif inspection["status"] == "completed":
         st.success("This inspection is completed.")
+    elif now and st.button(f"Continue with {now}", key=f"continue_{iid}", type="primary"):
+        steps.go_to(now)

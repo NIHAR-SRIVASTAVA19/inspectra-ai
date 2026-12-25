@@ -3,19 +3,17 @@ from typing import Any
 import streamlit as st
 
 from frontend import api_client as api
+from frontend import steps
 from frontend.ui import call, provenance_badge, status_badge
 
 
-def render(inspection: dict[str, Any]) -> None:
+def render(inspection: dict[str, Any], _locked: dict[str, str]) -> None:
     iid = inspection["id"]
     if inspection["status"] == "findings_review":
         if st.button("Generate report", key=f"gen_{iid}", type="primary"):
             with st.spinner("Building and validating the report…"):
                 if call(lambda: api.generate_report(iid)):
                     st.rerun()
-    elif inspection["status"] != "completed":
-        st.info("Reports are generated in 'findings review', once at least one finding is "
-                "confirmed or edited.")
     reports = call(lambda: api.list_reports(iid)) or []
     if not reports:
         st.caption("No reports yet.")
@@ -25,6 +23,8 @@ def render(inspection: dict[str, Any]) -> None:
     report = call(lambda: api.get_report(chosen["id"]))
     if report:
         _show(report, inspection)
+    if inspection["status"] == "completed":
+        steps.next_button("See the metrics", steps.METRICS, f"to_metrics_{iid}")
 
 
 def _show(report: dict[str, Any], inspection: dict[str, Any]) -> None:
@@ -34,17 +34,14 @@ def _show(report: dict[str, Any], inspection: dict[str, Any]) -> None:
     if report["is_partial"]:
         st.warning(content.get("partial_reason") or "Some AI-written sections are missing.")
     latest = rid == api_latest(inspection["id"])
-    a, b, c, _ = st.columns([1, 1, 1, 3])
-    if report["status"] == "draft" and latest and a.button("Submit for review",
-                                                           key=f"submit_{rid}"):
-        if call(lambda: api.advance_report(rid, "submit")):
-            st.rerun()
-    if report["status"] == "under_review" and latest and b.button("Approve", key=f"approve_{rid}"):
-        if call(lambda: api.advance_report(rid, "approve")):
+    a, b, _ = st.columns([2, 1, 2])
+    if report["status"] == "draft" and latest and a.button("Approve and complete inspection",
+                                                           key=f"approve_{rid}"):
+        if call(lambda: api.approve_report(rid)):
             st.rerun()
     pdf = call(lambda: api.download_report(rid))
     if pdf:
-        c.download_button("Download PDF", pdf, file_name=f"report_v{report['version']}.pdf",
+        b.download_button("Download PDF", pdf, file_name=f"report_v{report['version']}.pdf",
                           mime="application/pdf", key=f"dl_{rid}")
     meta = content["metadata"]
     st.caption(f"{meta['inspection_code']} · inspector {meta['inspector']} · "

@@ -85,7 +85,7 @@ the synthetic manual, three past reports, telemetry CSV and 65 s video. It ends 
 ```
 
 **Step 7. Open the app:** http://localhost:8501. Press **Open** next to "R-12 incident
-inspection (demo)", then choose the **AI Copilot** tab. Ask
+inspection (demo)", then choose the **2. AI Copilot** tab. Ask
 "What was the highest exhaust temperature and when did it happen?" The answer should say **41.9 °C at
 10:50 UTC** and cite the telemetry analysis.
 
@@ -128,7 +128,11 @@ default models were checked with the same files on 24/12/2026. **macOS and Linux
 
 ## 3. Try it
 
-In the **AI Copilot** tab, for example:
+An inspection has five steps, and each opens when the one before it is done (Metrics is always open):
+
+**1. Evidence → 2. AI Copilot → 3. Findings → 4. Report → 5. Metrics**
+
+In the copilot, for example:
 
 | Ask | What happens |
 |---|---|
@@ -141,20 +145,21 @@ In the **AI Copilot** tab, for example:
 | "When does the amber LED appear on the fan tray in the video?" | frames are retrieved, interpreted from the image, then cited with timestamps |
 | "What is the procedure for replacing the water cooling pump?" | refused: there is no such evidence |
 
-Then: log a finding ("Record a finding: fan 3 is below minimum speed"), confirm it in the
-**Findings** tab, use the Overview button to move the inspection to findings review, and generate, submit and approve the
-report in the **Reports** tab (downloadable as PDF). The **Metrics** tab shows live latency,
-intent confidence and the saved model evaluations.
+Then log a finding ("Record a finding: fan 3 is below minimum speed") and press **Finish questions
+and review findings**. In step 3 the app also suggests a
+finding for every sensor outside its limits; confirm, edit or reject each one, then generate and approve the report in step 4
+(downloadable as PDF). Step 5 shows live latency, intent confidence and the saved model evaluations.
 
 ## 4. Voice
 
-The AI Copilot tab has a **Voice** panel: allow the microphone, press *Start voice*, and speak.
-You see the transcript, an "uncertain" emotion hint and the answer, and hear it spoken. Speaking while
-it talks interrupts it. Typed messages share the same conversation and do not end the call.
+Typed and spoken questions share one bar and one conversation. Press the **microphone** at the end of
+the bar, wait for *Listening*, and speak; press it again to end the call. The question, an "uncertain"
+emotion hint and the answer appear in the conversation, and the answer is read aloud. Speaking over a
+reply stops it; a background noise only pauses it. Typing does not end the call.
 
 **In Docker** it works out of the box: the `turn` service (coturn) relays the audio, because the
 browser cannot reach the API container's address. It listens on `127.0.0.1:3478` only, so the
-browser must be on the same machine. Wait for **Connected** before speaking, or the first words are
+browser must be on the same machine. Wait for **Listening** before speaking, or the first words are
 lost. The first spoken turn is slow (about 25 s) while the emotion model loads; later turns took
 about 5 s.
 
@@ -178,7 +183,7 @@ cd ..
 
 ```bash
 docker compose up -d db              # integration tests use a real PostgreSQL (port 5433)
-pytest                               # 381 tests: unit + integration + e2e (no network, no keys)
+pytest                               # 421 tests: unit + integration + e2e (no network, no keys)
 pytest -m unit                       # fast, no database
 pytest -m live                       # 10 tests against real Gemini/Groq/Langfuse (needs keys + langfuse container)
 ruff check backend frontend eval

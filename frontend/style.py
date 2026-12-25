@@ -55,7 +55,6 @@ h3 { font-size: 1.12rem !important; padding-top: .9rem !important; }
   font-weight: 600; color: #8A90A8; }
 .step.done { border-color: #4F46E5; color: #4F46E5; }
 .step.now { border-color: #4F46E5; color: #1E2333; }
-.step.now::after { content: " · current"; font-weight: 500; color: #69708A; }
 </style>
 """
 

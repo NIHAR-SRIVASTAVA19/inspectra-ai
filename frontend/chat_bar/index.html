@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 3px; font: 16px system-ui, sans-serif; color: #1E2333; }
+  .bar { display: flex; align-items: center; gap: 4px; padding: 5px 6px 5px 16px; background: #fff;
+         border: 1px solid #CDD1E0; border-radius: 26px; }
+  .bar:focus-within { border-color: #4F46E5; box-shadow: 0 0 0 2px rgba(79, 70, 229, .2); }
+  input { flex: 1; min-width: 0; height: 40px; border: 0; outline: 0; background: none;
+          font: inherit; color: inherit; }
+  input::placeholder { color: #69708A; }
+  button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+           display: grid; place-items: center; background: none; color: #4A5170; }
+  button:hover { background: #EEF0F8; }
+  button:focus-visible { outline: 2px solid #4F46E5; outline-offset: 1px; }
+  button[hidden] { display: none; }
+  svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2;
+        stroke-linecap: round; stroke-linejoin: round; }
+  #send { background: #4F46E5; color: #fff; }
+  #mic[aria-pressed=true] { background: #C62828; color: #fff; }
+  #mic.listening { animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(198, 40, 40, .2); } }
+  @media (prefers-reduced-motion: reduce) { #mic.listening { animation: none; } }
+  #status { height: 40px; overflow: hidden; margin: 6px 16px 0; font-size: 14px; line-height: 20px;
+            color: #565D78; }
+  #status.error { color: #B3261E; }
+</style>
+<div class="bar">
+  <input id="text" maxlength="2000" autocomplete="off" aria-label="Your question"
+         placeholder="Ask about this inspection…">
+  <button id="send" hidden title="Send" aria-label="Send">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button id="sound" hidden></button>
+  <button id="mic" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/>
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+</div>
+<div id="status" role="status"></div>
+<audio id="out" autoplay></audio>
+<script>
+// One bar for typed and spoken questions. A typed one is handed to Streamlit; a spoken one is
+// answered by the API over WebRTC, and Streamlit is told to redraw the conversation.
+const $ = id => document.getElementById(id);
+const IDLE = 'Type a question, or press the microphone to speak.';
+const SPEAKER = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>';
+const MODES = {listening: 'Listening - speak now', processing: 'Thinking…',
+               speaking: 'Answering aloud - speak to interrupt'};
+let args = {}, pc = null, channel = null, stream = null, session = null;  // session: the live call
+let mode = '', heard = '', speak = true;
+
+// ---- Streamlit's component protocol
+const post = (type, data) => parent.postMessage({isStreamlitMessage: true, type, ...data}, '*');
+const send = value => post('streamlit:setComponentValue',
+                           {dataType: 'json', value: {id: crypto.randomUUID(), ...value}});
+window.addEventListener('message', e => {
+  if (e.source !== parent || e.data.type !== 'streamlit:render') return;
+  const before = args.conversation; args = e.data.args;
+  if (pc && before && before !== args.conversation) hangUp('The call ended with the old conversation.');
+});
+
+// ---- what the user sees
+function show(text, error) { $('status').textContent = text; $('status').className = error ? 'error' : ''; }
+function showMode() {
+  show(MODES[mode] + (heard && mode === 'processing' ? ` You said: “${heard}”` : ''));
+  $('mic').classList.toggle('listening', mode === 'listening');
+}
+function buttons() {
+  const live = !!pc, label = live ? 'End voice' : 'Speak your question';
+  $('mic').setAttribute('aria-pressed', live); $('mic').setAttribute('aria-label', label);
+  $('mic').title = label; $('sound').hidden = !live;
+  const sound = speak ? 'Turn spoken answers off' : 'Turn spoken answers on';
+  $('sound').title = sound; $('sound').setAttribute('aria-label', sound);
+  $('sound').innerHTML = SPEAKER + (speak ? '<path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>'
+                                          : '<path d="M17 9l5 6M22 9l-5 6"/></svg>');
+}
+
+// ---- typing
+function submit() {
+  const text = $('text').value.trim();
+  if (!text) return;
+  send({kind: 'text', text}); $('text').value = ''; $('send').hidden = true;
+}
+$('text').oninput = () => { $('send').hidden = !$('text').value.trim(); };
+$('text').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) submit(); };
+$('send').onclick = submit;
+
+// ---- speaking
+function onEvent(e) {
+  if (e.type === 'state') {
+    mode = e.value;
+    if (mode === 'processing') heard = '';  // a new turn: its words are not known yet
+    // a message to the user stays until the next turn, instead of vanishing with "listening"
+    if (mode !== 'listening' || $('status').className !== 'error') showMode();
+    else $('mic').classList.add('listening');
+  } else if (e.type === 'transcript') { heard = e.text; showMode(); }
+  else if (e.type === 'answer') send({kind: 'voice', message_id: e.message_id,
+                                      finding_id: e.finding_id, warnings: e.warnings});
+  else if (e.type === 'error') show(e.message, true);
+}
+
+async function call() {
+  const id = args.conversation;
+  const me = pc = new RTCPeerConnection({iceServers: args.ice,
+      // with a relay configured, always use it: the direct addresses are unreachable in Docker
+      iceTransportPolicy: args.ice.length ? 'relay' : 'all'});
+  buttons(); show('Connecting… wait before you speak.');
+  let mic;
+  try {
+    mic = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true,
+        noiseSuppression: true, autoGainControl: true}});
+  } catch (err) {
+    if (pc === me) hangUp('No microphone: allow it in the browser, or type your question.', true);
+    return;
+  }
+  if (pc !== me) return mic.getTracks().forEach(t => t.stop());  // ended while asking
+  stream = mic;
+  try {
+    stream.getAudioTracks().forEach(t => me.addTrack(t, stream));
+    me.ontrack = ev => { $('out').srcObject = ev.streams[0]; };
+    channel = me.createDataChannel('events');
+    channel.onmessage = m => pc === me && onEvent(JSON.parse(m.data));
+    channel.onopen = config;
+    me.onconnectionstatechange = () => {
+      if (pc !== me) return;
+      if (me.connectionState === 'failed') hangUp('The voice connection was lost. Press the microphone to try again, or type.', true);
+      else if (me.connectionState === 'disconnected') show('Connection interrupted…', true);
+    };
+    await me.setLocalDescription(await me.createOffer());
+    await new Promise(done => {
+      me.onicegatheringstatechange = () => me.iceGatheringState === 'complete' && done();
+      if (me.iceGatheringState === 'complete') done(); else setTimeout(done, 2000);
+    });
+    const res = await fetch(`${args.api}/inspections/${args.inspection}/voice/offer`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({sdp: me.localDescription.sdp, type: me.localDescription.type,
+                            conversation_id: id})});
+    const answer = await res.json();
+    if (!res.ok) throw new Error(answer.detail || 'HTTP ' + res.status);
+    if (pc !== me) return end(answer.session_id);
+    session = answer.session_id;
+    await me.setRemoteDescription({type: answer.type, sdp: answer.sdp});
+  } catch (err) {
+    if (pc === me) hangUp(`Voice could not start (${err.message}). You can still type.`, true);
+  }
+}
+const config = () => channel && channel.readyState === 'open'
+    && channel.send(JSON.stringify({type: 'config', tts: speak}));
+const end = id => fetch(`${args.api}/inspections/${args.inspection}/voice/sessions/${id}`,
+                        {method: 'DELETE', keepalive: true}).catch(() => {});
+
+function hangUp(message, error) {
+  if (session) end(session);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (pc) pc.close();
+  pc = channel = stream = session = null; mode = heard = '';
+  $('mic').classList.remove('listening'); buttons(); show(message, error);
+}
+$('mic').onclick = () => pc ? hangUp(IDLE) : call();
+$('sound').onclick = () => { speak = !speak; buttons(); config(); };
+window.addEventListener('pagehide', () => pc && hangUp(IDLE));
+
+buttons(); show(IDLE);
+post('streamlit:componentReady', {apiVersion: 1});
+// fixed: the bar may first be drawn in a hidden tab, where nothing has a height to measure
+post('streamlit:setFrameHeight', {height: 104});
+</script>

@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from app.services.stt_service import Transcript, TranscriptSegment, is_invented
 from app.voice.audio import STT_RATE, resample, rms_db, to_wav_bytes
 from app.voice.turn_manager import TurnManager, assess_turn
 
@@ -90,3 +91,24 @@ def test_empty_and_noisy_audio_are_detected() -> None:
     # speech only a little above a quiet background: not trustworthy
     assert assess_turn(noise(2.0, -55.0) + speech(2.0, -42.0)).quality == "noisy"
     assert assess_turn(np.concatenate([noise(0.5), speech(1.5), noise(0.5)])).quality == "ok"
+
+
+@pytest.mark.parametrize(("text", "score", "invented"), [
+    # measured with whisper-large-v3-turbo: a hum, a knock, a cough and a breath...
+    ("Thank you.", -0.61, True), ("you", -1.29, True), ("you", -1.19, True), ("Sigh.", -0.66, True),
+    (".", -0.84, True), ("", None, True),
+    # ...and synthetic speech, some of it quiet or over noise
+    ("Thank you.", -0.35, False), ("Yes.", -0.29, False),
+    ("What is the procedure when a fan fails?", -0.11, False),
+    ("a longer question from a strong accent", -0.7, False), ("Yes.", None, False),
+])
+def test_words_invented_from_noise_are_recognised(text: str, score: float | None,
+                                                  invented: bool) -> None:
+    segment = TranscriptSegment(start=0, end=1, text=text, avg_logprob=score)
+    assert is_invented(Transcript(segments=[segment])) == invented
+
+
+def test_a_click_is_not_someone_talking() -> None:
+    tm = TurnManager(silence_ms=400)
+    events = tm.feed(np.concatenate([noise(0.5), speech(0.06), noise(0.6)]))
+    assert [e.kind for e in events] == ["turn_ended"]

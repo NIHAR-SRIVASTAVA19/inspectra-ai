@@ -4,7 +4,7 @@ from typing import Any
 import streamlit as st
 
 from frontend import api_client as api
-from frontend import voice_panel
+from frontend import chat_bar, steps
 from frontend.ui import call, short
 
 KIND_NAMES = {
@@ -14,7 +14,7 @@ KIND_NAMES = {
 }
 
 
-def render(inspection: dict[str, Any]) -> None:
+def render(inspection: dict[str, Any], locked: dict[str, str]) -> None:
     iid = inspection["id"]
     if inspection["status"] not in ("in_progress", "findings_review"):
         st.info("The copilot is available while the inspection is in progress or in findings "
@@ -22,13 +22,13 @@ def render(inspection: dict[str, Any]) -> None:
         return
     conv_key, last_key = f"conv_{iid}", f"last_{iid}"
     convs = call(lambda: api.list_conversations(iid)) or []
-    # There is always a conversation, so typed and spoken turns share one, and the voice panel
-    # below never has to be rebuilt (which would hang up the call) once the first one exists.
+    # There is always a conversation, so typed and spoken questions share one.
     if conv_key not in st.session_state and not _open_conversation(iid, conv_key, convs):
         return
     head = st.columns([6, 2])
-    head[0].caption("Answers cite evidence. Text written by the AI is labelled and is never a "
-                    "confirmed finding. If nothing supports an answer, the copilot says so.")
+    head[0].caption("Answers cite evidence, and text written by the AI is labelled. Spoken audio "
+                    "is processed in memory and never stored; speech-to-text runs on a hosted "
+                    "service, so use synthetic content only.")
     if head[1].button("New conversation", key=f"newconv_{iid}"):
         st.session_state.pop(last_key, None)
         _open_conversation(iid, conv_key, convs, fresh=True)
@@ -36,9 +36,10 @@ def render(inspection: dict[str, Any]) -> None:
 
     current = next((c for c in convs if c["id"] == st.session_state.get(conv_key)), None)
     last: dict[str, Any] | None = st.session_state.get(last_key)
-    # One fixed container: messages added above the voice panel must not change its position on
-    # the page, or Streamlit rebuilds the panel and an ongoing call is dropped.
-    with st.container(key=f"history_{iid}"):
+    # One fixed container: messages added above the bar must not change its position on the
+    # page, or Streamlit rebuilds the bar and an ongoing call is dropped.
+    window = st.container(key=f"history_{iid}", height=520, border=True)
+    with window:
         messages = current["messages"] if current else []
         for m in messages:
             _message(m, last)
@@ -46,16 +47,31 @@ def render(inspection: dict[str, Any]) -> None:
             st.caption("Ask about this asset, a procedure, the telemetry, past incidents or "
                        "the video.")
 
-    _voice(iid, conv_key)
-
-    prompt = st.chat_input("Ask about this inspection…", key=f"chat_input_{iid}")
-    if prompt:
-        with st.spinner("Working…"):
-            resp = call(lambda: api.chat(iid, prompt, st.session_state.get(conv_key)))
+    event = chat_bar.render(iid, st.session_state[conv_key])
+    if event and event["id"] != st.session_state.get(f"bar_seen_{iid}"):
+        st.session_state[f"bar_seen_{iid}"] = event["id"]
+        if event["kind"] == "voice":  # answered and saved already; show it like a typed turn
+            st.session_state[last_key] = {**event, "frames": []}
+            st.rerun()
+        with window:
+            st.chat_message("user").write(event["text"])
+            with st.chat_message("assistant"), st.spinner("Working…"):
+                resp = call(lambda: api.chat(iid, event["text"], st.session_state[conv_key]))
         if resp:
-            st.session_state[conv_key] = resp["conversation_id"]
             st.session_state[last_key] = resp
             st.rerun()
+    if inspection["status"] == "in_progress":
+        _finish_questions(iid)
+
+
+def _finish_questions(iid: str) -> None:
+    st.divider()
+    st.caption("When you have asked everything, move on to the findings. You can come back and "
+               "ask more, but no new evidence can be added after this.")
+    if st.button("Finish questions and review findings", key=f"advance_{iid}", type="primary"):
+        if call(lambda: api.set_inspection_status(iid, "findings_review")):
+            call(lambda: api.suggest_findings(iid))  # so the next step has something to review
+            steps.go_to(steps.FINDINGS)
 
 
 def _open_conversation(iid: str, conv_key: str, convs: list[dict[str, Any]],
@@ -67,17 +83,6 @@ def _open_conversation(iid: str, conv_key: str, convs: list[dict[str, Any]],
     if latest:
         st.session_state[conv_key] = latest["id"]
     return bool(latest)
-
-
-def _voice(iid: str, conv_key: str) -> None:
-    """Optional microphone panel. Typed chat below keeps working whatever happens here."""
-    with st.expander("🎤 Voice", expanded=False):
-        st.caption("Speak your question. Audio is processed in memory and never stored. "
-                   "Demo audio must be synthetic (speech-to-text runs on a hosted service). "
-                   "After speaking, press Refresh to show the voice turns above.")
-        voice_panel.render(iid, st.session_state.get(conv_key))
-        if st.button("Refresh conversation", key=f"voice_refresh_{iid}"):
-            st.rerun()
 
 
 def _emotion_line(m: dict[str, Any]) -> str:
@@ -111,7 +116,7 @@ def _message(m: dict[str, Any], last: dict[str, Any] | None) -> None:
         elif m["answer_status"] == "clarification":
             st.markdown(":blue-badge[Needs clarification]")
         if this_turn and this_turn.get("finding_id"):
-            st.success("A pending finding was saved. Review it in the Findings tab.")
+            st.success("A pending finding was saved. Review it in step 3, Findings.")
         _evidence(m["evidence"])
         if this_turn:
             _frames(this_turn["frames"])

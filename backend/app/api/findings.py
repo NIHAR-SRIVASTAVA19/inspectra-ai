@@ -9,6 +9,7 @@ from app.repositories import findings as repo
 from app.repositories import inspections as inspection_repo
 from app.schemas.findings import FindingCreate, FindingOut, FindingReview, FindingStatus
 from app.services import findings as service
+from app.services.finding_suggestions import suggest_from_telemetry
 
 router = APIRouter(tags=["findings"])
 EDITABLE = ("in_progress", "findings_review")
@@ -35,6 +36,15 @@ def create_finding(
         raise HTTPException(422, str(exc)) from exc
     db.commit()
     return finding
+
+
+@router.post("/inspections/{inspection_id}/findings/suggestions", response_model=list[FindingOut])
+def suggest_findings(inspection_id: UUID, db: Session = Depends(get_session)) -> list[Finding]:
+    """Suggest a finding for each sensor outside its limits. Returns only the new ones."""
+    _open_inspection(db, inspection_id)
+    made = suggest_from_telemetry(db, inspection_id)
+    db.commit()
+    return made
 
 
 @router.get("/inspections/{inspection_id}/findings", response_model=list[FindingOut])

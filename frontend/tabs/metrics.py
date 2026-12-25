@@ -6,7 +6,7 @@ from frontend import api_client as api
 from frontend.ui import call
 
 
-def render(inspection: dict[str, Any]) -> None:
+def render(inspection: dict[str, Any], _locked: dict[str, str]) -> None:
     live, offline = st.tabs(["Live system metrics", "Model evaluation"])
     with live:
         _live(inspection)

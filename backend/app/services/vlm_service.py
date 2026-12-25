@@ -8,6 +8,7 @@ import numpy as np
 from pydantic import ValidationError
 
 from app.schemas.visual import VisualAnswer
+from app.services.gemini_client import gemini_client
 from app.services.rate_limit import shared_limiter
 from app.services.retry import STANDARD, call_with_retry
 from app.services.token_usage import TokenUsage
@@ -64,9 +65,7 @@ class GeminiVision:
         if not api_key:
             raise VisionError("GEMINI_API_KEY is not set")
         if client is None:
-            from google import genai  # noqa: PLC0415
-
-            client = genai.Client(api_key=api_key)
+            client = gemini_client(api_key)
         self._client = client
         self._model = model
         self._limiter = shared_limiter(model, max_rpm)

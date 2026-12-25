@@ -1,4 +1,4 @@
-"""Report lifecycle: generate (draft) -> submit (under_review) -> approve (approved).
+"""Report lifecycle: generate (draft) -> approve (approved).
 
 Generation is allowed only in `findings_review` with at least one confirmed/edited finding.
 Approving a report completes the inspection, in one transaction."""
@@ -77,22 +77,12 @@ def _evidence_rows(content: InspectionReport) -> list[ReportEvidence]:
 
 def _require_latest(db: Session, report: Report) -> None:
     if report.version != repo.next_version(db, report.inspection_id) - 1:
-        raise ReportNotAllowedError("A newer report version exists; only the latest can advance")
-
-
-def submit_for_review(db: Session, report: Report) -> Report:
-    if report.status != "draft":
-        raise ReportNotAllowedError(f"Only a draft can be submitted (this is '{report.status}')")
-    _require_latest(db, report)
-    report.status = "under_review"
-    db.flush()
-    return report
+        raise ReportNotAllowedError("Only the latest report version can be approved")
 
 
 def approve(db: Session, report: Report) -> Report:
-    if report.status != "under_review":
-        raise ReportNotAllowedError(
-            f"Only a report under review can be approved (this is '{report.status}')")
+    if report.status != "draft":
+        raise ReportNotAllowedError(f"Only a draft can be approved (this is '{report.status}')")
     _require_latest(db, report)
     inspection = db.get(Inspection, report.inspection_id)
     assert inspection is not None

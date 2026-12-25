@@ -14,7 +14,7 @@ from app.db.session import get_session_factory
 from app.main import app
 from app.repositories import conversations as conv_repo
 from app.services.ser_service import EmotionSignal, FakeEmotion
-from app.services.stt_service import FakeSpeechToText, TranscriptSegment
+from app.services.stt_service import FakeSpeechToText, SttError, Transcript, TranscriptSegment
 from app.services.tts_service import FakeTts
 from app.voice.session import CHUNK, VoiceSession, spoken_text
 from tests.helpers import EchoLLM
@@ -143,12 +143,24 @@ def test_empty_audio_asks_to_repeat_without_calling_stt(make) -> None:  # type: 
     assert "repeat" in h.event("error")["message"] and h.session.state == "listening"
 
 
+def _in_a_room(level_db: float) -> np.ndarray:
+    """Clear speech over a steady background."""
+    return np.concatenate([noise(0.5, level_db), noise(2.0, level_db) + speech(2.0, -12.0),
+                           noise(1.0, level_db)])
+
+
 def test_noisy_audio_asks_for_clarification_without_calling_stt(make) -> None:  # type: ignore[no-untyped-def]
     h = make()
-    bad = noise(2.0, -35.0) + speech(2.0, -12.0)  # clear speech, but a loud room
-    h.session.on_audio(np.concatenate([noise(0.5, -35.0), bad, noise(1.0, -35.0)]))
+    h.session.on_audio(_in_a_room(-25.0))
     h.wait_for(lambda: bool(h.error_codes()))
     assert h.error_codes() == ["noisy_audio"] and "transcript" not in h.types()
+
+
+def test_clear_speech_in_a_moderately_noisy_room_is_answered(make) -> None:  # type: ignore[no-untyped-def]
+    h = make()  # refusing this was wrong: speech-to-text reads it without trouble
+    h.session.on_audio(_in_a_room(-35.0))
+    h.wait_for(lambda: "answer" in h.types())
+    assert h.error_codes() == []
 
 
 def test_stt_failure_is_reported_and_nothing_is_saved(make) -> None:  # type: ignore[no-untyped-def]
@@ -204,3 +216,92 @@ def test_speaking_over_the_assistant_stops_playback_and_handles_the_new_turn(mak
     h.wait_for(lambda: h.types().count("answer") == 2)  # the new turn is processed normally
     assert h.types().index("barge_in") < [i for i, t in enumerate(h.types())
                                           if t == "answer"][1]
+
+
+class ScriptedStt:
+    """One transcript per turn: (text, confidence). Noise gets invented words, as in real life."""
+
+    name = "scripted"
+
+    def __init__(self, *turns: tuple[str, float]) -> None:
+        self.turns = list(turns)
+
+    def transcribe_bytes(self, data: bytes, filename: str, mime: str) -> Transcript:
+        text, score = self.turns.pop(0)
+        return Transcript(segments=[TranscriptSegment(start=0, end=1, text=text,
+                                                      avg_logprob=score)])
+
+
+INVENTED = ("Thank you.", -0.61)
+ASKED = (QUESTION, -0.05)
+
+
+def test_noise_after_a_question_does_not_cancel_its_spoken_reply(make) -> None:  # type: ignore[no-untyped-def]
+    h = make(stt=ScriptedStt(ASKED, INVENTED))
+    h.say(speech(1.5))
+    h.say(speech(0.6))  # heard before the answer is ready
+    h.wait_for(lambda: "noise_ignored" in h.types())
+    assert h.types().count("answer") == 1 and h.types().count("transcript") == 1
+    assert h.error_codes() == [] and len(h.tts.texts) == 1  # and nothing is said about the noise
+    assert "RX-900" in h.tts.texts[0] and h.drain() > 0
+
+
+def test_every_question_in_a_row_gets_a_spoken_reply(make) -> None:  # type: ignore[no-untyped-def]
+    h = make(stt=ScriptedStt(ASKED, ("Where is this rack located?", -0.1)))
+    h.say(speech(1.5))
+    h.say(speech(1.5))
+    h.wait_for(lambda: len(h.tts.texts) == 2 and h.session.state == "speaking")
+    assert "barge_in" not in h.types()
+    chunks = [min(0.1 + 0.02 * len(t), 3.0) / 0.02 for t in h.tts.texts]  # length of each clip
+    assert h.drain() >= int(sum(chunks))  # both are played, not only the last one
+
+
+def test_a_noise_over_the_reply_only_pauses_it(make) -> None:  # type: ignore[no-untyped-def]
+    h = make(stt=ScriptedStt(ASKED, INVENTED))
+    h.say(speech(1.5))
+    h.wait_for(lambda: h.session.playback_pending() > 0)
+    left = h.session.playback_pending()
+    h.say(speech(0.6))
+    assert "barge_in" in h.types()
+    h.wait_for(lambda: "noise_ignored" in h.types() and h.session.state == "speaking")
+    assert h.drain() == left and h.error_codes() == []
+
+
+def test_real_words_over_the_reply_stop_it(make) -> None:  # type: ignore[no-untyped-def]
+    h = make(stt=ScriptedStt(ASKED, ("Where is this rack located?", -0.1)))
+    h.say(speech(1.5))
+    h.wait_for(lambda: h.session.playback_pending() > 0)
+    old = h.session._playback[0]
+    h.say(speech(1.5))
+    assert h.session.pop_playback() is None or "answer" in h.types()[-3:]
+    h.wait_for(lambda: len(h.tts.texts) == 2 and h.session.playback_pending() > 0)
+    assert all(chunk is not old for chunk in h.session._playback)
+
+
+def test_a_click_does_not_interrupt_the_reply(make) -> None:  # type: ignore[no-untyped-def]
+    h = make()
+    h.say(speech(1.5))
+    h.wait_for(lambda: h.session.playback_pending() > 0)
+    h.say(speech(0.06))
+    assert "barge_in" not in h.types() and h.session.pop_playback() is not None
+
+
+def test_a_failed_transcription_is_said_aloud(make) -> None:  # type: ignore[no-untyped-def]
+    class Broken(ScriptedStt):
+        def transcribe_bytes(self, data: bytes, filename: str, mime: str) -> Transcript:
+            raise SttError("down")
+
+    h = make(stt=Broken())
+    h.say(speech(1.5))
+    h.wait_for(lambda: h.session.playback_pending() > 0)
+    assert "couldn't transcribe" in h.tts.texts[0]
+
+
+def test_asking_to_repeat_is_said_once_until_someone_is_understood(make) -> None:  # type: ignore[no-untyped-def]
+    h = make(stt=ScriptedStt(INVENTED, INVENTED, ASKED, INVENTED))
+    for done in range(1, 5):
+        h.say(speech(0.6))
+        h.wait_for(lambda n=done: h.error_codes().count("unclear_audio")
+                   + h.types().count("answer") == n and h.session.state != "processing")
+        h.drain()
+    assert ["make out" in t for t in h.tts.texts] == [True, False, True]

@@ -103,7 +103,9 @@ def classify(exc: BaseException) -> Failure:
         if status in TRANSIENT_STATUS:
             return Failure(True, f"HTTP {status}", hint)
         return Failure(False, f"HTTP {status}")
-    if isinstance(exc, httpx.TransportError | TimeoutError | ConnectionError):
+    # by name as well: the Gemini library uses httpx2, whose errors are not httpx's classes
+    if isinstance(exc, httpx.TransportError | TimeoutError | ConnectionError) or any(
+            c.__name__ == "TransportError" for c in type(exc).__mro__):
         return Failure(True, type(exc).__name__, hint)
     if any(w.lower() in message.lower() for w in _TRANSIENT_WORDS):
         return Failure(True, "transient error", hint)

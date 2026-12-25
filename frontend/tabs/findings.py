@@ -4,30 +4,52 @@ from typing import Any
 import streamlit as st
 
 from frontend import api_client as api
+from frontend import steps
 from frontend.ui import add_dialog, call, finish, provenance_badge, status_badge
 
 SEVERITIES = ["(not set)", "low", "medium", "high", "critical"]
 GROUPS = [
-    ("Pending your review (AI suggestions)", ("pending_review",)),
+    ("Pending your review (suggestions)", ("pending_review",)),
     ("Confirmed or edited by you", ("confirmed", "edited")),
     ("Rejected", ("rejected",)),
 ]
+AUTHORS = {"ai": "AI suggestion", "system": "automatic check of the readings",
+           "inspector": "inspector"}
 
 
-def render(inspection: dict[str, Any]) -> None:
+def render(inspection: dict[str, Any], locked: dict[str, str]) -> None:
     iid = inspection["id"]
     editable = inspection["status"] in ("in_progress", "findings_review")
     findings = call(lambda: api.list_findings(iid)) or []
     if editable:
         add_dialog("Record a finding", f"finding_{iid}", "Record a finding yourself",
                    partial(_add_form, iid))
+        _suggest(iid, first=not findings)
     for title, statuses in GROUPS:
         group = [f for f in findings if f["status"] in statuses]
-        st.subheader(f"{title} ({len(group)})")
         if not group:
-            st.caption("None.")
+            continue
+        st.subheader(f"{title} ({len(group)})")
         for f in group:
             _card(f, editable)
+    if editable:
+        steps.next_button("Continue to the report", steps.REPORT, f"to_report_{iid}",
+                          locked.get(steps.REPORT))
+
+
+def _suggest(iid: str, first: bool) -> None:
+    if first:
+        st.info("No findings yet. Check the readings for anything outside its limits, or record "
+                "your own finding. In step 2 you can also say \"Record a finding: …\".")
+    if st.button("Check the readings for findings", key=f"suggest_{iid}",
+                 type="primary" if first else "secondary"):
+        made = call(lambda: api.suggest_findings(iid))
+        if made is not None:
+            st.session_state["flash"] = (
+                f"{len(made)} finding(s) suggested. Confirm, edit or reject each one." if made
+                else "Nothing new: every sensor outside its limits already has a finding, or none "
+                "was outside.")
+            st.rerun()
 
 
 def _add_form(iid: str) -> None:
@@ -51,14 +73,14 @@ def _card(f: dict[str, Any], editable: bool) -> None:
         st.markdown(f"**{f['title']}** {status_badge(f['status'])} "
                     f"{provenance_badge(f['provenance'])}")
         st.write(f["description"])
-        meta = [f"By: {'AI suggestion' if f['generated_by'] == 'ai' else 'inspector'}"]
+        meta = [f"By: {AUTHORS[f['generated_by']]}"]
         if f["severity"]:
             meta.append(f"Severity (set by inspector): {f['severity']}")
         if f["reviewed_by"]:
             meta.append(f"Reviewed by {f['reviewed_by']}")
         st.caption(" · ".join(meta))
         if f["original_text"] and f["original_text"] != f["description"]:
-            st.caption(f"Original AI wording: {f['original_text']}")
+            st.caption(f"Originally suggested as: {f['original_text']}")
         if f["evidence"]:
             st.caption("Evidence: " + "; ".join(e["label"] for e in f["evidence"]))
         else:

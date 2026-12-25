@@ -26,6 +26,9 @@ st.sidebar.radio("Navigate", options, key="nav", label_visibility="collapsed",
                  on_change=lambda: st.session_state.pop("asset_id", None))
 st.sidebar.caption("Synthetic demo data only. AI answers are labelled; "
                    "the inspector confirms every finding.")
+# The slot is always there, so a message coming or going never moves the page below it. When it
+# moved, the browser rebuilt the workspace tabs and jumped back to Overview.
+flash = st.empty()
 if message := st.session_state.pop("flash", None):
-    st.success(message)
+    flash.success(message)
 PAGES[st.session_state["nav"]]()

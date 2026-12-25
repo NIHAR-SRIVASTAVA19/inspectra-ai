@@ -6,6 +6,7 @@ import re
 from typing import Any, Protocol
 
 from app.config import Settings
+from app.services.gemini_client import gemini_client
 from app.services.retry import DAILY_QUOTA, STANDARD, call_with_retry, classify
 
 BATCH_SIZE = 50
@@ -29,9 +30,7 @@ class GeminiEmbeddingService:
     def __init__(self, api_key: str, model: str) -> None:
         if not api_key:
             raise EmbeddingError("GEMINI_API_KEY is not set")
-        from google import genai  # noqa: PLC0415 - imported lazily, optional at test time
-
-        self._client = genai.Client(api_key=api_key)
+        self._client = gemini_client(api_key)
         self._model = model
         self.name = f"gemini:{model}"
         # gemini-embedding-2 is multimodal and merges a list of inputs into ONE embedding,

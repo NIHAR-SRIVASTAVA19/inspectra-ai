@@ -350,10 +350,10 @@ class WorkflowExecution(Base):
 
 
 FINDING_STATUSES = ("pending_review", "confirmed", "edited", "rejected")
-FINDING_GENERATORS = ("ai", "inspector")
+FINDING_GENERATORS = ("ai", "inspector", "system")
 SEVERITIES = ("low", "medium", "high", "critical")
 PROVENANCES = ("observed", "ml_signal", "llm_interpretation", "human_confirmed")
-REPORT_STATUSES = ("draft", "under_review", "approved")
+REPORT_STATUSES = ("draft", "approved")
 
 
 class Finding(Base):

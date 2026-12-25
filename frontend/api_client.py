@@ -146,6 +146,10 @@ def create_finding(inspection_id: str, data: dict[str, Any]) -> dict[str, Any]:
     return request("POST", f"/inspections/{inspection_id}/findings", json=data)
 
 
+def suggest_findings(inspection_id: str) -> list[dict[str, Any]]:
+    return request("POST", f"/inspections/{inspection_id}/findings/suggestions")
+
+
 def review_finding(finding_id: str, data: dict[str, Any]) -> dict[str, Any]:
     return request("PATCH", f"/findings/{finding_id}", json=data)
 
@@ -162,8 +166,8 @@ def generate_report(inspection_id: str) -> dict[str, Any]:
     return request("POST", f"/inspections/{inspection_id}/reports/generate")
 
 
-def advance_report(report_id: str, step: str) -> dict[str, Any]:
-    return request("POST", f"/reports/{report_id}/{step}")
+def approve_report(report_id: str) -> dict[str, Any]:
+    return request("POST", f"/reports/{report_id}/approve")
 
 
 def download_report(report_id: str) -> bytes:

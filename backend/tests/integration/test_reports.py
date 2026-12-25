@@ -187,11 +187,7 @@ def test_versions_and_lifecycle_complete_the_inspection(client: TestClient,
     assert (v1["version"], v2["version"]) == (1, 2)
     listed = client.get(f"/api/v1/inspections/{iid}/reports").json()
     assert [r["version"] for r in listed] == [2, 1]
-    assert client.post(f"/api/v1/reports/{v1['id']}/submit").status_code == 409  # superseded
-    assert client.post(f"/api/v1/reports/{v2['id']}/approve").status_code == 409  # not reviewed
-    sub = client.post(f"/api/v1/reports/{v2['id']}/submit")
-    assert sub.status_code == 200 and sub.json()["status"] == "under_review"
-    assert client.post(f"/api/v1/reports/{v2['id']}/submit").status_code == 409
+    assert client.post(f"/api/v1/reports/{v1['id']}/approve").status_code == 409  # superseded
     ok = client.post(f"/api/v1/reports/{v2['id']}/approve")
     assert ok.status_code == 200
     assert ok.json()["status"] == "approved" and ok.json()["approved_by"]

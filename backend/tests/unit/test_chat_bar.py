@@ -1,5 +1,5 @@
 import pytest
-from frontend.voice_panel import ice_servers
+from frontend.chat_bar import ice_servers
 
 pytestmark = pytest.mark.unit
 

@@ -19,7 +19,7 @@ STATUS_COLOR = {
     "draft": "gray", "in_progress": "blue", "findings_review": "orange", "completed": "green",
     "uploaded": "gray", "processing": "blue", "processed": "green", "failed": "red",
     "pending_review": "orange", "confirmed": "green", "edited": "green", "rejected": "red",
-    "under_review": "orange", "approved": "green",
+    "approved": "green",
 }
 
 
@@ -49,19 +49,13 @@ def page_header(title: str, subtitle: str) -> None:
     st.caption(subtitle)
 
 
-STAGES = {"draft": "Draft", "in_progress": "Gather evidence",
-          "findings_review": "Review findings", "completed": "Completed"}
-
-
-def progress_steps(status: str) -> None:
-    """Where the inspection is in draft -> in_progress -> findings_review -> completed."""
-    order = list(STAGES)
-    at = order.index(status) if status in order else 0
-    css = ["done" if i < at or status == "completed" else "now" if i == at else ""
-           for i in range(len(order))]
-    st.html('<div class="steps">' + "".join(
-        f'<div class="step {c}">{STAGES[s]}</div>' for s, c in zip(order, css, strict=True))
-        + "</div>")
+def progress_steps(steps: list[str], now: str | None, finished: bool) -> None:
+    """A bar with one part per step; the tabs below it carry the names."""
+    at = steps.index(now) if now else -1
+    css = ["done" if finished or i < at else "now" if i == at else "" for i in range(len(steps))]
+    parts = [f'<div class="step {c}">{f"Step {i + 1} of {len(steps)}" if c == "now" else "&nbsp;"}'
+             "</div>" for i, c in enumerate(css)]
+    st.html(f'<div class="steps">{"".join(parts)}</div>')
 
 
 def inspection_row(inspection: dict[str, Any], asset: str, key: str) -> None:

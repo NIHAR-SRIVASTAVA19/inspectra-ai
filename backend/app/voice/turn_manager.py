@@ -14,8 +14,11 @@ FRAME_MS = 20
 FRAME = STT_RATE * FRAME_MS // 1000
 MIN_SPEECH_DB = -45.0  # frames quieter than this are never speech
 MARGIN_DB = 10.0  # a frame is speech when it exceeds the noise floor by this much
-NOISY_FLOOR_DB = -40.0  # a background louder than this makes recognition unreliable
-MIN_SNR_DB = 15.0  # speech must stand this far above the noise to be trusted
+# Only hopeless audio is refused here: speech-to-text still reads speech 12 dB above a -34 dB
+# background correctly, and its own confidence catches what it cannot read.
+NOISY_FLOOR_DB = -30.0  # a background louder than this makes recognition unreliable
+LOUD_FLOOR_DB = -40.0  # above this, "nothing heard" means drowned out, not silent
+MIN_SNR_DB = 12.0  # speech must stand this far above the noise to be trusted
 FLOOR_RISE_DB = 0.01  # noise floor creeps up 0.5 dB/s at most, but drops at once
 PRE_ROLL_FRAMES = 10  # 200 ms kept before speech starts so the first word is not clipped
 
@@ -48,6 +51,8 @@ class TurnManager:
     _noise_db: float | None = None
     _recent: list[np.ndarray] = field(default_factory=list)
     _frames_in_turn: int = 0
+    _speech_frames: int = 0
+    talking: bool = False  # inside a turn with enough speech to be a person, not a click
 
     def _end_turn(self) -> None:
         """Forget the finished turn but KEEP audio already received for the next one."""
@@ -56,6 +61,8 @@ class TurnManager:
         self._in_speech = False
         self._silent_frames = 0
         self._frames_in_turn = 0
+        self._speech_frames = 0
+        self.talking = False
 
     def reset(self) -> None:
         """Drop everything (e.g. the session was restarted)."""
@@ -83,7 +90,6 @@ class TurnManager:
                 self._silent_frames = 0
                 self._buffer.extend(self._recent)  # pre-roll
                 self._recent.clear()
-                events.append(VadEvent("speech_started"))
             if not self._in_speech:
                 self._recent.append(frame)
                 del self._recent[:-PRE_ROLL_FRAMES]
@@ -91,6 +97,10 @@ class TurnManager:
                 self._buffer.append(frame)
                 self._frames_in_turn += 1
                 self._silent_frames = 0 if speech else self._silent_frames + 1
+                self._speech_frames += speech
+                if not self.talking and self._speech_frames * FRAME_MS >= self.min_speech_ms:
+                    self.talking = True
+                    events.append(VadEvent("speech_started"))
                 too_long = self._frames_in_turn * FRAME_MS / 1000 >= self.max_turn_s
                 if self._silent_frames >= silence_frames or too_long:
                     events.append(VadEvent("turn_ended", np.concatenate(self._buffer)))
@@ -112,7 +122,8 @@ def assess_turn(audio: np.ndarray, min_speech_ms: int = 300) -> TurnReport:
     if noise > NOISY_FLOOR_DB and duration >= 0.5:
         return TurnReport("noisy", duration, speech_s, snr)
     if speech_s * 1000 < min_speech_ms:
-        return TurnReport("empty", duration, speech_s, snr)
+        drowned = noise > LOUD_FLOOR_DB and duration >= 0.5
+        return TurnReport("noisy" if drowned else "empty", duration, speech_s, snr)
     if snr < MIN_SNR_DB:
         return TurnReport("noisy", duration, speech_s, snr)
     return TurnReport("ok", duration, speech_s, snr)

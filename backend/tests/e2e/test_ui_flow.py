@@ -2,14 +2,15 @@
 asset -> inspection -> evidence (PDFs, telemetry, video) -> copilot (procedure, telemetry,
 history, visual) -> findings -> report -> approve. All models are fakes, so this checks the
 wiring, routing and citations, not the quality of any model's answers."""
-import io
 import json
 import re
 import shutil
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import pytest
+import streamlit as st
 from fastapi.testclient import TestClient
 from frontend import api_client
 from streamlit.testing.v1 import AppTest
@@ -39,6 +40,12 @@ class FrameFirstLLM(EchoLLM):
         return super().generate_json(system, head + "Evidence:\n" + "\n".join(lines))
 
 
+def _plain_bar(iid: str, _conversation_id: str) -> dict[str, Any] | None:
+    """AppTest cannot run the bar's browser code, so a plain field reports what was typed."""
+    text = st.chat_input("Ask", key=f"chat_input_{iid}")
+    return {"id": str(uuid4()), "kind": "text", "text": text} if text else None
+
+
 @pytest.fixture()
 def ui(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> tuple[AppTest, TestClient]:
     monkeypatch.setattr("app.services.providers.get_llm_service", lambda: FrameFirstLLM())
@@ -46,6 +53,7 @@ def ui(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> tuple[AppTest, Te
     monkeypatch.setattr("app.services.providers.get_stt_service",
                         lambda: FakeSpeechToText(narration))
     api_client.use_client(TestClient(app, base_url="http://testserver/api/v1"))
+    monkeypatch.setattr("frontend.chat_bar.render", _plain_bar)
     at = AppTest.from_file(APP, default_timeout=60)
     at.run()
     assert not at.exception, at.exception
@@ -69,10 +77,25 @@ def _go(at: AppTest, page: str) -> None:
     assert not at.exception, at.exception
 
 
-def _upload(api: TestClient, iid: str, path: Path, mime: str, role: str | None = None) -> str:
-    return str(api.post(f"/api/v1/inspections/{iid}/evidence",
-                        files={"file": (path.name, io.BytesIO(path.read_bytes()), mime)},
-                        data={"document_role": role} if role else {}).json()["id"])
+def _upload_in_ui(at: AppTest, iid: str, path: Path, mime: str, options: list[str],
+                  choose: str | None = None) -> None:
+    """Use the upload dialog: pick a file, check what it can be, upload it."""
+    _button(at, ":material/add: Upload evidence").click().run()
+    at.file_uploader(key=f"file_{iid}").set_value((path.name, path.read_bytes(), mime)).run()
+    kind = _by_label(at.selectbox, "What is this file?")
+    assert kind.options == options
+    if choose:
+        kind.select(choose).run()
+    before = _tabs_position(at)
+    at.button(key=f"upload_{iid}").click().run()
+    assert not at.exception, at.exception
+    assert f"Uploaded {path.name}" in _text(at)
+    assert _tabs_position(at) == before  # if the tabs move, the browser jumps to Overview
+
+
+def _tabs_position(at: AppTest) -> list[int]:
+    """Where the workspace tabs sit on the page."""
+    return [i for i, block in at.main.children.items() if block.type == "tab_container"]
 
 
 def _ask(at: AppTest, api: TestClient, iid: str, question: str) -> dict[str, Any]:
@@ -126,19 +149,31 @@ def test_full_inspection_by_text_in_the_ui(ui: tuple[AppTest, TestClient]) -> No
     iid = at.session_state["inspection_id"]
     assert "Quarterly cooling inspection" in at.header[0].value
 
-    # 2. start the inspection (Overview tab)
+    # 2. start the inspection (Overview tab), which opens step 1
+    step = f"step_{iid}"
+    assert _text(at).count("Press **Start inspection**") == 4 and not at.chat_input
     at.button(key=f"advance_{iid}").click().run()
+    assert at.session_state[step] == "1. Evidence"
     assert api.get(f"/api/v1/inspections/{iid}").json()["status"] == "in_progress"
 
-    # 3. evidence: manual + past report + telemetry + video (uploaded via API, as AppTest
-    #    cannot drive file pickers); telemetry processing is triggered from the UI button
-    _upload(api, iid, SYN / "docs" / "R12_Cooling_Power_Environmental_Manual.pdf",
-            "application/pdf", "manual")
-    _upload(api, iid, SYN / "docs" / "IR-2026-0719_Incident_Inspection.pdf",
-            "application/pdf", "historical_report")
-    _upload(api, iid, SYN / "video" / "demo_r12.mp4", "video/mp4")
-    csv_id = _upload(api, iid, SYN / "telemetry_r12.csv", "text/csv")
-    for e in api.get(f"/api/v1/inspections/{iid}/evidence").json():
+    # 3. evidence: manual + past report + video + telemetry, each through the upload dialog,
+    #    which offers only what that file can be; telemetry is processed from the UI button
+    pdf_kinds = ["Manual (procedures, explanations)", "Past inspection / incident report"]
+    _upload_in_ui(at, iid, SYN / "docs" / "R12_Cooling_Power_Environmental_Manual.pdf",
+                  "application/pdf", pdf_kinds)
+    _upload_in_ui(at, iid, SYN / "docs" / "IR-2026-0719_Incident_Inspection.pdf",
+                  "application/pdf", pdf_kinds, choose="historical_report")
+    _upload_in_ui(at, iid, SYN / "video" / "demo_r12.mp4", "video/mp4",
+                  ["Inspection video (frames and narration)"])
+    _upload_in_ui(at, iid, SYN / "telemetry_r12.csv", "text/csv",
+                  ["Telemetry readings (sensor data)"])
+    files = api.get(f"/api/v1/inspections/{iid}/evidence").json()
+    assert sorted((f["file_type"], f["document_role"]) for f in files if f["document_role"]) == [
+        ("document", "historical_report"), ("document", "manual")]
+    [csv_id] = [f["id"] for f in files if f["file_type"] == "csv"]
+    assert "4 file(s) are not processed yet" in _text(at) and not at.chat_input
+    assert at.button(key=f"to_copilot_{iid}").disabled
+    for e in files:
         if e["id"] != csv_id:
             api.post(f"/api/v1/evidence/{e['id']}/process")
     at.run()
@@ -146,6 +181,9 @@ def test_full_inspection_by_text_in_the_ui(ui: tuple[AppTest, TestClient]) -> No
     states = {e["processing_status"] for e in api.get(f"/api/v1/inspections/{iid}/evidence").json()}
     assert states == {"processed"}
     assert any(len(d.value) for d in at.dataframe)  # telemetry analysis table is shown
+    at.button(key=f"to_copilot_{iid}").click().run()
+    assert at.session_state[step] == "2. AI Copilot" and at.chat_input
+    assert _text(at).count("Finish your questions in step 2 first.") == 2
 
     # 4a. procedure question: answered from the manual
     turn = _ask(at, api, iid, "What is the procedure when a fan fails?")
@@ -195,16 +233,22 @@ def test_full_inspection_by_text_in_the_ui(ui: tuple[AppTest, TestClient]) -> No
     assert "A pending finding was saved" in _text(at)
 
     # 5. findings: pending (AI/chat) -> confirmed by the inspector
+    at.button(key=f"advance_{iid}").click().run()
+    assert api.get(f"/api/v1/inspections/{iid}").json()["status"] == "findings_review"
+    assert at.session_state[step] == "3. Findings" and at.chat_input  # can still go back and ask
+    assert at.button(key=f"to_report_{iid}").disabled
     pending = api.get(f"/api/v1/inspections/{iid}/findings?status=pending_review").json()
-    assert len(pending) == 1
-    assert "Pending your review (AI suggestions) (1)" in _text(at)
+    # the one said in chat, and one for each of the five sensors that left its limits
+    assert [f["generated_by"] for f in pending] == ["inspector"] + ["system"] * 5
+    assert "Pending your review (suggestions) (6)" in _text(at)
+    assert "automatic check of the readings" in _text(at)
     at.button(key=f"confirm_{pending[0]['id']}").click().run()
     confirmed = api.get(f"/api/v1/inspections/{iid}/findings").json()
     assert confirmed[0]["status"] == "confirmed" and confirmed[0]["provenance"] == "human_confirmed"
 
-    # 6. move to findings review, generate, submit, approve the report
-    at.button(key=f"advance_{iid}").click().run()
-    assert api.get(f"/api/v1/inspections/{iid}").json()["status"] == "findings_review"
+    # 6. generate and approve the report
+    at.button(key=f"to_report_{iid}").click().run()
+    assert at.session_state[step] == "4. Report"
     at.button(key=f"gen_{iid}").click().run()
     assert not at.exception, at.exception
     report = api.get(f"/api/v1/inspections/{iid}/reports").json()[0]
@@ -214,12 +258,13 @@ def test_full_inspection_by_text_in_the_ui(ui: tuple[AppTest, TestClient]) -> No
     refs = [r for sec in full["sections"] for st in sec["statements"] for r in st["evidence_refs"]]
     assert frame_ids & {r["source_record_id"] for r in refs}  # the frame reaches the report
     assert "Inspector-confirmed" in shown and "AI-written - not verified" in shown
-    at.button(key=f"submit_{report['id']}").click().run()
     at.button(key=f"approve_{report['id']}").click().run()
     assert api.get(f"/api/v1/inspections/{iid}").json()["status"] == "completed"
     assert api.get(f"/api/v1/reports/{report['id']}").json()["status"] == "approved"
 
     # 7. metrics tab reflects the six chat turns
+    at.button(key=f"to_metrics_{iid}").click().run()
+    assert at.session_state[step] == "5. Metrics"
     assert any(m.label == "Chat turns" and str(m.value) == "6" for m in at.metric)
     at.run()
     assert re.search(r"completed", _text(at), re.I)

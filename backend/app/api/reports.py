@@ -57,24 +57,15 @@ def get_report(report_id: UUID, db: Session = Depends(get_session)) -> Report:
     return _get(db, report_id)
 
 
-def _advance(db: Session, report_id: UUID, step: str) -> Report:
+@router.post("/reports/{report_id}/approve", response_model=ReportOut)
+def approve(report_id: UUID, db: Session = Depends(get_session)) -> Report:
     report = _get(db, report_id)
     try:
-        (service.submit_for_review if step == "submit" else service.approve)(db, report)
+        service.approve(db, report)
     except service.ReportNotAllowedError as exc:
         raise HTTPException(409, str(exc)) from exc
     db.commit()
     return report
-
-
-@router.post("/reports/{report_id}/submit", response_model=ReportOut)
-def submit(report_id: UUID, db: Session = Depends(get_session)) -> Report:
-    return _advance(db, report_id, "submit")
-
-
-@router.post("/reports/{report_id}/approve", response_model=ReportOut)
-def approve(report_id: UUID, db: Session = Depends(get_session)) -> Report:
-    return _advance(db, report_id, "approve")
 
 
 @router.get("/reports/{report_id}/download")
