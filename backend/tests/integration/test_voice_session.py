@@ -250,9 +250,11 @@ def test_every_question_in_a_row_gets_a_spoken_reply(make) -> None:  # type: ign
     h = make(stt=ScriptedStt(ASKED, ("Where is this rack located?", -0.1)))
     h.say(speech(1.5))
     h.say(speech(1.5))
-    h.wait_for(lambda: len(h.tts.texts) == 2 and h.session.state == "speaking")
-    assert "barge_in" not in h.types()
+    h.wait_for(lambda: len(h.tts.texts) == 2)
     chunks = [min(0.1 + 0.02 * len(t), 3.0) / 0.02 for t in h.tts.texts]  # length of each clip
+    # a clip is queued just after its text is recorded, so wait for the audio, not the text
+    h.wait_for(lambda: h.session.playback_pending() >= int(sum(chunks)))
+    assert "barge_in" not in h.types()
     assert h.drain() >= int(sum(chunks))  # both are played, not only the last one
 
 
